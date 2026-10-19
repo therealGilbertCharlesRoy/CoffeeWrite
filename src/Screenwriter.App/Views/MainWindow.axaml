@@ -57,6 +57,16 @@
         <Style Selector="Button.chrome:pointerover">
             <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
         </Style>
+        <Style Selector="Button.chrome.boardToggle">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="15" />
+            <Setter Property="Background" Value="{DynamicResource ToolbarBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="17" />
+        </Style>
         <Style Selector="Button.action">
             <Setter Property="Background" Value="#263B34" />
             <Setter Property="Foreground" Value="White" />
@@ -122,14 +132,14 @@
         <Grid Grid.Row="1" Margin="0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="{Binding BeatBoardWidth}" />
-                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="{Binding BeatBoardSplitterWidth}" />
                 <ColumnDefinition Width="{Binding EditorWidth}" />
                 <ColumnDefinition Width="8" />
                 <ColumnDefinition Width="{Binding ToolsWidth}" />
             </Grid.ColumnDefinitions>
             <!-- Beat board -->
-            <Border Grid.Column="0" Background="{DynamicResource PaneBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="0,0,1,0" IsVisible="{Binding IsBeatBoardVisible}">
-                <Grid RowDefinitions="Auto,Auto,*" Margin="20,18,16,14">
+            <Border Grid.Column="0" Background="{DynamicResource PaneBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="0,0,1,0">
+                <Grid RowDefinitions="Auto,Auto,*" Margin="20,18,16,14" IsVisible="{Binding IsBeatBoardVisible}">
                     <Grid ColumnDefinitions="*,Auto">
                         <StackPanel Spacing="3">
                             <TextBlock Text="STORY MAP" FontSize="10" FontWeight="Bold" LetterSpacing="1.6" Foreground="{DynamicResource MutedText}" />
@@ -137,7 +147,6 @@
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
                             <Button Classes="chrome" Content="⤢" ToolTip.Tip="Expand beat board" Command="{Binding ToggleBeatBoardSizeCommand}" />
-                            <Button Classes="chrome" Content="‹" ToolTip.Tip="Hide beat board" Command="{Binding ToggleBeatBoardCommand}" />
                         </StackPanel>
                     </Grid>
                     <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,18,0,14">
@@ -264,6 +273,15 @@
             </Border>
 
             <GridSplitter Grid.Column="1" Width="8" Background="Transparent" IsVisible="{Binding IsBeatBoardVisible}" />
+
+            <Button Grid.Column="0"
+                    Classes="chrome boardToggle"
+                    Panel.ZIndex="20"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Content="{Binding BeatBoardToggleGlyph}"
+                    ToolTip.Tip="{Binding BeatBoardToggleToolTip}"
+                    Command="{Binding ToggleBeatBoardCommand}" />
 
             <!-- Writing surface -->
             <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="44,40,Auto,42,*">
