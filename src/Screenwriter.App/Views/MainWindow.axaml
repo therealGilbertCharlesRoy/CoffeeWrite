@@ -276,7 +276,7 @@
 
             <Button Grid.Column="0"
                     Classes="chrome boardToggle"
-                    Panel.ZIndex="20"
+                    ZIndex="20"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
                     Content="{Binding BeatBoardToggleGlyph}"
