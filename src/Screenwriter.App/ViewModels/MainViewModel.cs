@@ -1750,7 +1750,7 @@ Dust turns in the projector beam. The reels begin to spin.
             MapY = 24 + (index / 2) * 140
         };
         _project.Story.Characters.Add(data);
-        Characters.Add(CreateCharacterCard(data));
+        Characters.Add(CreateCharacterCard(data, startEditing: true));
         ApplyCharacterFilter();
         OnPropertyChanged(nameof(CanAddRelationship));
         OnPropertyChanged(nameof(NeedsMoreCharacters));
@@ -1758,12 +1758,13 @@ Dust turns in the projector beam. The reels begin to spin.
         MarkUnsaved("Character added · unsaved changes");
     }
 
-    private CharacterCardViewModel CreateCharacterCard(CharacterProfile data) =>
-        new(data, OnCharacterDetailsChanged, RemoveCharacterCard);
+    private CharacterCardViewModel CreateCharacterCard(CharacterProfile data, bool startEditing = false) =>
+        new(data, OnCharacterDetailsChanged, RemoveCharacterCard, startEditing);
 
     private void OnCharacterDetailsChanged()
     {
-        ApplyCharacterFilter();
+        if (!Characters.Any(character => character.IsEditing))
+            ApplyCharacterFilter();
         MarkUnsaved("Character details changed · unsaved changes");
     }
 
@@ -1774,6 +1775,8 @@ Dust turns in the projector beam. The reels begin to spin.
             || character.Data.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase)
             || character.Data.Attributes.Any(attribute => attribute.Key.Contains(query, StringComparison.CurrentCultureIgnoreCase)
                 || attribute.Value.Contains(query, StringComparison.CurrentCultureIgnoreCase))).ToList();
+        if (FilteredCharacters.SequenceEqual(matches))
+            return;
         FilteredCharacters.Clear();
         foreach (var character in matches)
             FilteredCharacters.Add(character);

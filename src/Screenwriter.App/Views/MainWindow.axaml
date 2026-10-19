@@ -552,22 +552,31 @@
                                         <DataTemplate x:DataType="vm:CharacterCardViewModel">
                                             <Border Classes="surface" Padding="10" Margin="0,0,0,8">
                                                 <StackPanel Spacing="8">
-                                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="5">
-                                                        <TextBox Text="{Binding Name, Mode=TwoWay}" FontSize="13" FontWeight="SemiBold" PlaceholderText="Character name" />
-                                                        <Button Grid.Column="1" Classes="chrome" Content="×" ToolTip.Tip="Remove character" Command="{Binding RemoveCommand}" />
+                                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="5">
+                                                        <TextBox Text="{Binding Name, Mode=TwoWay}" FontSize="13" FontWeight="SemiBold" PlaceholderText="Character name" IsVisible="{Binding IsEditing}" />
+                                                        <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" IsVisible="{Binding IsReadOnly}" />
+                                                        <Button Grid.Column="1" Classes="chrome" Content="✓" ToolTip.Tip="Save character details" Command="{Binding FinishEditingCommand}" IsVisible="{Binding IsEditing}" />
+                                                        <Button Grid.Column="1" Classes="chrome" Content="✎" ToolTip.Tip="Edit character details" Command="{Binding EditCommand}" IsVisible="{Binding IsReadOnly}" />
+                                                        <Button Grid.Column="2" Classes="chrome" Content="×" ToolTip.Tip="Remove character" Command="{Binding RemoveCommand}" />
                                                     </Grid>
                                                     <ItemsControl ItemsSource="{Binding Attributes}">
                                                         <ItemsControl.ItemTemplate>
                                                             <DataTemplate x:DataType="vm:CharacterAttributeViewModel">
                                                                 <Grid ColumnDefinitions="82,*,Auto" ColumnSpacing="4" Margin="0,0,0,4">
-                                                                    <TextBox Text="{Binding Key, Mode=TwoWay}" FontSize="10" PlaceholderText="Attribute" />
-                                                                    <TextBox Grid.Column="1" Text="{Binding Value, Mode=TwoWay}" FontSize="10" PlaceholderText="Add a detail" />
-                                                                    <Button Grid.Column="2" Classes="chrome" Content="×" ToolTip.Tip="Remove attribute" Command="{Binding RemoveCommand}" />
+                                                                    <Grid>
+                                                                        <TextBox Text="{Binding Key, Mode=TwoWay}" FontSize="10" PlaceholderText="Attribute" IsVisible="{Binding IsEditing}" />
+                                                                        <TextBlock Text="{Binding Key}" FontSize="10" VerticalAlignment="Center" TextWrapping="Wrap" IsVisible="{Binding IsReadOnly}" />
+                                                                    </Grid>
+                                                                    <Grid Grid.Column="1">
+                                                                        <TextBox Text="{Binding Value, Mode=TwoWay}" FontSize="10" PlaceholderText="Add a detail" IsVisible="{Binding IsEditing}" />
+                                                                        <TextBlock Text="{Binding Value}" FontSize="10" VerticalAlignment="Center" TextWrapping="Wrap" IsVisible="{Binding IsReadOnly}" />
+                                                                    </Grid>
+                                                                    <Button Grid.Column="2" Classes="chrome" Content="×" ToolTip.Tip="Remove attribute" Command="{Binding RemoveCommand}" IsVisible="{Binding IsEditing}" />
                                                                 </Grid>
                                                             </DataTemplate>
                                                         </ItemsControl.ItemTemplate>
                                                     </ItemsControl>
-                                                    <Button Classes="chrome" HorizontalAlignment="Left" Content="＋ Add attribute" Command="{Binding AddAttributeCommand}" />
+                                                    <Button Classes="chrome" HorizontalAlignment="Left" Content="＋ Add attribute" Command="{Binding AddAttributeCommand}" IsVisible="{Binding IsEditing}" />
                                                 </StackPanel>
                                             </Border>
                                         </DataTemplate>

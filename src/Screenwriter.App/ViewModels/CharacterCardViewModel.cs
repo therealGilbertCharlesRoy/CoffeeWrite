@@ -11,23 +11,28 @@ public partial class CharacterCardViewModel : ObservableObject
 {
     private readonly Action _markChanged;
     private readonly ICommand _addAttributeCommand;
-    public CharacterCardViewModel(CharacterProfile data, Action markChanged, Action<CharacterCardViewModel> remove)
+    public CharacterCardViewModel(CharacterProfile data, Action markChanged, Action<CharacterCardViewModel> remove, bool startEditing = false)
     {
         Data = data;
         _markChanged = markChanged;
-        Name = data.Name;
         RemoveCommand = new RelayCommand(() => remove(this));
+        EditCommand = new RelayCommand(() => IsEditing = true);
+        FinishEditingCommand = new RelayCommand(FinishEditing, () => !string.IsNullOrWhiteSpace(Name));
         _addAttributeCommand = new RelayCommand(AddAttribute);
+        Name = data.Name;
         MapX = data.MapX;
         MapY = data.MapY;
         Attributes = [];
+        IsEditing = startEditing;
         foreach (var pair in data.Attributes.OrderBy(pair => pair.Key))
-            AddAttributeRow(pair.Key, pair.Value);
+            AddAttributeRow(pair.Key, pair.Value, IsEditing);
     }
 
     public CharacterProfile Data { get; }
     public ObservableCollection<CharacterAttributeViewModel> Attributes { get; }
     public ICommand RemoveCommand { get; }
+    public IRelayCommand EditCommand { get; }
+    public IRelayCommand FinishEditingCommand { get; }
     public ICommand AddAttributeCommand => _addAttributeCommand;
 
     public double MapX { get; private set; }
@@ -36,9 +41,28 @@ public partial class CharacterCardViewModel : ObservableObject
     [ObservableProperty]
     public partial string Name { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsEditing { get; set; }
+
+    public bool IsReadOnly => !IsEditing;
+
+    partial void OnIsEditingChanged(bool value)
+    {
+        OnPropertyChanged(nameof(IsReadOnly));
+        foreach (var attribute in Attributes)
+            attribute.IsEditing = value;
+    }
+
     partial void OnNameChanged(string value)
     {
         Data.Name = value;
+        FinishEditingCommand.NotifyCanExecuteChanged();
+        _markChanged();
+    }
+
+    private void FinishEditing()
+    {
+        IsEditing = false;
         _markChanged();
     }
 
@@ -49,13 +73,13 @@ public partial class CharacterCardViewModel : ObservableObject
         while (Data.Attributes.ContainsKey(key))
             key = $"Attribute {++number}";
         Data.Attributes[key] = string.Empty;
-        AddAttributeRow(key, string.Empty);
+        AddAttributeRow(key, string.Empty, IsEditing);
         _markChanged();
     }
 
-    private void AddAttributeRow(string key, string value)
+    private void AddAttributeRow(string key, string value, bool isEditing)
     {
-        var row = new CharacterAttributeViewModel(Data, key, value, _markChanged);
+        var row = new CharacterAttributeViewModel(Data, key, value, _markChanged, isEditing);
         row.Removed += removed => Attributes.Remove(removed);
         Attributes.Add(row);
     }
@@ -87,16 +111,24 @@ public partial class CharacterAttributeViewModel : ObservableObject
     private string _key;
     private string _value;
 
-    public CharacterAttributeViewModel(CharacterProfile character, string key, string value, Action markChanged)
+    public CharacterAttributeViewModel(CharacterProfile character, string key, string value, Action markChanged, bool isEditing)
     {
         _character = character;
         _key = key;
         _value = value;
         _markChanged = markChanged;
+        IsEditing = isEditing;
         RemoveCommand = new RelayCommand(Remove);
     }
 
     public ICommand RemoveCommand { get; }
+
+    [ObservableProperty]
+    public partial bool IsEditing { get; set; }
+
+    public bool IsReadOnly => !IsEditing;
+
+    partial void OnIsEditingChanged(bool value) => OnPropertyChanged(nameof(IsReadOnly));
 
     public string Key
     {
