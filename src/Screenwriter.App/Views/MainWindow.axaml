@@ -16,30 +16,52 @@
         <ResourceDictionary>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
-                    <SolidColorBrush x:Key="WindowBackground">#F3F2EF</SolidColorBrush>
-                    <SolidColorBrush x:Key="PaneBackground">#F7F6F3</SolidColorBrush>
-                    <SolidColorBrush x:Key="ToolbarBackground">#FBFAF8</SolidColorBrush>
-                    <SolidColorBrush x:Key="SurfaceBackground">#FBFAF8</SolidColorBrush>
-                    <SolidColorBrush x:Key="SurfaceBorder">#E6E4DF</SolidColorBrush>
-                    <SolidColorBrush x:Key="PrimaryText">#292C27</SolidColorBrush>
-                    <SolidColorBrush x:Key="SecondaryText">#777970</SolidColorBrush>
-                    <SolidColorBrush x:Key="MutedText">#8D8E86</SolidColorBrush>
-                    <SolidColorBrush x:Key="CanvasBackground">#ECEBE7</SolidColorBrush>
-                    <SolidColorBrush x:Key="SoftBackground">#F3F2EE</SolidColorBrush>
-                    <SolidColorBrush x:Key="PaperBorder">#E2E0DB</SolidColorBrush>
+                    <SolidColorBrush x:Key="WindowBackground">#F8F9FD</SolidColorBrush>
+                    <SolidColorBrush x:Key="PaneBackground">#F2F3F7</SolidColorBrush>
+                    <SolidColorBrush x:Key="ToolbarBackground">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="SurfaceBackground">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="SurfaceBorder">#C0C9C2</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryText">#191C1F</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryText">#414944</SolidColorBrush>
+                    <SolidColorBrush x:Key="MutedText">#717974</SolidColorBrush>
+                    <SolidColorBrush x:Key="CanvasBackground">#F8F9FD</SolidColorBrush>
+                    <SolidColorBrush x:Key="SoftBackground">#F2F3F7</SolidColorBrush>
+                    <SolidColorBrush x:Key="PaperBorder">#C0C9C2</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryAccent">#346350</SolidColorBrush>
+                    <SolidColorBrush x:Key="OnPrimaryAccent">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryAccentHover">#3F6656</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryTint">#EBF3EE</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryAccent">#5F588B</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryTint">#F0EEF8</SolidColorBrush>
+                    <SolidColorBrush x:Key="TertiaryAccent">#8A4830</SolidColorBrush>
+                    <SolidColorBrush x:Key="TertiaryTint">#FAF0EB</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptPaper">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptInk">#191C1F</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptMuted">#717974</SolidColorBrush>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
-                    <SolidColorBrush x:Key="WindowBackground">#1C201E</SolidColorBrush>
-                    <SolidColorBrush x:Key="PaneBackground">#222724</SolidColorBrush>
-                    <SolidColorBrush x:Key="ToolbarBackground">#272C29</SolidColorBrush>
-                    <SolidColorBrush x:Key="SurfaceBackground">#292F2C</SolidColorBrush>
-                    <SolidColorBrush x:Key="SurfaceBorder">#3C433F</SolidColorBrush>
-                    <SolidColorBrush x:Key="PrimaryText">#E8E9E4</SolidColorBrush>
-                    <SolidColorBrush x:Key="SecondaryText">#AAAEA7</SolidColorBrush>
-                    <SolidColorBrush x:Key="MutedText">#929A93</SolidColorBrush>
-                    <SolidColorBrush x:Key="CanvasBackground">#191D1B</SolidColorBrush>
-                    <SolidColorBrush x:Key="SoftBackground">#303733</SolidColorBrush>
-                    <SolidColorBrush x:Key="PaperBorder">#49504B</SolidColorBrush>
+                    <SolidColorBrush x:Key="WindowBackground">#202427</SolidColorBrush>
+                    <SolidColorBrush x:Key="PaneBackground">#272C29</SolidColorBrush>
+                    <SolidColorBrush x:Key="ToolbarBackground">#2E3134</SolidColorBrush>
+                    <SolidColorBrush x:Key="SurfaceBackground">#303539</SolidColorBrush>
+                    <SolidColorBrush x:Key="SurfaceBorder">#49504B</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryText">#EFF1F4</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryText">#C0C9C2</SolidColorBrush>
+                    <SolidColorBrush x:Key="MutedText">#9DA7A0</SolidColorBrush>
+                    <SolidColorBrush x:Key="CanvasBackground">#202427</SolidColorBrush>
+                    <SolidColorBrush x:Key="SoftBackground">#363B3F</SolidColorBrush>
+                    <SolidColorBrush x:Key="PaperBorder">#59615C</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryAccent">#A0D1BA</SolidColorBrush>
+                    <SolidColorBrush x:Key="OnPrimaryAccent">#002116</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryAccentHover">#BBEED5</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryTint">#1F3B30</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryAccent">#CEC5FF</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryTint">#38334E</SolidColorBrush>
+                    <SolidColorBrush x:Key="TertiaryAccent">#FFB59C</SolidColorBrush>
+                    <SolidColorBrush x:Key="TertiaryTint">#422C25</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptPaper">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptInk">#191C1F</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptMuted">#717974</SolidColorBrush>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
@@ -48,14 +70,25 @@
     <Window.Styles>
         <Style Selector="Button.chrome">
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="10,7" />
-            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="9,5" />
+            <Setter Property="CornerRadius" Value="4" />
             <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontSize" Value="12" />
         </Style>
         <Style Selector="Button.chrome:pointerover">
             <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
+        </Style>
+        <Style Selector="Button.chrome:focus">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
+        </Style>
+        <Style Selector="Button.chrome.selected">
+            <Setter Property="Background" Value="{DynamicResource PrimaryTint}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style Selector="Button.chrome.paneToggle">
             <Setter Property="Width" Value="30" />
@@ -68,48 +101,83 @@
             <Setter Property="FontSize" Value="17" />
         </Style>
         <Style Selector="Button.action">
-            <Setter Property="Background" Value="#263B34" />
-            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryAccent}" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="13,8" />
-            <Setter Property="CornerRadius" Value="6" />
-            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontSize" Value="12" />
         </Style>
         <Style Selector="Button.action:pointerover">
-            <Setter Property="Background" Value="#385348" />
+            <Setter Property="Background" Value="{DynamicResource PrimaryAccentHover}" />
         </Style>
         <Style Selector="Button.tab">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0,0,0,2" />
             <Setter Property="BorderBrush" Value="Transparent" />
-            <Setter Property="Padding" Value="0,12" />
+            <Setter Property="Padding" Value="0,10" />
             <Setter Property="CornerRadius" Value="0" />
             <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="11" />
+        </Style>
+        <Style Selector="Button.tab:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
+        </Style>
+        <Style Selector="Button.tab.selected">
+            <Setter Property="Background" Value="{DynamicResource PrimaryTint}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style Selector="Border.surface">
             <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="8,6" />
+        </Style>
+        <Style Selector="TextBox:focus">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
+        </Style>
+        <Style Selector="TextBox.scriptInput">
+            <Setter Property="Background" Value="{DynamicResource ScriptPaper}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PaperBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource ScriptInk}" />
+            <Setter Property="FontFamily" Value="Courier New" />
+            <Setter Property="Padding" Value="8" />
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="FontSize" Value="12" />
         </Style>
     </Window.Styles>
 
-    <Grid RowDefinitions="62,*,28">
+    <Grid RowDefinitions="56,*,30">
         <!-- Application header -->
         <Border Grid.Row="0" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="0,0,0,1">
             <Grid ColumnDefinitions="Auto,*,Auto" Margin="20,0">
                 <StackPanel Orientation="Horizontal" Spacing="11" VerticalAlignment="Center">
-                    <Border Width="30" Height="30" Background="#263B34" CornerRadius="7">
-                        <TextBlock Text="D" Foreground="#F5F1E9" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Border Width="30" Height="30" Background="{DynamicResource PrimaryAccent}" CornerRadius="4">
+                        <TextBlock Text="D" Foreground="{DynamicResource OnPrimaryAccent}" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel Spacing="1" VerticalAlignment="Center">
-                        <TextBlock Text="DRAFTROOM" FontSize="11" FontWeight="Bold" LetterSpacing="1.7" Foreground="#263B34" />
-                        <TextBlock Text="THE WRITER'S DESK" FontSize="9" LetterSpacing="1.4" Foreground="#97978F" />
+                        <TextBlock Text="DRAFTROOM" FontSize="11" FontWeight="Bold" LetterSpacing="1.7" Foreground="{DynamicResource PrimaryAccent}" />
+                        <TextBlock Text="THE WRITER'S DESK" FontSize="9" LetterSpacing="1.2" Foreground="{DynamicResource MutedText}" />
                     </StackPanel>
-                    <Border Width="1" Height="28" Background="#E8E6E1" Margin="9,0" />
+                    <Border Width="1" Height="28" Background="{DynamicResource SurfaceBorder}" Margin="9,0" />
                     <StackPanel Spacing="1" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding ProjectTitle}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
+                        <TextBlock Text="{Binding ProjectTitle}" FontFamily="Georgia" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                         <TextBlock Text="{Binding SaveStateText}" FontSize="11" Foreground="{DynamicResource SecondaryText}" />
                     </StackPanel>
                 </StackPanel>
@@ -144,7 +212,7 @@
                     <Grid ColumnDefinitions="*,Auto">
                         <StackPanel Spacing="3">
                             <TextBlock Text="STORY MAP" FontSize="10" FontWeight="Bold" LetterSpacing="1.6" Foreground="{DynamicResource MutedText}" />
-                            <TextBlock Text="{Binding StoryPanelTitle}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
+                            <TextBlock Text="{Binding StoryPanelTitle}" FontFamily="Georgia" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
                             <Button Classes="chrome" Content="⤢" ToolTip.Tip="Expand beat board" Command="{Binding ToggleBeatBoardSizeCommand}" />
@@ -152,8 +220,8 @@
                     </Grid>
                     <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,18,0,14">
                         <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                            <Button Classes="chrome" Content="Beats" Command="{Binding ShowLeftPanelCommand}" CommandParameter="Beats" />
-                            <Button Classes="chrome" Content="Episodes" IsVisible="{Binding IsSeriesProject}" Command="{Binding ShowLeftPanelCommand}" CommandParameter="Episodes" />
+                            <Button Classes="chrome" Classes.selected="{Binding ShowBeatBoardContent}" Content="Beats" Command="{Binding ShowLeftPanelCommand}" CommandParameter="Beats" />
+                            <Button Classes="chrome" Classes.selected="{Binding ShowEpisodeContent}" Content="Episodes" IsVisible="{Binding IsSeriesProject}" Command="{Binding ShowLeftPanelCommand}" CommandParameter="Episodes" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
                             <Button Classes="chrome" Content="＋ Season" IsVisible="{Binding ShowEpisodeContent}" Click="AddSeason_Click" />
@@ -288,7 +356,7 @@
             <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="44,40,Auto,42,*">
                 <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                     <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                        <TextBlock Text="SCREENPLAY" FontSize="10" FontWeight="Bold" LetterSpacing="1.4" Foreground="#8A8B84" VerticalAlignment="Center" />
+                        <TextBlock Text="SCREENPLAY" FontSize="10" FontWeight="Bold" LetterSpacing="1.4" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
                         <ComboBox Width="136" ItemsSource="{Binding FormatProfiles}" SelectedItem="{Binding SelectedFormatProfile, Mode=TwoWay}" FontSize="11">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
@@ -318,7 +386,7 @@
                 <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                     <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="16,0">
                         <Button Classes="chrome" Content="‹" ToolTip.Tip="Go to previous page" Click="PreviousPage_Click" />
-                        <TextBlock Text="{Binding CurrentPageIndicator}" FontSize="10" Foreground="#74766F" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding CurrentPageIndicator}" FontSize="10" Foreground="{DynamicResource SecondaryText}" VerticalAlignment="Center" />
                         <Button Classes="chrome" Content="›" ToolTip.Tip="Go to next page" Click="NextPage_Click" />
                         <Button Classes="chrome" Content="Undo" ToolTip.Tip="Undo (Ctrl+Z)" Click="Undo_Click" />
                         <Button Classes="chrome" Content="Redo" ToolTip.Tip="Redo (Ctrl+Y)" Click="Redo_Click" />
@@ -326,7 +394,7 @@
                         <Button Classes="chrome" Content="Spellcheck" ToolTip.Tip="Check spelling on this device" Command="{Binding CheckSpellingCommand}" />
                         <Button Classes="chrome" Content="{Binding WritingSurfaceModeText}" ToolTip.Tip="Switch between writing and page preview" Command="{Binding TogglePagePreviewCommand}" />
                         <Button Classes="chrome" Content="−" ToolTip.Tip="Zoom out" />
-                        <TextBlock Text="100%" FontSize="11" Foreground="#74766F" VerticalAlignment="Center" />
+                        <TextBlock Text="100%" FontSize="11" Foreground="{DynamicResource SecondaryText}" VerticalAlignment="Center" />
                         <Button Classes="chrome" Content="＋" ToolTip.Tip="Zoom in" />
                     </StackPanel>
                 </ScrollViewer>
@@ -397,25 +465,25 @@
                 </ScrollViewer>
                 <ScrollViewer Grid.Row="4" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                     <Grid>
-                        <Border Width="670" MinHeight="845" HorizontalAlignment="Center" Background="#FFF" BorderBrush="{DynamicResource PaperBorder}" BorderThickness="1" Margin="0,10,0,32" Padding="90,74" IsVisible="{Binding IsWritingSurfaceVisible}">
+                        <Border Width="670" MinHeight="845" HorizontalAlignment="Center" Background="{DynamicResource ScriptPaper}" BorderBrush="{DynamicResource PaperBorder}" BorderThickness="1" CornerRadius="6" Margin="0,10,0,32" Padding="90,74" IsVisible="{Binding IsWritingSurfaceVisible}">
                             <Grid RowDefinitions="Auto,*">
-                                <TextBlock Text="{Binding SelectedFormatProfile.DisplayName}" HorizontalAlignment="Right" FontFamily="Courier New" FontSize="9" Foreground="#777" />
-                                <edit:TextEditor x:Name="ScriptEditor" Grid.Row="1" FontFamily="Courier New" FontSize="12" Foreground="#171717" Background="White" BorderThickness="0" Padding="0" WordWrap="True" ShowLineNumbers="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden" MinHeight="650" Margin="0,58,0,0" />
+                                <TextBlock Text="{Binding SelectedFormatProfile.DisplayName}" HorizontalAlignment="Right" FontFamily="Courier New" FontSize="9" Foreground="{DynamicResource ScriptMuted}" />
+                                <edit:TextEditor x:Name="ScriptEditor" Grid.Row="1" FontFamily="Courier New" FontSize="12" Foreground="{DynamicResource ScriptInk}" Background="{DynamicResource ScriptPaper}" BorderThickness="0" Padding="0" WordWrap="True" ShowLineNumbers="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden" MinHeight="650" Margin="0,58,0,0" />
                             </Grid>
                         </Border>
-                        <Border Width="670" MinHeight="845" HorizontalAlignment="Center" Background="#FFF" BorderBrush="{DynamicResource PaperBorder}" BorderThickness="1" Margin="0,10,0,32" Padding="34,46" IsVisible="{Binding IsAudioVisualWritingVisible}">
+                        <Border Width="670" MinHeight="845" HorizontalAlignment="Center" Background="{DynamicResource ScriptPaper}" BorderBrush="{DynamicResource PaperBorder}" BorderThickness="1" CornerRadius="6" Margin="0,10,0,32" Padding="34,46" IsVisible="{Binding IsAudioVisualWritingVisible}">
                             <Grid RowDefinitions="Auto,*,Auto">
                                 <Grid ColumnDefinitions="*,*" ColumnSpacing="14" Margin="0,0,0,12">
-                                    <TextBlock Text="AUDIO" FontSize="9" FontWeight="Bold" LetterSpacing="0.8" Foreground="#777" />
-                                    <TextBlock Grid.Column="1" Text="VISUAL" FontSize="9" FontWeight="Bold" LetterSpacing="0.8" Foreground="#777" />
+                                    <TextBlock Text="AUDIO" FontSize="9" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource ScriptMuted}" />
+                                    <TextBlock Grid.Column="1" Text="VISUAL" FontSize="9" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource ScriptMuted}" />
                                 </Grid>
                                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
                                     <ItemsControl ItemsSource="{Binding AudioVisualWritingRows}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="vm:AudioVisualWritingRowViewModel">
                                                 <Grid ColumnDefinitions="*,*" ColumnSpacing="14" Margin="0,0,0,8">
-                                                    <TextBox Text="{Binding LeftEditorText, Mode=OneWay}" Grid.ColumnSpan="{Binding LeftColumnSpan}" Tag="audio" PlaceholderText="{Binding LeftPlaceholder}" IsEnabled="{Binding HasLeftLine}" MinHeight="52" TextWrapping="Wrap" AcceptsReturn="False" FontFamily="Courier New" FontSize="12" Padding="8" GotFocus="AudioVisualInput_GotFocus" TextChanged="AudioVisualInput_TextChanged" />
-                                                    <TextBox Grid.Column="1" Text="{Binding RightText, Mode=OneWay}" Tag="visual" PlaceholderText="{Binding RightPlaceholder}" IsVisible="{Binding HasRightColumn}" IsEnabled="{Binding HasRightLine}" MinHeight="52" TextWrapping="Wrap" AcceptsReturn="False" FontFamily="Courier New" FontSize="12" Padding="8" GotFocus="AudioVisualInput_GotFocus" TextChanged="AudioVisualInput_TextChanged" />
+                                                    <TextBox Classes="scriptInput" Text="{Binding LeftEditorText, Mode=OneWay}" Grid.ColumnSpan="{Binding LeftColumnSpan}" Tag="audio" PlaceholderText="{Binding LeftPlaceholder}" IsEnabled="{Binding HasLeftLine}" MinHeight="52" TextWrapping="Wrap" AcceptsReturn="False" FontSize="12" GotFocus="AudioVisualInput_GotFocus" TextChanged="AudioVisualInput_TextChanged" />
+                                                    <TextBox Classes="scriptInput" Grid.Column="1" Text="{Binding RightText, Mode=OneWay}" Tag="visual" PlaceholderText="{Binding RightPlaceholder}" IsVisible="{Binding HasRightColumn}" IsEnabled="{Binding HasRightLine}" MinHeight="52" TextWrapping="Wrap" AcceptsReturn="False" FontSize="12" GotFocus="AudioVisualInput_GotFocus" TextChanged="AudioVisualInput_TextChanged" />
                                                 </Grid>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
@@ -432,34 +500,34 @@
                                         <TextBlock Text="{Binding PageNumber, StringFormat='Page {0}'}" IsVisible="{Binding IsScriptPage}" FontSize="10" Foreground="{DynamicResource SecondaryText}" VerticalAlignment="Center" />
                                         <Button Grid.Column="1" Classes="chrome" Content="Edit page" Tag="{Binding StartOffset}" Click="EditPreviewPage_Click" />
                                     </Grid>
-                                    <Border Width="670" Height="{Binding PageHeight}" HorizontalAlignment="Center" Background="#FFF" BorderBrush="{DynamicResource PaperBorder}" BorderThickness="1" Padding="{Binding PagePadding}">
+                                    <Border Width="670" Height="{Binding PageHeight}" HorizontalAlignment="Center" Background="{DynamicResource ScriptPaper}" BorderBrush="{DynamicResource PaperBorder}" BorderThickness="1" CornerRadius="6" Padding="{Binding PagePadding}">
                                         <Grid>
                                         <Grid IsVisible="{Binding IsTitlePage}" RowDefinitions="*,Auto,*">
                                             <StackPanel Grid.Row="1" Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Title}" FontFamily="Courier New" FontSize="16" FontWeight="SemiBold" Foreground="#171717" HorizontalAlignment="Center" />
-                                                <TextBlock Text="{Binding Subtitle}" FontFamily="Courier New" FontSize="12" Foreground="#333" HorizontalAlignment="Center" />
-                                                <TextBlock Text="by" FontFamily="Courier New" FontSize="12" Foreground="#333" HorizontalAlignment="Center" />
-                                                <TextBlock Text="{Binding Author}" FontFamily="Courier New" FontSize="12" Foreground="#333" HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding Title}" FontFamily="Courier New" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource ScriptInk}" HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding Subtitle}" FontFamily="Courier New" FontSize="12" Foreground="{DynamicResource ScriptInk}" HorizontalAlignment="Center" />
+                                                <TextBlock Text="by" FontFamily="Courier New" FontSize="12" Foreground="{DynamicResource ScriptInk}" HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding Author}" FontFamily="Courier New" FontSize="12" Foreground="{DynamicResource ScriptInk}" HorizontalAlignment="Center" />
                                             </StackPanel>
                                             <StackPanel Grid.Row="2" Spacing="3" VerticalAlignment="Bottom">
-                                                <TextBlock Text="{Binding DraftDate}" FontFamily="Courier New" FontSize="10" Foreground="#333" />
-                                                <TextBlock Text="{Binding Contact}" FontFamily="Courier New" FontSize="10" Foreground="#333" />
+                                                <TextBlock Text="{Binding DraftDate}" FontFamily="Courier New" FontSize="10" Foreground="{DynamicResource ScriptInk}" />
+                                                <TextBlock Text="{Binding Contact}" FontFamily="Courier New" FontSize="10" Foreground="{DynamicResource ScriptInk}" />
                                             </StackPanel>
                                         </Grid>
                                         <Grid IsVisible="{Binding IsScriptPage}" RowDefinitions="Auto,Auto,*">
-                                            <TextBlock Grid.Row="0" Text="{Binding PageNumber}" IsVisible="{Binding ShowPageNumber}" HorizontalAlignment="Right" FontFamily="Courier New" FontSize="10" Foreground="#252525" Margin="0,0,0,22" />
+                                            <TextBlock Grid.Row="0" Text="{Binding PageNumber}" IsVisible="{Binding ShowPageNumber}" HorizontalAlignment="Right" FontFamily="Courier New" FontSize="10" Foreground="{DynamicResource ScriptInk}" Margin="0,0,0,22" />
                                             <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="16" IsVisible="{Binding IsTwoColumn}" Margin="0,0,0,8">
-                                                <TextBlock Text="AUDIO" FontSize="9" FontWeight="Bold" Foreground="#777" />
-                                                <TextBlock Grid.Column="1" Text="VISUAL" FontSize="9" FontWeight="Bold" Foreground="#777" />
+                                                <TextBlock Text="AUDIO" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource ScriptMuted}" />
+                                                <TextBlock Grid.Column="1" Text="VISUAL" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource ScriptMuted}" />
                                             </Grid>
                                             <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Hidden">
                                                 <ItemsControl ItemsSource="{Binding Rows}">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate x:DataType="vm:ScriptPreviewRowViewModel">
                                                             <Grid ColumnDefinitions="*,*" ColumnSpacing="16" Margin="{Binding Margin}">
-                                                                <TextBlock Text="{Binding LeftText}" MinHeight="14" LineHeight="14" TextWrapping="NoWrap" FontFamily="Courier New" FontSize="12" Foreground="#171717" />
-                                                                <TextBlock Grid.Column="1" Text="{Binding RightText}" MinHeight="14" LineHeight="14" TextWrapping="NoWrap" FontFamily="Courier New" FontSize="12" Foreground="#171717" />
-                                                                <TextBlock Grid.ColumnSpan="2" Text="{Binding FullText}" MinHeight="14" LineHeight="14" TextWrapping="NoWrap" FontFamily="Courier New" FontSize="12" Foreground="#171717" />
+                                                                <TextBlock Text="{Binding LeftText}" MinHeight="14" LineHeight="14" TextWrapping="NoWrap" FontFamily="Courier New" FontSize="12" Foreground="{DynamicResource ScriptInk}" />
+                                                                <TextBlock Grid.Column="1" Text="{Binding RightText}" MinHeight="14" LineHeight="14" TextWrapping="NoWrap" FontFamily="Courier New" FontSize="12" Foreground="{DynamicResource ScriptInk}" />
+                                                                <TextBlock Grid.ColumnSpan="2" Text="{Binding FullText}" MinHeight="14" LineHeight="14" TextWrapping="NoWrap" FontFamily="Courier New" FontSize="12" Foreground="{DynamicResource ScriptInk}" />
                                                             </Grid>
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
@@ -484,16 +552,16 @@
             <Border Grid.Column="5" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1,0,0,0">
                 <Grid RowDefinitions="Auto,Auto,*" Margin="18,18,18,14" IsVisible="{Binding IsStoryToolsVisible}">
                     <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                        <TextBlock Text="STORY TOOLS" FontSize="10" FontWeight="Bold" LetterSpacing="1.5" Foreground="#8D8E86" VerticalAlignment="Center" />
-                        <Border Background="#F0EEE9" CornerRadius="4" Padding="7,3">
-                            <TextBlock Text="AI PREVIEW" FontSize="8" FontWeight="Bold" LetterSpacing="0.7" Foreground="#77786F" />
+                        <TextBlock Text="STORY TOOLS" FontSize="10" FontWeight="Bold" LetterSpacing="1.5" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
+                        <Border Background="{DynamicResource SecondaryTint}" CornerRadius="4" Padding="7,3">
+                            <TextBlock Text="AI PREVIEW" FontSize="8" FontWeight="Bold" LetterSpacing="0.7" Foreground="{DynamicResource SecondaryAccent}" />
                         </Border>
                     </StackPanel>
                     <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" Margin="0,15,0,0">
-                        <Button Classes="tab" Content="Research" Command="{Binding ShowToolCommand}" CommandParameter="Research" />
-                        <Button Grid.Column="1" Classes="tab" Content="Characters" Command="{Binding ShowToolCommand}" CommandParameter="Characters" />
-                        <Button Grid.Column="2" Classes="tab" Content="Relations" Command="{Binding ShowToolCommand}" CommandParameter="Relationships" />
-                        <Button Grid.Column="3" Classes="tab" Content="Drive" Command="{Binding ShowToolCommand}" CommandParameter="Drive" />
+                        <Button Classes="tab" Classes.selected="{Binding ShowResearch}" Content="Research" Command="{Binding ShowToolCommand}" CommandParameter="Research" />
+                        <Button Grid.Column="1" Classes="tab" Classes.selected="{Binding ShowCharacters}" Content="Characters" Command="{Binding ShowToolCommand}" CommandParameter="Characters" />
+                        <Button Grid.Column="2" Classes="tab" Classes.selected="{Binding ShowRelationships}" Content="Relations" Command="{Binding ShowToolCommand}" CommandParameter="Relationships" />
+                        <Button Grid.Column="3" Classes="tab" Classes.selected="{Binding ShowDrive}" Content="Drive" Command="{Binding ShowToolCommand}" CommandParameter="Drive" />
                     </Grid>
                     <Grid Grid.Row="2" Margin="0,17,0,0">
                         <StackPanel IsVisible="{Binding ShowDrive}" Spacing="14">
@@ -515,7 +583,7 @@
                                     <TextBlock Text="Local saving always happens first. Auto-sync is optional and can be turned off at any time." FontSize="11" LineHeight="16" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                                 </StackPanel>
                             </Border>
-                            <Border IsVisible="{Binding HasDriveConflict}" Background="{DynamicResource SoftBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1" CornerRadius="8" Padding="13">
+                            <Border IsVisible="{Binding HasDriveConflict}" Background="{DynamicResource TertiaryTint}" BorderBrush="{DynamicResource TertiaryAccent}" BorderThickness="1" CornerRadius="6" Padding="13">
                                 <StackPanel Spacing="9">
                                     <TextBlock Text="Choose which version to keep" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                                     <TextBlock Text="Both versions are preserved. The Drive copy is also saved locally as:" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
@@ -530,10 +598,10 @@
                                 <StackPanel Spacing="8">
                                     <TextBlock Text="Research assistant" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                                     <TextBlock Text="AI research is planned for a future release. It will be available to subscribers when the service is ready." FontSize="12" LineHeight="18" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
-                                    <TextBlock Text="This preview works offline and sends no data." FontSize="10" TextWrapping="Wrap" Foreground="#91928B" />
+                            <TextBlock Text="This preview works offline and sends no data." FontSize="10" TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" />
                                 </StackPanel>
                             </Border>
-                            <TextBlock Text="YOUR NOTES" FontSize="9" FontWeight="Bold" LetterSpacing="1.2" Foreground="#92938B" />
+                            <TextBlock Text="YOUR NOTES" FontSize="9" FontWeight="Bold" LetterSpacing="1.2" Foreground="{DynamicResource MutedText}" />
                             <Border Classes="surface" Padding="13">
                                 <TextBlock Text="Keep research and story questions close while you write." FontSize="12" LineHeight="18" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                             </Border>
@@ -543,8 +611,8 @@
                             <StackPanel Spacing="12">
                                 <Grid ColumnDefinitions="*,Auto">
                                     <StackPanel Spacing="3">
-                                        <TextBlock Text="CAST" FontSize="9" FontWeight="Bold" LetterSpacing="1.2" Foreground="#92938B" />
-                                        <TextBlock Text="Characters" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
+                                        <TextBlock Text="CAST" FontSize="9" FontWeight="Bold" LetterSpacing="1.2" Foreground="{DynamicResource MutedText}" />
+                                        <TextBlock Text="Characters" FontFamily="Georgia" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                                     </StackPanel>
                                     <Button Grid.Column="1" Classes="chrome" Content="＋" ToolTip.Tip="Add a character" Command="{Binding AddCharacterCommand}" />
                                 </Grid>
@@ -592,8 +660,8 @@
                             <StackPanel Spacing="12">
                                 <Grid ColumnDefinitions="*,Auto">
                                     <StackPanel Spacing="3">
-                                        <TextBlock Text="CONNECTIONS" FontSize="9" FontWeight="Bold" LetterSpacing="1.2" Foreground="#92938B" />
-                                        <TextBlock Text="Relationships" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
+                                        <TextBlock Text="CONNECTIONS" FontSize="9" FontWeight="Bold" LetterSpacing="1.2" Foreground="{DynamicResource MutedText}" />
+                                        <TextBlock Text="Relationships" FontFamily="Georgia" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                                     </StackPanel>
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="3">
                                         <Button Classes="chrome" Content="＋" ToolTip.Tip="Add a relationship; create two characters first" IsEnabled="{Binding CanAddRelationship}" Command="{Binding AddRelationshipCommand}" />
@@ -610,7 +678,7 @@
                                     </StackPanel>
                                     <Border Classes="surface" Padding="0" ClipToBounds="True">
                                         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Height="430">
-                                            <Canvas x:Name="RelationshipMapCanvas" Width="620" Height="500" Background="#F5F4F0"
+                                            <Canvas x:Name="RelationshipMapCanvas" Width="620" Height="500" Background="{DynamicResource CanvasBackground}"
                                                     PointerPressed="RelationshipMapCanvas_PointerPressed" PointerMoved="RelationshipMapCanvas_PointerMoved" PointerReleased="RelationshipMapCanvas_PointerReleased">
                                                 <Canvas.RenderTransform>
                                                     <TransformGroup>
@@ -622,7 +690,7 @@
                                                     <ItemsControl.ItemsPanel><ItemsPanelTemplate><Canvas /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate x:DataType="vm:RelationshipCardViewModel">
-                                                            <shapes:Line StartPoint="{Binding LineStart}" EndPoint="{Binding LineEnd}" Stroke="#91A095" StrokeThickness="2" />
+                                                            <shapes:Line StartPoint="{Binding LineStart}" EndPoint="{Binding LineEnd}" Stroke="{DynamicResource PrimaryAccent}" StrokeThickness="2" />
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
@@ -636,8 +704,8 @@
                                                     </ItemsControl.Styles>
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate x:DataType="vm:RelationshipCardViewModel">
-                                                            <Border Background="#FFFEFC" BorderBrush="#D8D8D1" BorderThickness="1" CornerRadius="4" Padding="5,2">
-                                                                <TextBlock Text="{Binding MapLabel}" FontSize="9" Foreground="#59665B" />
+                                                            <Border Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1" CornerRadius="4" Padding="5,2">
+                                                                <TextBlock Text="{Binding MapLabel}" FontSize="9" Foreground="{DynamicResource PrimaryAccent}" />
                                                             </Border>
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
@@ -652,11 +720,11 @@
                                                     </ItemsControl.Styles>
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate x:DataType="vm:CharacterCardViewModel">
-                                                            <Border Width="172" MinHeight="92" Classes="surface" Padding="10" Background="#FFFEFC"
+                                                            <Border Width="172" MinHeight="92" Classes="surface" Padding="10" Background="{DynamicResource SurfaceBackground}"
                                                                     PointerPressed="MapCharacter_PointerPressed" PointerMoved="MapCharacter_PointerMoved" PointerReleased="MapCharacter_PointerReleased">
                                                                 <StackPanel Spacing="4">
-                                                                    <TextBlock Text="CHARACTER" FontSize="8" FontWeight="Bold" LetterSpacing="0.8" Foreground="#92938B" />
-                                                                    <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#252722" />
+                                                                    <TextBlock Text="CHARACTER" FontSize="8" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource MutedText}" />
+                                                                    <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource PrimaryText}" />
                                                                 </StackPanel>
                                                             </Border>
                                                         </DataTemplate>
@@ -718,11 +786,11 @@
         <Border Grid.Row="2" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="0,1,0,0">
             <Grid ColumnDefinitions="*,Auto" Margin="20,0">
                 <StackPanel Orientation="Horizontal" Spacing="15" VerticalAlignment="Center">
-                    <TextBlock Text="Page 1 of 1" FontSize="10" Foreground="#85867F" />
-                    <TextBlock Text="·" FontSize="10" Foreground="#B0B0AA" />
-                    <TextBlock Text="Movie format" FontSize="10" Foreground="#85867F" />
+                    <TextBlock Text="Page 1 of 1" FontSize="10" Foreground="{DynamicResource MutedText}" />
+                    <TextBlock Text="·" FontSize="10" Foreground="{DynamicResource SurfaceBorder}" />
+                    <TextBlock Text="Movie format" FontSize="10" Foreground="{DynamicResource MutedText}" />
                 </StackPanel>
-                <TextBlock Grid.Column="1" Text="LOCAL PROJECT  ·  OFFLINE READY" FontSize="9" FontWeight="SemiBold" LetterSpacing="0.9" Foreground="#81877F" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="LOCAL PROJECT  ·  OFFLINE READY" FontSize="9" FontWeight="SemiBold" LetterSpacing="0.9" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
             </Grid>
         </Border>
 
