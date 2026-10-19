@@ -84,6 +84,15 @@
         <Style Selector="Button.chrome:focus">
             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
         </Style>
+        <Style Selector="Button.beatCardButton">
+            <Setter Property="Background" Value="#F8F9FD" />
+            <Setter Property="BorderBrush" Value="#8C9991" />
+            <Setter Property="Foreground" Value="#202522" />
+        </Style>
+        <Style Selector="Button.beatCardButton:pointerover">
+            <Setter Property="Background" Value="#E9EEE9" />
+            <Setter Property="BorderBrush" Value="#526159" />
+        </Style>
         <Style Selector="Button.chrome.selected">
             <Setter Property="Background" Value="{DynamicResource PrimaryTint}" />
             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
@@ -252,7 +261,7 @@
                                                                     <StackPanel Spacing="5" IsVisible="{Binding IsReadOnly}">
                                                                         <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#202522" />
                                                                         <TextBlock Text="{Binding Notes}" FontSize="11" LineHeight="16" TextWrapping="Wrap" IsVisible="{Binding HasDescription}" Foreground="#414944" />
-                                                                        <Border Background="{DynamicResource ToolbarBackground}" CornerRadius="4" Padding="7,4" HorizontalAlignment="Left">
+                                                                        <Border Background="#F8F9FD" BorderBrush="#8C9991" BorderThickness="1" CornerRadius="4" Padding="7,4" HorizontalAlignment="Left">
                                                                             <TextBlock Text="{Binding LinkedSceneTitle}" FontSize="10" Foreground="#414944" TextTrimming="CharacterEllipsis" MaxWidth="230" />
                                                                         </Border>
                                                                     </StackPanel>
@@ -281,12 +290,12 @@
                                                                         <Button Grid.Column="1" Classes="action" Content="{Binding FinishEditingText}" Command="{Binding FinishEditingCommand}" Padding="10,5" />
                                                                     </Grid>
                                                                     <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsReadOnly}">
-                                                                        <Button Classes="chrome" Content="Edit" HorizontalAlignment="Left" Command="{Binding EditCommand}" />
+                                                                        <Button Classes="chrome beatCardButton" Content="Edit" HorizontalAlignment="Left" Command="{Binding EditCommand}" />
                                                                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2">
-                                                                            <Button Classes="chrome" Content="↗" ToolTip.Tip="Go to linked scene" Command="{Binding NavigateCommand}" IsVisible="{Binding CanNavigateToScene}" Padding="6,2" />
-                                                                            <Button Classes="chrome" Content="↑" ToolTip.Tip="Move beat up" Command="{Binding MoveUpCommand}" Padding="6,2" />
-                                                                            <Button Classes="chrome" Content="↓" ToolTip.Tip="Move beat down" Command="{Binding MoveDownCommand}" Padding="6,2" />
-                                                                            <Button Classes="chrome" Content="×" ToolTip.Tip="Remove beat" Command="{Binding RemoveCommand}" Padding="6,2" />
+                                                                            <Button Classes="chrome beatCardButton" Content="↗" ToolTip.Tip="Go to linked scene" Command="{Binding NavigateCommand}" IsVisible="{Binding CanNavigateToScene}" Padding="6,2" />
+                                                                            <Button Classes="chrome beatCardButton" Content="↑" ToolTip.Tip="Move beat up" Command="{Binding MoveUpCommand}" Padding="6,2" />
+                                                                            <Button Classes="chrome beatCardButton" Content="↓" ToolTip.Tip="Move beat down" Command="{Binding MoveDownCommand}" Padding="6,2" />
+                                                                            <Button Classes="chrome beatCardButton" Content="×" ToolTip.Tip="Remove beat" Command="{Binding RemoveCommand}" Padding="6,2" />
                                                                         </StackPanel>
                                                                     </Grid>
                                                                 </StackPanel>
