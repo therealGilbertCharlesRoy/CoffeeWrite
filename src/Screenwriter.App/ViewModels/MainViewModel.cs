@@ -302,14 +302,14 @@ Dust turns in the projector beam. The reels begin to spin.
     public partial string ReplaceText { get; set; } = string.Empty;
 
     public GridLength BeatBoardWidth => IsBeatBoardVisible
-        ? new GridLength(IsBeatBoardExpanded ? 5 : 4, GridUnitType.Star)
+        ? new GridLength(IsBeatBoardExpanded ? 5 : 3, GridUnitType.Star)
         : new GridLength(36);
 
     public GridLength BeatBoardSplitterWidth => IsBeatBoardVisible ? new GridLength(8) : new GridLength(0);
     public string BeatBoardToggleGlyph => IsBeatBoardVisible ? "‹" : "›";
     public string BeatBoardToggleToolTip => IsBeatBoardVisible ? "Collapse beat board" : "Expand beat board";
 
-    public GridLength EditorWidth => new(IsBeatBoardVisible && IsBeatBoardExpanded ? 6 : 5, GridUnitType.Star);
+    public GridLength EditorWidth => new(6, GridUnitType.Star);
 
     public GridLength ToolsWidth => IsStoryToolsVisible
         ? new GridLength(3, GridUnitType.Star)
