@@ -246,9 +246,9 @@
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate x:DataType="vm:BeatCardViewModel">
                                                         <Border Classes="surface" Padding="0" Margin="0,0,0,6">
-                                                            <Grid ColumnDefinitions="4,*">
-                                                                <Border Grid.Column="0" Background="{Binding ColorBrush}" />
-                                                                <StackPanel Grid.Column="1" Spacing="9" Margin="12">
+                                                            <Grid>
+                                                                <Border Background="{Binding ColorBrush}" />
+                                                                <StackPanel Spacing="9" Margin="12">
                                                                     <StackPanel Spacing="5" IsVisible="{Binding IsReadOnly}">
                                                                         <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
                                                                         <TextBlock Text="{Binding Notes}" FontSize="11" LineHeight="16" TextWrapping="Wrap" IsVisible="{Binding HasDescription}" Foreground="{DynamicResource SecondaryText}" />
