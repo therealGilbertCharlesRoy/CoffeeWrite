@@ -248,12 +248,12 @@
                                                         <Border Classes="surface" Padding="0" Margin="0,0,0,6">
                                                             <Grid>
                                                                 <Border Background="{Binding ColorBrush}" />
-                                                                <StackPanel Spacing="9" Margin="12">
+                                                                <StackPanel Spacing="9" Margin="12" TextBlock.Foreground="#202522">
                                                                     <StackPanel Spacing="5" IsVisible="{Binding IsReadOnly}">
                                                                         <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                                                        <TextBlock Text="{Binding Notes}" FontSize="11" LineHeight="16" TextWrapping="Wrap" IsVisible="{Binding HasDescription}" Foreground="{DynamicResource SecondaryText}" />
+                                                                        <TextBlock Text="{Binding Notes}" FontSize="11" LineHeight="16" TextWrapping="Wrap" IsVisible="{Binding HasDescription}" Foreground="#414944" />
                                                                         <Border Background="{DynamicResource ToolbarBackground}" CornerRadius="4" Padding="7,4" HorizontalAlignment="Left">
-                                                                            <TextBlock Text="{Binding LinkedSceneTitle}" FontSize="10" Foreground="{DynamicResource SecondaryText}" TextTrimming="CharacterEllipsis" MaxWidth="230" />
+                                                                            <TextBlock Text="{Binding LinkedSceneTitle}" FontSize="10" Foreground="#414944" TextTrimming="CharacterEllipsis" MaxWidth="230" />
                                                                         </Border>
                                                                     </StackPanel>
                                                                     <StackPanel Spacing="7" IsVisible="{Binding IsEditing}">
