@@ -135,6 +135,7 @@
                 <ColumnDefinition Width="{Binding BeatBoardSplitterWidth}" />
                 <ColumnDefinition Width="{Binding EditorWidth}" />
                 <ColumnDefinition Width="{Binding ToolsSplitterWidth}" />
+                <ColumnDefinition Width="36" />
                 <ColumnDefinition Width="{Binding ToolsWidth}" />
             </Grid.ColumnDefinitions>
             <!-- Beat board -->
@@ -478,7 +479,9 @@
             <GridSplitter Grid.Column="3" Width="8" Background="Transparent" IsVisible="{Binding IsStoryToolsVisible}" />
 
             <!-- Story tools -->
-            <Border Grid.Column="4" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1,0,0,0">
+            <Border Grid.Column="4" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1,0,0,0" />
+
+            <Border Grid.Column="5" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1,0,0,0">
                 <Grid RowDefinitions="Auto,Auto,*" Margin="18,18,18,14" IsVisible="{Binding IsStoryToolsVisible}">
                     <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                         <TextBlock Text="STORY TOOLS" FontSize="10" FontWeight="Bold" LetterSpacing="1.5" Foreground="#8D8E86" VerticalAlignment="Center" />
@@ -704,7 +707,7 @@
             <Button Grid.Column="4"
                     Classes="chrome paneToggle"
                     ZIndex="20"
-                    HorizontalAlignment="Left"
+                    HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Content="{Binding StoryToolsToggleGlyph}"
                     ToolTip.Tip="{Binding StoryToolsToggleToolTip}"

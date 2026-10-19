@@ -313,7 +313,7 @@ Dust turns in the projector beam. The reels begin to spin.
 
     public GridLength ToolsWidth => IsStoryToolsVisible
         ? new GridLength(3, GridUnitType.Star)
-        : new GridLength(36);
+        : new GridLength(0);
     public GridLength ToolsSplitterWidth => IsStoryToolsVisible ? new GridLength(8) : new GridLength(0);
     public string StoryToolsToggleGlyph => IsStoryToolsVisible ? "›" : "‹";
     public string StoryToolsToggleToolTip => IsStoryToolsVisible ? "Collapse story tools" : "Expand story tools";
