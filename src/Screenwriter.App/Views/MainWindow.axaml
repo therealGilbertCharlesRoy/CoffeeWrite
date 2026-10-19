@@ -57,7 +57,7 @@
         <Style Selector="Button.chrome:pointerover">
             <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
         </Style>
-        <Style Selector="Button.chrome.boardToggle">
+        <Style Selector="Button.chrome.paneToggle">
             <Setter Property="Width" Value="30" />
             <Setter Property="Height" Value="30" />
             <Setter Property="Padding" Value="0" />
@@ -134,7 +134,7 @@
                 <ColumnDefinition Width="{Binding BeatBoardWidth}" />
                 <ColumnDefinition Width="{Binding BeatBoardSplitterWidth}" />
                 <ColumnDefinition Width="{Binding EditorWidth}" />
-                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="{Binding ToolsSplitterWidth}" />
                 <ColumnDefinition Width="{Binding ToolsWidth}" />
             </Grid.ColumnDefinitions>
             <!-- Beat board -->
@@ -275,7 +275,7 @@
             <GridSplitter Grid.Column="1" Width="8" Background="Transparent" IsVisible="{Binding IsBeatBoardVisible}" />
 
             <Button Grid.Column="0"
-                    Classes="chrome boardToggle"
+                    Classes="chrome paneToggle"
                     ZIndex="20"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
@@ -475,11 +475,11 @@
                 </ScrollViewer>
             </Grid>
 
-            <GridSplitter Grid.Column="3" Width="8" Background="Transparent" />
+            <GridSplitter Grid.Column="3" Width="8" Background="Transparent" IsVisible="{Binding IsStoryToolsVisible}" />
 
             <!-- Story tools -->
             <Border Grid.Column="4" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1,0,0,0">
-                <Grid RowDefinitions="Auto,Auto,*" Margin="18,18,18,14">
+                <Grid RowDefinitions="Auto,Auto,*" Margin="18,18,18,14" IsVisible="{Binding IsStoryToolsVisible}">
                     <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                         <TextBlock Text="STORY TOOLS" FontSize="10" FontWeight="Bold" LetterSpacing="1.5" Foreground="#8D8E86" VerticalAlignment="Center" />
                         <Border Background="#F0EEE9" CornerRadius="4" Padding="7,3">
@@ -691,6 +691,15 @@
                     </Grid>
                 </Grid>
             </Border>
+
+            <Button Grid.Column="4"
+                    Classes="chrome paneToggle"
+                    ZIndex="20"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Content="{Binding StoryToolsToggleGlyph}"
+                    ToolTip.Tip="{Binding StoryToolsToggleToolTip}"
+                    Command="{Binding ToggleStoryToolsCommand}" />
         </Grid>
 
         <!-- Quiet status bar -->

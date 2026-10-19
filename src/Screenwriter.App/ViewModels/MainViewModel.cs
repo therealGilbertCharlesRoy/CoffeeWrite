@@ -253,6 +253,9 @@ Dust turns in the projector beam. The reels begin to spin.
     public partial bool IsBeatBoardExpanded { get; set; }
 
     [ObservableProperty]
+    public partial bool IsStoryToolsVisible { get; set; } = true;
+
+    [ObservableProperty]
     public partial string ActiveTool { get; set; } = "Research";
 
     [ObservableProperty]
@@ -308,7 +311,12 @@ Dust turns in the projector beam. The reels begin to spin.
 
     public GridLength EditorWidth => new(IsBeatBoardVisible && IsBeatBoardExpanded ? 6 : 5, GridUnitType.Star);
 
-    public GridLength ToolsWidth => new(3, GridUnitType.Star);
+    public GridLength ToolsWidth => IsStoryToolsVisible
+        ? new GridLength(3, GridUnitType.Star)
+        : new GridLength(36);
+    public GridLength ToolsSplitterWidth => IsStoryToolsVisible ? new GridLength(8) : new GridLength(0);
+    public string StoryToolsToggleGlyph => IsStoryToolsVisible ? "›" : "‹";
+    public string StoryToolsToggleToolTip => IsStoryToolsVisible ? "Collapse story tools" : "Expand story tools";
     public string WritingSurfaceModeText => IsPagePreviewVisible ? "Write" : "Pages";
     public bool IsYouTubeFormat => SelectedFormatProfile.Layout == ScriptLayoutKind.TwoColumnAudioVisual;
     public bool IsTelevisionFormat => SelectedFormatProfile.Layout == ScriptLayoutKind.Television;
@@ -464,6 +472,14 @@ Dust turns in the projector beam. The reels begin to spin.
         OnPropertyChanged(nameof(EditorWidth));
     }
 
+    partial void OnIsStoryToolsVisibleChanged(bool value)
+    {
+        OnPropertyChanged(nameof(ToolsWidth));
+        OnPropertyChanged(nameof(ToolsSplitterWidth));
+        OnPropertyChanged(nameof(StoryToolsToggleGlyph));
+        OnPropertyChanged(nameof(StoryToolsToggleToolTip));
+    }
+
     partial void OnActiveToolChanged(string value)
     {
         OnPropertyChanged(nameof(ShowResearch));
@@ -503,6 +519,9 @@ Dust turns in the projector beam. The reels begin to spin.
 
     [RelayCommand]
     private void ToggleBeatBoardSize() => IsBeatBoardExpanded = !IsBeatBoardExpanded;
+
+    [RelayCommand]
+    private void ToggleStoryTools() => IsStoryToolsVisible = !IsStoryToolsVisible;
 
     [RelayCommand]
     private void ShowTool(string tool)
