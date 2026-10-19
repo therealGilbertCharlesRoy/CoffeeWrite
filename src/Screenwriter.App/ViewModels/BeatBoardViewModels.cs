@@ -61,15 +61,15 @@ public partial class BeatCardViewModel : ObservableObject
         _changed = changed;
         IsEditing = startEditing;
         IsNewBeat = startEditing;
-        Title = data.Title;
-        Notes = data.Notes;
-        Label = data.Label ?? string.Empty;
         RemoveCommand = new RelayCommand(() => remove(this));
         _navigateCommand = new RelayCommand(() => { if (Data.SceneLink is { } link) _navigate(link); }, () => Data.SceneLink is not null);
         MoveUpCommand = new RelayCommand(() => _move(this, -1));
         MoveDownCommand = new RelayCommand(() => _move(this, 1));
         EditCommand = new RelayCommand(() => IsEditing = true);
         FinishEditingCommand = new RelayCommand(FinishEditing, () => !string.IsNullOrWhiteSpace(Title));
+        Title = data.Title;
+        Notes = data.Notes;
+        Label = data.Label ?? string.Empty;
         ColorChoices = [new("Sage", "#B9CCBA"), new("Blue", "#B8C8D8"), new("Amber", "#E4D1A6"), new("Rose", "#E0C1BD"), new("Lavender", "#CDC4DD")];
         _selectedColor = ColorChoices.FirstOrDefault(choice => choice.Hex == data.Color);
         RefreshSelectedScene();
