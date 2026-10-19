@@ -106,8 +106,8 @@
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8">
                     <Button Classes="chrome" Content="Restore unsaved work" IsVisible="{Binding CanRecoverSession}" Click="RecoverSession_Click" />
-                    <Button Classes="chrome" Content="New" Click="NewProject_Click" />
-                    <Button Classes="chrome" Content="New series" Click="NewSeries_Click" />
+                    <Button Classes="chrome" Content="New script" ToolTip.Tip="Create a standalone screenplay project" Click="NewProject_Click" />
+                    <Button Classes="chrome" Content="New TV series" ToolTip.Tip="Create a series project with seasons, episodes, and shared characters" Click="NewSeries_Click" />
                     <Button Classes="chrome" Content="Open" Click="OpenProject_Click" />
                     <Button Classes="chrome" Content="☼  Theme" Command="{Binding ToggleThemeCommand}" />
                     <Button Classes="chrome" Content="Privacy" Command="{Binding OpenPrivacySettingsCommand}" />
@@ -167,43 +167,51 @@
                                             <ItemsControl ItemsSource="{Binding Beats}">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate x:DataType="vm:BeatCardViewModel">
-                                                        <Border Classes="surface" Padding="0" Margin="0,0,0,4">
+                                                        <Border Classes="surface" Padding="0" Margin="0,0,0,6">
                                                             <Grid ColumnDefinitions="4,*">
-                                                            <Border Grid.Column="0" Background="{Binding ColorBrush}" />
-                                                            <StackPanel Grid.Column="1" Spacing="6" Margin="10">
-                                                                <Grid ColumnDefinitions="*,Auto,Auto,Auto">
-                                                                    <TextBox Text="{Binding Label, Mode=TwoWay}" FontSize="9" FontWeight="Bold" PlaceholderText="BEAT LABEL" BorderThickness="0" Padding="0" />
-                                                                    <Button Grid.Column="1" Classes="chrome" Content="↑" ToolTip.Tip="Move beat up" Command="{Binding MoveUpCommand}" Padding="5,1" />
-                                                                    <Button Grid.Column="2" Classes="chrome" Content="↓" ToolTip.Tip="Move beat down" Command="{Binding MoveDownCommand}" Padding="5,1" />
-                                                                    <Button Grid.Column="3" Classes="chrome" Content="×" ToolTip.Tip="Remove beat" Command="{Binding RemoveCommand}" Padding="5,1" />
-                                                                </Grid>
-                                                                <TextBox Text="{Binding Title, Mode=TwoWay}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="32" PlaceholderText="What happens?" />
-                                                                <TextBox Text="{Binding Notes, Mode=TwoWay}" FontSize="11" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="46" PlaceholderText="Why does this beat matter?" />
-                                                                <Grid ColumnDefinitions="*,*" ColumnSpacing="5">
-                                                                    <ComboBox ItemsSource="{Binding GroupChoices}" SelectedItem="{Binding SelectedGroup, Mode=TwoWay}" PlaceholderText="Move to section">
-                                                                        <ComboBox.ItemTemplate>
-                                                                            <DataTemplate x:DataType="vm:BeatGroupChoice">
-                                                                                <TextBlock Text="{Binding Title}" />
-                                                                            </DataTemplate>
-                                                                        </ComboBox.ItemTemplate>
-                                                                    </ComboBox>
-                                                                    <ComboBox Grid.Column="1" ItemsSource="{Binding ColorChoices}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" PlaceholderText="Card color">
-                                                                        <ComboBox.ItemTemplate>
-                                                                            <DataTemplate x:DataType="vm:BeatColorChoice">
-                                                                                <TextBlock Text="{Binding Title}" />
-                                                                            </DataTemplate>
-                                                                        </ComboBox.ItemTemplate>
-                                                                    </ComboBox>
-                                                                </Grid>
-                                                                <ComboBox ItemsSource="{Binding SceneOptions}" SelectedItem="{Binding SelectedScene, Mode=TwoWay}" PlaceholderText="Link to a scene">
-                                                                    <ComboBox.ItemTemplate>
-                                                                        <DataTemplate x:DataType="vm:SceneLinkOption">
-                                                                            <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
-                                                                        </DataTemplate>
-                                                                    </ComboBox.ItemTemplate>
-                                                                </ComboBox>
-                                                                <Button Classes="chrome" Content="↗  Go to scene" HorizontalAlignment="Left" Command="{Binding NavigateCommand}" IsVisible="{Binding CanNavigateToScene}" />
-                                                            </StackPanel>
+                                                                <Border Grid.Column="0" Background="{Binding ColorBrush}" />
+                                                                <StackPanel Grid.Column="1" Spacing="9" Margin="12">
+                                                                    <StackPanel Spacing="5" IsVisible="{Binding IsReadOnly}">
+                                                                        <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                                        <TextBlock Text="{Binding Notes}" FontSize="11" LineHeight="16" TextWrapping="Wrap" IsVisible="{Binding HasDescription}" Foreground="{DynamicResource SecondaryText}" />
+                                                                        <Border Background="{DynamicResource ToolbarBackground}" CornerRadius="4" Padding="7,4" HorizontalAlignment="Left">
+                                                                            <TextBlock Text="{Binding LinkedSceneTitle}" FontSize="10" Foreground="{DynamicResource SecondaryText}" TextTrimming="CharacterEllipsis" MaxWidth="230" />
+                                                                        </Border>
+                                                                    </StackPanel>
+                                                                    <StackPanel Spacing="7" IsVisible="{Binding IsEditing}">
+                                                                        <TextBox Text="{Binding Label, Mode=TwoWay}" FontSize="9" FontWeight="Bold" PlaceholderText="BEAT LABEL" BorderThickness="0" Padding="0" />
+                                                                        <TextBox Text="{Binding Title, Mode=TwoWay}" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="34" PlaceholderText="Beat title" />
+                                                                        <TextBox Text="{Binding Notes, Mode=TwoWay}" FontSize="11" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="54" PlaceholderText="Description" />
+                                                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                                                                            <ComboBox ItemsSource="{Binding GroupChoices}" SelectedItem="{Binding SelectedGroup, Mode=TwoWay}" PlaceholderText="Move to section">
+                                                                                <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:BeatGroupChoice"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                                            </ComboBox>
+                                                                            <ComboBox Grid.Column="1" ItemsSource="{Binding ColorChoices}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" PlaceholderText="Card color">
+                                                                                <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:BeatColorChoice"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+                                                                            </ComboBox>
+                                                                        </Grid>
+                                                                        <ComboBox ItemsSource="{Binding SceneOptions}" SelectedItem="{Binding SelectedScene, Mode=TwoWay}" PlaceholderText="Link to a scene">
+                                                                            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:SceneLinkOption"><TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" /></DataTemplate></ComboBox.ItemTemplate>
+                                                                        </ComboBox>
+                                                                    </StackPanel>
+                                                                    <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsEditing}">
+                                                                        <StackPanel Orientation="Horizontal" Spacing="2">
+                                                                            <Button Classes="chrome" Content="↑" ToolTip.Tip="Move beat up" Command="{Binding MoveUpCommand}" Padding="6,2" />
+                                                                            <Button Classes="chrome" Content="↓" ToolTip.Tip="Move beat down" Command="{Binding MoveDownCommand}" Padding="6,2" />
+                                                                            <Button Classes="chrome" Content="×" ToolTip.Tip="Remove beat" Command="{Binding RemoveCommand}" Padding="6,2" />
+                                                                        </StackPanel>
+                                                                        <Button Grid.Column="1" Classes="action" Content="{Binding FinishEditingText}" Command="{Binding FinishEditingCommand}" Padding="10,5" />
+                                                                    </Grid>
+                                                                    <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsReadOnly}">
+                                                                        <Button Classes="chrome" Content="Edit" HorizontalAlignment="Left" Command="{Binding EditCommand}" />
+                                                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2">
+                                                                            <Button Classes="chrome" Content="↗" ToolTip.Tip="Go to linked scene" Command="{Binding NavigateCommand}" IsVisible="{Binding CanNavigateToScene}" Padding="6,2" />
+                                                                            <Button Classes="chrome" Content="↑" ToolTip.Tip="Move beat up" Command="{Binding MoveUpCommand}" Padding="6,2" />
+                                                                            <Button Classes="chrome" Content="↓" ToolTip.Tip="Move beat down" Command="{Binding MoveDownCommand}" Padding="6,2" />
+                                                                            <Button Classes="chrome" Content="×" ToolTip.Tip="Remove beat" Command="{Binding RemoveCommand}" Padding="6,2" />
+                                                                        </StackPanel>
+                                                                    </Grid>
+                                                                </StackPanel>
                                                             </Grid>
                                                         </Border>
                                                     </DataTemplate>
@@ -258,8 +266,8 @@
             <GridSplitter Grid.Column="1" Width="8" Background="Transparent" IsVisible="{Binding IsBeatBoardVisible}" />
 
             <!-- Writing surface -->
-            <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="48,Auto,*">
-                <Grid ColumnDefinitions="Auto,*,Auto" Margin="22,0">
+            <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="44,40,Auto,42,*">
+                <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                     <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                         <TextBlock Text="SCREENPLAY" FontSize="10" FontWeight="Bold" LetterSpacing="1.4" Foreground="#8A8B84" VerticalAlignment="Center" />
                         <ComboBox Width="136" ItemsSource="{Binding FormatProfiles}" SelectedItem="{Binding SelectedFormatProfile, Mode=TwoWay}" FontSize="11">
@@ -287,7 +295,9 @@
                         <Button Classes="chrome" Content="Apply" ToolTip.Tip="Apply this element type to the current line" Click="ApplyElementType_Click" />
                         <Button Classes="chrome" Content="＋ Act break" IsVisible="{Binding IsTelevisionFormat}" ToolTip.Tip="Insert the next act heading; each act starts on a new page" Click="InsertActBreak_Click" />
                     </StackPanel>
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                </ScrollViewer>
+                <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="16,0">
                         <Button Classes="chrome" Content="‹" ToolTip.Tip="Go to previous page" Click="PreviousPage_Click" />
                         <TextBlock Text="{Binding CurrentPageIndicator}" FontSize="10" Foreground="#74766F" VerticalAlignment="Center" />
                         <Button Classes="chrome" Content="›" ToolTip.Tip="Go to next page" Click="NextPage_Click" />
@@ -300,8 +310,8 @@
                         <TextBlock Text="100%" FontSize="11" Foreground="#74766F" VerticalAlignment="Center" />
                         <Button Classes="chrome" Content="＋" ToolTip.Tip="Zoom in" />
                     </StackPanel>
-                </Grid>
-                <Grid Grid.Row="1" ColumnDefinitions="*,Auto">
+                </ScrollViewer>
+                <Grid Grid.Row="2">
                     <Grid>
                         <Border IsVisible="{Binding IsFindReplaceVisible}" Background="{DynamicResource ToolbarBackground}" Padding="14,8" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="0,1">
                             <StackPanel Orientation="Horizontal" Spacing="7">
@@ -352,7 +362,9 @@
                             </StackPanel>
                         </Border>
                     </Grid>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center" Margin="6,0,14,0">
+                </Grid>
+                <ScrollViewer Grid.Row="3" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center" Margin="16,0">
                         <TextBlock Text="SUGGESTIONS" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
                         <ComboBox x:Name="SuggestionsPicker" Width="132" ItemsSource="{Binding Suggestions}" SelectedItem="{Binding SelectedSuggestion, Mode=TwoWay}" PlaceholderText="No suggestions">
                             <ComboBox.ItemTemplate>
@@ -363,8 +375,8 @@
                         </ComboBox>
                         <Button Classes="chrome" Content="Insert" Click="InsertSuggestion_Click" />
                     </StackPanel>
-                </Grid>
-                <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                </ScrollViewer>
+                <ScrollViewer Grid.Row="4" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                     <Grid>
                         <Border Width="670" MinHeight="845" HorizontalAlignment="Center" Background="#FFF" BorderBrush="{DynamicResource PaperBorder}" BorderThickness="1" Margin="0,10,0,32" Padding="90,74" IsVisible="{Binding IsWritingSurfaceVisible}">
                             <Grid RowDefinitions="Auto,*">

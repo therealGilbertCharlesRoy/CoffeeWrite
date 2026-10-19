@@ -50,7 +50,7 @@ public partial class BeatCardViewModel : ObservableObject
     private SceneLinkOption? _selectedScene;
     private readonly RelayCommand _navigateCommand;
 
-    public BeatCardViewModel(BeatCard data, ObservableCollection<SceneLinkOption> sceneOptions, ObservableCollection<BeatGroupChoice> groupChoices, Action changed, Action<BeatCardViewModel> remove, Action<SceneReference> navigate, Action<BeatCardViewModel, int> move, Action<BeatCardViewModel, Guid?> moveToGroup)
+    public BeatCardViewModel(BeatCard data, ObservableCollection<SceneLinkOption> sceneOptions, ObservableCollection<BeatGroupChoice> groupChoices, Action changed, Action<BeatCardViewModel> remove, Action<SceneReference> navigate, Action<BeatCardViewModel, int> move, Action<BeatCardViewModel, Guid?> moveToGroup, bool startEditing = false)
     {
         Data = data;
         _sceneOptions = sceneOptions;
@@ -59,6 +59,8 @@ public partial class BeatCardViewModel : ObservableObject
         _groupChoices = groupChoices;
         _moveToGroup = moveToGroup;
         _changed = changed;
+        IsEditing = startEditing;
+        IsNewBeat = startEditing;
         Title = data.Title;
         Notes = data.Notes;
         Label = data.Label ?? string.Empty;
@@ -66,6 +68,8 @@ public partial class BeatCardViewModel : ObservableObject
         _navigateCommand = new RelayCommand(() => { if (Data.SceneLink is { } link) _navigate(link); }, () => Data.SceneLink is not null);
         MoveUpCommand = new RelayCommand(() => _move(this, -1));
         MoveDownCommand = new RelayCommand(() => _move(this, 1));
+        EditCommand = new RelayCommand(() => IsEditing = true);
+        FinishEditingCommand = new RelayCommand(FinishEditing, () => !string.IsNullOrWhiteSpace(Title));
         ColorChoices = [new("Sage", "#B9CCBA"), new("Blue", "#B8C8D8"), new("Amber", "#E4D1A6"), new("Rose", "#E0C1BD"), new("Lavender", "#CDC4DD")];
         _selectedColor = ColorChoices.FirstOrDefault(choice => choice.Hex == data.Color);
         RefreshSelectedScene();
@@ -76,7 +80,28 @@ public partial class BeatCardViewModel : ObservableObject
     public IRelayCommand NavigateCommand => _navigateCommand;
     public IRelayCommand MoveUpCommand { get; }
     public IRelayCommand MoveDownCommand { get; }
+    public IRelayCommand EditCommand { get; }
+    public IRelayCommand FinishEditingCommand { get; }
+    public bool IsNewBeat { get; private set; }
+    public string FinishEditingText => IsNewBeat ? "Create beat" : "Save changes";
+
+    [ObservableProperty]
+    public partial bool IsEditing { get; set; }
+
+    public bool IsReadOnly => !IsEditing;
+
+    partial void OnIsEditingChanged(bool value) => OnPropertyChanged(nameof(IsReadOnly));
+
+    private void FinishEditing()
+    {
+        IsNewBeat = false;
+        OnPropertyChanged(nameof(FinishEditingText));
+        IsEditing = false;
+        _changed();
+    }
     public bool CanNavigateToScene => Data.SceneLink is not null;
+    public string LinkedSceneTitle => _selectedScene?.Title ?? "No scene linked";
+    public bool HasDescription => !string.IsNullOrWhiteSpace(Notes);
     public ObservableCollection<SceneLinkOption> SceneOptions => _sceneOptions;
     public ObservableCollection<BeatGroupChoice> GroupChoices => _groupChoices;
     public IReadOnlyList<BeatColorChoice> ColorChoices { get; }
@@ -125,6 +150,7 @@ public partial class BeatCardViewModel : ObservableObject
             Data.SceneLink = value is null ? null : new SceneReference { ScriptDocumentId = value.DocumentId, SceneId = value.SceneId, AnchorText = value.Title };
             OnPropertyChanged();
             OnPropertyChanged(nameof(CanNavigateToScene));
+            OnPropertyChanged(nameof(LinkedSceneTitle));
             _navigateCommand.NotifyCanExecuteChanged();
             _changed();
         }
@@ -139,6 +165,7 @@ public partial class BeatCardViewModel : ObservableObject
         _selectedScene = selected;
         OnPropertyChanged(nameof(SelectedScene));
         OnPropertyChanged(nameof(CanNavigateToScene));
+        OnPropertyChanged(nameof(LinkedSceneTitle));
         _navigateCommand.NotifyCanExecuteChanged();
     }
 
@@ -151,8 +178,13 @@ public partial class BeatCardViewModel : ObservableObject
     [ObservableProperty]
     public partial string Label { get; set; }
 
-    partial void OnTitleChanged(string value) { Data.Title = value; _changed(); }
-    partial void OnNotesChanged(string value) { Data.Notes = value; _changed(); }
+    partial void OnTitleChanged(string value)
+    {
+        Data.Title = value;
+        FinishEditingCommand.NotifyCanExecuteChanged();
+        _changed();
+    }
+    partial void OnNotesChanged(string value) { Data.Notes = value; OnPropertyChanged(nameof(HasDescription)); _changed(); }
     partial void OnLabelChanged(string value) { Data.Label = string.IsNullOrWhiteSpace(value) ? null : value; _changed(); }
 }
 

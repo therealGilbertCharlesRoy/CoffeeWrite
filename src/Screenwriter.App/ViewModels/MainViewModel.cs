@@ -1517,10 +1517,10 @@ Dust turns in the projector beam. The reels begin to spin.
         {
             GroupId = targetGroup.Id,
             Order = _project.Story.Beats.Count(beat => beat.GroupId == targetGroup.Id),
-            Title = "New beat"
+            Title = string.Empty
         };
         _project.Story.Beats.Add(data);
-        BeatGroups.First(group => group.Data.Id == targetGroup.Id).Beats.Add(CreateBeatCard(data));
+        BeatGroups.First(group => group.Data.Id == targetGroup.Id).Beats.Add(CreateBeatCard(data, startEditing: true));
         MarkUnsaved("Beat added · unsaved changes");
     }
 
@@ -1530,7 +1530,7 @@ Dust turns in the projector beam. The reels begin to spin.
         MarkUnsaved("Beat section changed · unsaved changes");
     }, MoveBeatGroup);
 
-    private BeatCardViewModel CreateBeatCard(BeatCard data) => new(data, SceneOptions, BeatGroupChoices, () => MarkUnsaved("Beat changed · unsaved changes"), RemoveBeatCard, NavigateToScene, MoveBeat, MoveBeatToGroup);
+    private BeatCardViewModel CreateBeatCard(BeatCard data, bool startEditing = false) => new(data, SceneOptions, BeatGroupChoices, () => MarkUnsaved("Beat changed · unsaved changes"), RemoveBeatCard, NavigateToScene, MoveBeat, MoveBeatToGroup, startEditing);
 
     private void RefreshBeatGroupChoices()
     {
