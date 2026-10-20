@@ -32,6 +32,7 @@ public partial class MainViewModel : ViewModelBase
         new("A4", "A4"),
         new("USLegal", "US Legal")
     ];
+    public IReadOnlyList<string> ThemeOptions { get; } = ["Light", "Dark", "Cyberpunk Dark"];
     private readonly LocalProjectStore _projectStore = new();
     private readonly RecoveryStore _recoveryStore = new();
     private readonly LocalPreferenceStore _preferenceStore = new();
@@ -211,9 +212,9 @@ public partial class MainViewModel : ViewModelBase
         _analyticsClient.Track(ProductAnalyticsEvent.AppLaunched);
         TrackAnalyticsFeature(AnalyticsFeature.Editor);
         TrackAnalyticsFeature(AnalyticsFeature.AiPlaceholder);
-        IsDarkTheme = _preferenceStore.LoadDarkTheme();
-        if (Application.Current is not null)
-            Application.Current.RequestedThemeVariant = IsDarkTheme ? ThemeVariant.Dark : ThemeVariant.Light;
+        var savedTheme = _preferenceStore.LoadThemeName();
+        SelectedTheme = ThemeOptions.Contains(savedTheme) ? savedTheme : "Light";
+        ApplyThemeVariant(SelectedTheme);
         RefreshScriptPages();
     }
 
@@ -259,7 +260,7 @@ Dust turns in the projector beam. The reels begin to spin.
     public partial string ActiveTool { get; set; } = "Research";
 
     [ObservableProperty]
-    public partial bool IsDarkTheme { get; set; }
+    public partial string SelectedTheme { get; set; } = "Light";
 
     [ObservableProperty]
     public partial bool IsPrivacySettingsVisible { get; set; }
@@ -495,19 +496,32 @@ Dust turns in the projector beam. The reels begin to spin.
         OnPropertyChanged(nameof(StoryPanelTitle));
     }
 
-    partial void OnIsDarkThemeChanged(bool value)
+    partial void OnSelectedThemeChanged(string value)
     {
-        if (Application.Current is not null)
-            Application.Current.RequestedThemeVariant = value ? ThemeVariant.Dark : ThemeVariant.Light;
+        ApplyThemeVariant(value);
 
         try
         {
-            _preferenceStore.SaveDarkTheme(value);
+            _preferenceStore.SaveThemeName(value);
         }
         catch (IOException)
         {
             SaveStateText = "Theme changed · preference could not be saved";
         }
+
+        foreach (var beat in BeatGroups.SelectMany(group => group.Beats))
+            beat.RefreshCardTextTheme();
+    }
+
+    private static void ApplyThemeVariant(string themeName)
+    {
+        if (Application.Current is not null)
+            Application.Current.RequestedThemeVariant = themeName switch
+            {
+                "Cyberpunk Dark" => new ThemeVariant("CyberpunkDark", ThemeVariant.Dark),
+                "Dark" => ThemeVariant.Dark,
+                _ => ThemeVariant.Light
+            };
     }
 
     [RelayCommand]
@@ -879,13 +893,6 @@ Dust turns in the projector beam. The reels begin to spin.
 
     [RelayCommand]
     private void ShowLeftPanel(string mode) => LeftPanelMode = mode;
-
-    [RelayCommand]
-    private void ToggleTheme()
-    {
-        IsDarkTheme = !IsDarkTheme;
-        TrackAnalyticsFeature(AnalyticsFeature.ThemeSelection);
-    }
 
     [RelayCommand]
     private void OpenPrivacySettings() => IsPrivacySettingsVisible = true;

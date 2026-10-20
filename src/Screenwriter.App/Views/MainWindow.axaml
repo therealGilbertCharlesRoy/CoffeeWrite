@@ -38,6 +38,10 @@
                     <SolidColorBrush x:Key="ScriptPaper">#FFFFFF</SolidColorBrush>
                     <SolidColorBrush x:Key="ScriptInk">#191C1F</SolidColorBrush>
                     <SolidColorBrush x:Key="ScriptMuted">#717974</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlBackground">#F8F9FD</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlBorder">#8C9991</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlText">#202522</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlHover">#E9EEE9</SolidColorBrush>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="WindowBackground">#202427</SolidColorBrush>
@@ -62,6 +66,38 @@
                     <SolidColorBrush x:Key="ScriptPaper">#FFFFFF</SolidColorBrush>
                     <SolidColorBrush x:Key="ScriptInk">#191C1F</SolidColorBrush>
                     <SolidColorBrush x:Key="ScriptMuted">#717974</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlBackground">#F8F9FD</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlBorder">#8C9991</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlText">#202522</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlHover">#E9EEE9</SolidColorBrush>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="CyberpunkDark">
+                    <SolidColorBrush x:Key="WindowBackground">#0B0916</SolidColorBrush>
+                    <SolidColorBrush x:Key="PaneBackground">#0D0A1B</SolidColorBrush>
+                    <SolidColorBrush x:Key="ToolbarBackground">#130F28</SolidColorBrush>
+                    <SolidColorBrush x:Key="SurfaceBackground">#120F26</SolidColorBrush>
+                    <SolidColorBrush x:Key="SurfaceBorder">#433878</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryText">#F1F0FB</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryText">#C7C1DD</SolidColorBrush>
+                    <SolidColorBrush x:Key="MutedText">#A59FC4</SolidColorBrush>
+                    <SolidColorBrush x:Key="CanvasBackground">#0A0815</SolidColorBrush>
+                    <SolidColorBrush x:Key="SoftBackground">#231F3D</SolidColorBrush>
+                    <SolidColorBrush x:Key="PaperBorder">#3F37C9</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryAccent">#00F5D4</SolidColorBrush>
+                    <SolidColorBrush x:Key="OnPrimaryAccent">#080612</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryAccentHover">#54FFE7</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryTint">#143A3B</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryAccent">#F72585</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryTint">#3A1532</SolidColorBrush>
+                    <SolidColorBrush x:Key="TertiaryAccent">#FF9E00</SolidColorBrush>
+                    <SolidColorBrush x:Key="TertiaryTint">#392A12</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptPaper">#0E0B1D</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptInk">#F1F0FB</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptMuted">#A59FC4</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlBackground">#1B1539</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlBorder">#00A992</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlText">#F1F0FB</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlHover">#2C264A</SolidColorBrush>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
@@ -85,13 +121,13 @@
             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
         </Style>
         <Style Selector="Button.beatCardButton">
-            <Setter Property="Background" Value="#F8F9FD" />
-            <Setter Property="BorderBrush" Value="#8C9991" />
-            <Setter Property="Foreground" Value="#202522" />
+            <Setter Property="Background" Value="{DynamicResource BeatCardControlBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BeatCardControlBorder}" />
+            <Setter Property="Foreground" Value="{DynamicResource BeatCardControlText}" />
         </Style>
         <Style Selector="Button.beatCardButton:pointerover">
-            <Setter Property="Background" Value="#E9EEE9" />
-            <Setter Property="BorderBrush" Value="#526159" />
+            <Setter Property="Background" Value="{DynamicResource BeatCardControlHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
         </Style>
         <Style Selector="Button.chrome.selected">
             <Setter Property="Background" Value="{DynamicResource PrimaryTint}" />
@@ -197,7 +233,10 @@
                     <Button Classes="chrome" Content="New TV series" ToolTip.Tip="Create a series project with seasons, episodes, and shared characters" Click="NewSeries_Click" />
                     <Button Classes="chrome" Content="Import screenplay" ToolTip.Tip="Import a Fountain, Final Draft, or text screenplay" Click="ImportScreenplay_Click" />
                     <Button Classes="chrome" Content="Open" Click="OpenProject_Click" />
-                    <Button Classes="chrome" Content="☼  Theme" Command="{Binding ToggleThemeCommand}" />
+                    <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                        <TextBlock Text="Theme" FontSize="10" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
+                        <ComboBox Width="142" ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" ToolTip.Tip="Choose the interface theme" />
+                    </StackPanel>
                     <Button Classes="chrome" Content="Privacy" Command="{Binding OpenPrivacySettingsCommand}" />
                     <Button Classes="chrome" Content="Save as" Click="SaveAsProject_Click" />
                     <Button Classes="chrome" Content="Export PDF" Click="ExportPdf_Click" />
@@ -260,10 +299,10 @@
                                                                 <Border Background="{Binding ColorBrush}" />
                                                                 <StackPanel Spacing="9" Margin="12">
                                                                     <StackPanel Spacing="5" IsVisible="{Binding IsReadOnly}">
-                                                                        <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#202522" />
-                                                                        <TextBlock Text="{Binding Notes}" FontSize="11" LineHeight="16" TextWrapping="Wrap" IsVisible="{Binding HasDescription}" Foreground="#414944" />
-                                                                        <Border Background="#F8F9FD" BorderBrush="#8C9991" BorderThickness="1" CornerRadius="4" Padding="7,4" HorizontalAlignment="Left">
-                                                                            <TextBlock Text="{Binding LinkedSceneTitle}" FontSize="10" Foreground="#414944" TextTrimming="CharacterEllipsis" MaxWidth="230" />
+                                                                        <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{Binding CardTextBrush}" />
+                                                                        <TextBlock Text="{Binding Notes}" FontSize="11" LineHeight="16" TextWrapping="Wrap" IsVisible="{Binding HasDescription}" Foreground="{Binding CardTextBrush}" />
+                                                                        <Border Background="{DynamicResource BeatCardControlBackground}" BorderBrush="{DynamicResource BeatCardControlBorder}" BorderThickness="1" CornerRadius="4" Padding="7,4" HorizontalAlignment="Left">
+                                                                            <TextBlock Text="{Binding LinkedSceneTitle}" FontSize="10" Foreground="{DynamicResource BeatCardControlText}" TextTrimming="CharacterEllipsis" MaxWidth="230" />
                                                                         </Border>
                                                                     </StackPanel>
                                                                     <StackPanel Spacing="7" IsVisible="{Binding IsEditing}">

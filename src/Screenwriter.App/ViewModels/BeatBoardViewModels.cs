@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Linq;
+using Avalonia;
 using Avalonia.Media;
+using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Screenwriter.Core.Story;
@@ -134,10 +136,15 @@ public partial class BeatCardViewModel : ObservableObject
             Data.Color = value?.Hex;
             OnPropertyChanged();
             OnPropertyChanged(nameof(ColorBrush));
+            OnPropertyChanged(nameof(CardTextBrush));
             _changed();
         }
     }
     public IBrush ColorBrush => _selectedColor is null ? Brushes.Transparent : new SolidColorBrush(Color.Parse(_selectedColor.Hex));
+    public IBrush CardTextBrush => _selectedColor is not null
+        ? new SolidColorBrush(Color.Parse("#202522"))
+        : new SolidColorBrush(Color.Parse(Application.Current?.ActualThemeVariant == ThemeVariant.Light ? "#191C1F" : "#F1F0FB"));
+    public void RefreshCardTextTheme() => OnPropertyChanged(nameof(CardTextBrush));
 
     public SceneLinkOption? SelectedScene
     {

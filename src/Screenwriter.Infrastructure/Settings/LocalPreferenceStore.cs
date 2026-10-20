@@ -18,7 +18,18 @@ public sealed class LocalPreferenceStore
 
     public void SaveDarkTheme(bool darkTheme)
     {
-        Save(LoadPreferences() with { DarkTheme = darkTheme });
+        Save(LoadPreferences() with { DarkTheme = darkTheme, ThemeName = darkTheme ? "Dark" : "Light" });
+    }
+
+    public string LoadThemeName()
+    {
+        var preferences = LoadPreferences();
+        return preferences.ThemeName ?? (preferences.DarkTheme ? "Dark" : "Light");
+    }
+
+    public void SaveThemeName(string themeName)
+    {
+        Save(LoadPreferences() with { DarkTheme = themeName != "Light", ThemeName = themeName });
     }
 
     public string? LoadDriveFolderId()
@@ -86,7 +97,7 @@ public sealed class LocalPreferenceStore
         }
     }
 
-    private sealed record Preferences(bool DarkTheme, string? DriveFolderId = null, bool AnalyticsChoiceMade = false, bool AnalyticsEnabled = false);
+    private sealed record Preferences(bool DarkTheme, string? DriveFolderId = null, bool AnalyticsChoiceMade = false, bool AnalyticsEnabled = false, string? ThemeName = null);
 }
 
 public sealed record AnalyticsConsent(bool ChoiceMade, bool Enabled);
