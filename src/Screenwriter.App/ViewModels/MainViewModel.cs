@@ -1505,6 +1505,8 @@ Dust turns in the projector beam. The reels begin to spin.
                 Attributes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             });
 
+        _project.Story.Relationships.AddRange(ExtractImportedRelationships(importedScript, _project.Story.Characters));
+
         RefreshDriveSyncProperties();
         RebuildBeatGroups();
         RebuildCharacterCards();
@@ -1517,6 +1519,81 @@ Dust turns in the projector beam. The reels begin to spin.
         HasUnsavedChanges = true;
         SaveStateText = $"Imported {Path.GetFileName(path)} · save as a Draftroom project";
         ScheduleRecovery();
+    }
+
+    private static List<CharacterRelationship> ExtractImportedRelationships(ScriptDocument script, IReadOnlyList<CharacterProfile> characters)
+    {
+        var relationships = new List<CharacterRelationship>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var terms = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["father"] = "father", ["dad"] = "father", ["daddy"] = "father", ["mother"] = "mother", ["mom"] = "mother", ["mommy"] = "mother",
+            ["brother"] = "brother", ["sister"] = "sister", ["son"] = "son", ["daughter"] = "daughter", ["wife"] = "wife", ["husband"] = "husband",
+            ["spouse"] = "spouse", ["friend"] = "friend", ["girlfriend"] = "girlfriend", ["boyfriend"] = "boyfriend", ["partner"] = "partner",
+            ["cousin"] = "cousin", ["aunt"] = "aunt", ["uncle"] = "uncle", ["grandmother"] = "grandmother", ["grandma"] = "grandmother",
+            ["grandfather"] = "grandfather", ["grandpa"] = "grandfather", ["niece"] = "niece", ["nephew"] = "nephew"
+        };
+        CharacterProfile? speaker = null;
+        foreach (var element in script.Elements)
+        {
+            if (element.Type == ScriptElementType.SceneHeading)
+            {
+                speaker = null;
+                continue;
+            }
+            if (element.Type == ScriptElementType.Character)
+            {
+                var cue = element.Text.Trim().Split('(')[0].Trim();
+                speaker = characters.FirstOrDefault(character => character.Name.Equals(cue, StringComparison.OrdinalIgnoreCase));
+                continue;
+            }
+            if (element.Type != ScriptElementType.Dialogue)
+                continue;
+
+            foreach (var sentence in Regex.Split(element.Text, "(?<=[.!?;])\\s+|\\n").Where(value => value.Length > 0))
+            {
+                var named = characters.Where(character => Regex.IsMatch(sentence, $@"(?<![\p{{L}}\p{{N}}]){Regex.Escape(character.Name)}(?![\p{{L}}\p{{N}}])", RegexOptions.IgnoreCase))
+                    .ToList();
+                foreach (var word in Regex.Matches(sentence, @"\b(?:grandmother|grandma|grandfather|grandpa|girlfriend|boyfriend|daughter|husband|father|mother|brother|sister|wife|spouse|partner|friend|cousin|aunt|uncle|niece|nephew|dad|daddy|mom|mommy|son)\b", RegexOptions.IgnoreCase).Cast<Match>())
+                {
+                    var label = terms[word.Value];
+                    var targets = named.Where(character => speaker is null || character.Id != speaker.Id).ToList();
+                    if (speaker is not null && targets.Count == 1 && HasExplicitSpeakerRelation(sentence, word, targets[0].Name))
+                        Add(speaker, targets[0], label, sentence);
+
+                    if (named.Count == 2 && Regex.IsMatch(sentence, @"\b(?:is|are|was|were)\b|['’]s\b", RegexOptions.IgnoreCase))
+                        Add(named[0], named[1], label, sentence);
+                }
+            }
+        }
+        return relationships;
+
+        bool HasExplicitSpeakerRelation(string sentence, Match word, string targetName)
+        {
+            var target = Regex.Escape(targetName);
+            var start = Math.Max(0, word.Index - 28);
+            var end = Math.Min(sentence.Length, word.Index + word.Length + 42);
+            var context = sentence[start..end];
+            return Regex.IsMatch(context, $@"\bmy\s+{Regex.Escape(word.Value)}\b[\W\w]{{0,40}}\b{target}\b", RegexOptions.IgnoreCase)
+                || Regex.IsMatch(context, $@"\b{target}\b[\W\w]{{0,28}}\bmy\s+{Regex.Escape(word.Value)}\b", RegexOptions.IgnoreCase);
+        }
+
+        void Add(CharacterProfile first, CharacterProfile second, string label, string evidence)
+        {
+            if (first.Id == second.Id)
+                return;
+            var low = first.Id.CompareTo(second.Id) <= 0 ? first.Id : second.Id;
+            var high = first.Id.CompareTo(second.Id) <= 0 ? second.Id : first.Id;
+            if (!seen.Add($"{low}:{high}:{label}"))
+                return;
+            relationships.Add(new CharacterRelationship
+            {
+                FirstCharacterId = first.Id,
+                SecondCharacterId = second.Id,
+                Label = label,
+                Notes = $"Detected in dialogue: {evidence.Trim()}"
+            });
+        }
     }
 
     public void StartNewProject()
