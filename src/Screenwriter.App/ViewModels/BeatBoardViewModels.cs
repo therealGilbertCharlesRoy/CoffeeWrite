@@ -72,8 +72,7 @@ public partial class BeatCardViewModel : ObservableObject
         Title = data.Title;
         Notes = data.Notes;
         Label = data.Label ?? string.Empty;
-        ColorChoices = [new("Sage", "#B9CCBA"), new("Blue", "#B8C8D8"), new("Amber", "#E4D1A6"), new("Rose", "#E0C1BD"), new("Lavender", "#CDC4DD")];
-        _selectedColor = ColorChoices.FirstOrDefault(choice => choice.Hex == data.Color);
+        RefreshColorChoices();
         RefreshSelectedScene();
     }
 
@@ -106,7 +105,7 @@ public partial class BeatCardViewModel : ObservableObject
     public bool HasDescription => !string.IsNullOrWhiteSpace(Notes);
     public ObservableCollection<SceneLinkOption> SceneOptions => _sceneOptions;
     public ObservableCollection<BeatGroupChoice> GroupChoices => _groupChoices;
-    public IReadOnlyList<BeatColorChoice> ColorChoices { get; }
+    public IReadOnlyList<BeatColorChoice> ColorChoices { get; private set; } = [];
     public BeatGroupChoice? SelectedGroup
     {
         get => _groupChoices.FirstOrDefault(option => option.Id == Data.GroupId);
@@ -142,9 +141,24 @@ public partial class BeatCardViewModel : ObservableObject
     }
     public IBrush ColorBrush => _selectedColor is null ? Brushes.Transparent : new SolidColorBrush(Color.Parse(_selectedColor.Hex));
     public IBrush CardTextBrush => _selectedColor is not null
-        ? new SolidColorBrush(Color.Parse("#202522"))
+        ? new SolidColorBrush(Color.Parse(ThemeVariants.IsCyberpunkDark(Application.Current?.ActualThemeVariant) ? "#F1F0FB" : "#202522"))
         : new SolidColorBrush(Color.Parse(Application.Current?.ActualThemeVariant == ThemeVariant.Light ? "#191C1F" : "#F1F0FB"));
-    public void RefreshCardTextTheme() => OnPropertyChanged(nameof(CardTextBrush));
+    public void RefreshCardTextTheme()
+    {
+        RefreshColorChoices();
+        OnPropertyChanged(nameof(ColorChoices));
+        OnPropertyChanged(nameof(SelectedColor));
+        OnPropertyChanged(nameof(ColorBrush));
+        OnPropertyChanged(nameof(CardTextBrush));
+    }
+
+    private void RefreshColorChoices()
+    {
+        ColorChoices = ThemeVariants.IsCyberpunkDark(Application.Current?.ActualThemeVariant)
+            ? [new("Neon Teal", "#0D3B3B"), new("Electric Blue", "#172D5B"), new("Cyber Magenta", "#4A1744"), new("Neon Violet", "#30205A"), new("Holo Amber", "#49330F")]
+            : [new("Sage", "#B9CCBA"), new("Blue", "#B8C8D8"), new("Amber", "#E4D1A6"), new("Rose", "#E0C1BD"), new("Lavender", "#CDC4DD")];
+        _selectedColor = ColorChoices.FirstOrDefault(choice => choice.Hex == Data.Color);
+    }
 
     public SceneLinkOption? SelectedScene
     {
