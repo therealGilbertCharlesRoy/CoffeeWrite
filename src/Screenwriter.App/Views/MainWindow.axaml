@@ -71,7 +71,7 @@
                     <SolidColorBrush x:Key="BeatCardControlText">#202522</SolidColorBrush>
                     <SolidColorBrush x:Key="BeatCardControlHover">#E9EEE9</SolidColorBrush>
                 </ResourceDictionary>
-                <ResourceDictionary x:Key="CyberpunkDark">
+                <ResourceDictionary x:Key="{x:Static vm:ThemeVariants.CyberpunkDark}">
                     <SolidColorBrush x:Key="WindowBackground">#0B0916</SolidColorBrush>
                     <SolidColorBrush x:Key="PaneBackground">#0D0A1B</SolidColorBrush>
                     <SolidColorBrush x:Key="ToolbarBackground">#130F28</SolidColorBrush>

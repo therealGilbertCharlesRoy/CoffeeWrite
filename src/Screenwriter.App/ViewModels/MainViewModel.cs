@@ -518,7 +518,7 @@ Dust turns in the projector beam. The reels begin to spin.
         if (Application.Current is not null)
             Application.Current.RequestedThemeVariant = themeName switch
             {
-                "Cyberpunk Dark" => new ThemeVariant("CyberpunkDark", ThemeVariant.Dark),
+                "Cyberpunk Dark" => ThemeVariants.CyberpunkDark,
                 "Dark" => ThemeVariant.Dark,
                 _ => ThemeVariant.Light
             };
