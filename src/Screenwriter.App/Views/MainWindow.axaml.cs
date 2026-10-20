@@ -615,4 +615,47 @@ public partial class MainWindow : Window
             viewModel.SaveStateText = $"Could not open project: {exception.Message}";
         }
     }
+
+    private async void ImportScreenplay_Click(object? sender, RoutedEventArgs args)
+    {
+        if (DataContext is not MainViewModel viewModel)
+            return;
+
+        if (viewModel.HasUnsavedChanges)
+        {
+            viewModel.SaveStateText = "Save current work before importing another screenplay.";
+            return;
+        }
+
+        try
+        {
+            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = "Import screenplay",
+                AllowMultiple = false,
+                FileTypeFilter =
+                [
+                    new FilePickerFileType("Screenplay files") { Patterns = ["*.fountain", "*.fdx", "*.txt"] },
+                    new FilePickerFileType("Fountain") { Patterns = ["*.fountain"] },
+                    new FilePickerFileType("Final Draft") { Patterns = ["*.fdx"] },
+                    new FilePickerFileType("Text") { Patterns = ["*.txt"] }
+                ]
+            });
+
+            if (files.Count == 0)
+                return;
+            var path = StorageProviderExtensions.TryGetLocalPath(files[0]);
+            if (path is null)
+            {
+                viewModel.SaveStateText = "Choose a screenplay file stored on this computer.";
+                return;
+            }
+
+            await viewModel.ImportScreenplayAsync(path);
+        }
+        catch (Exception exception)
+        {
+            viewModel.SaveStateText = $"Could not import screenplay: {exception.Message}";
+        }
+    }
 }

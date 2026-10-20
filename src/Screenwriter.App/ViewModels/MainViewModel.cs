@@ -1443,6 +1443,82 @@ Dust turns in the projector beam. The reels begin to spin.
             await TrySyncPendingDriveAsync();
     }
 
+    public async Task ImportScreenplayAsync(string path)
+    {
+        var importedScript = ScreenplayImportParser.Parse(path, await File.ReadAllTextAsync(path));
+        _project = null;
+        ScriptText = importedScript.Text;
+
+        var title = Path.GetFileNameWithoutExtension(path);
+        importedScript.Title = title;
+        _project = new ScreenplayProject
+        {
+            Title = title,
+            StandaloneScript = importedScript,
+            Story = new StoryDevelopmentData()
+        };
+        _projectPath = null;
+        _activeEpisodeId = null;
+        ProjectTitle = title;
+        SetFormatProfile(importedScript.FormatProfile, markUnsaved: false);
+        LoadPageSettings(importedScript.PageSettings);
+        SetPageSize(importedScript.PageSettings.PaperSize, markUnsaved: false);
+
+        var sceneElements = importedScript.Elements.Where(element => element.Type == ScriptElementType.SceneHeading).ToList();
+        var group = sceneElements.Count == 0 ? null : new BeatGroup { Title = "Imported scenes", Order = 0 };
+        if (group is not null)
+            _project.Story.BeatGroups.Add(group);
+
+        for (var index = 0; index < sceneElements.Count; index++)
+        {
+            var scene = sceneElements[index];
+            var sceneIndex = importedScript.Elements.IndexOf(scene);
+            var endIndex = index + 1 < sceneElements.Count ? importedScript.Elements.IndexOf(sceneElements[index + 1]) : importedScript.Elements.Count;
+            var summary = string.Join(" ", importedScript.Elements
+                .Skip(sceneIndex + 1).Take(endIndex - sceneIndex - 1)
+                .Where(element => element.Type == ScriptElementType.Action)
+                .Select(element => element.Text.Trim())
+                .Where(value => value.Length > 0))
+                .Trim();
+            if (summary.Length > 240)
+                summary = summary[..237] + "...";
+
+            _project.Story.Beats.Add(new BeatCard
+            {
+                GroupId = group!.Id,
+                Order = index,
+                Title = scene.Text,
+                Notes = summary,
+                SceneLink = new SceneReference { ScriptDocumentId = importedScript.Id, SceneId = scene.Id, AnchorText = scene.Text }
+            });
+        }
+
+        var characterNames = importedScript.Elements
+            .Where(element => element.Type == ScriptElementType.Character)
+            .Select(element => element.Text.Trim().Split('(')[0].Trim())
+            .Where(name => name.Length > 0)
+            .Distinct(StringComparer.OrdinalIgnoreCase);
+        foreach (var name in characterNames)
+            _project.Story.Characters.Add(new CharacterProfile
+            {
+                Name = name,
+                Attributes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            });
+
+        RefreshDriveSyncProperties();
+        RebuildBeatGroups();
+        RebuildCharacterCards();
+        RebuildSeasonNavigation();
+        LeftPanelMode = "Beats";
+        OnPropertyChanged(nameof(ProjectPath));
+        OnPropertyChanged(nameof(CanSyncDrive));
+        OnPropertyChanged(nameof(IsSeriesProject));
+        OnPropertyChanged(nameof(ShowEpisodeContent));
+        HasUnsavedChanges = true;
+        SaveStateText = $"Imported {Path.GetFileName(path)} · save as a Draftroom project";
+        ScheduleRecovery();
+    }
+
     public void StartNewProject()
     {
         _project = new ScreenplayProject();
@@ -1689,7 +1765,6 @@ Dust turns in the projector beam. The reels begin to spin.
         SceneOptions.Clear();
         if (script is not null)
         {
-            ScriptEditingController.SyncElements(script, ScriptText);
             foreach (var scene in script.Elements.Where(element => element.Type == ScriptElementType.SceneHeading))
             {
                 var title = string.IsNullOrWhiteSpace(scene.Text) ? "Untitled scene" : scene.Text.Trim();

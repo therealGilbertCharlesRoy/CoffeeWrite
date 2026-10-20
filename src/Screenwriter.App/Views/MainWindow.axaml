@@ -195,6 +195,7 @@
                     <Button Classes="chrome" Content="Restore unsaved work" IsVisible="{Binding CanRecoverSession}" Click="RecoverSession_Click" />
                     <Button Classes="chrome" Content="New script" ToolTip.Tip="Create a standalone screenplay project" Click="NewProject_Click" />
                     <Button Classes="chrome" Content="New TV series" ToolTip.Tip="Create a series project with seasons, episodes, and shared characters" Click="NewSeries_Click" />
+                    <Button Classes="chrome" Content="Import screenplay" ToolTip.Tip="Import a Fountain, Final Draft, or text screenplay" Click="ImportScreenplay_Click" />
                     <Button Classes="chrome" Content="Open" Click="OpenProject_Click" />
                     <Button Classes="chrome" Content="☼  Theme" Command="{Binding ToggleThemeCommand}" />
                     <Button Classes="chrome" Content="Privacy" Command="{Binding OpenPrivacySettingsCommand}" />
