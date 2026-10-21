@@ -71,6 +71,34 @@
                     <SolidColorBrush x:Key="BeatCardControlText">#202522</SolidColorBrush>
                     <SolidColorBrush x:Key="BeatCardControlHover">#E9EEE9</SolidColorBrush>
                 </ResourceDictionary>
+                <ResourceDictionary x:Key="{x:Static vm:ThemeVariants.CyberpunkLight}">
+                    <SolidColorBrush x:Key="WindowBackground">#FAF6ED</SolidColorBrush>
+                    <SolidColorBrush x:Key="PaneBackground">#F6F2E9</SolidColorBrush>
+                    <SolidColorBrush x:Key="ToolbarBackground">#FFFEFC</SolidColorBrush>
+                    <SolidColorBrush x:Key="SurfaceBackground">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="SurfaceBorder">#DEDCD5</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryText">#1A1C1A</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryText">#44474A</SolidColorBrush>
+                    <SolidColorBrush x:Key="MutedText">#75777A</SolidColorBrush>
+                    <SolidColorBrush x:Key="CanvasBackground">#FAF6ED</SolidColorBrush>
+                    <SolidColorBrush x:Key="SoftBackground">#F4F3F0</SolidColorBrush>
+                    <SolidColorBrush x:Key="PaperBorder">#DEDCD5</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryAccent">#3A86FF</SolidColorBrush>
+                    <SolidColorBrush x:Key="OnPrimaryAccent">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryAccentHover">#1D58B5</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryTint">#E8F1FF</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryAccent">#8338EC</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryTint">#F1E8FC</SolidColorBrush>
+                    <SolidColorBrush x:Key="TertiaryAccent">#FF006E</SolidColorBrush>
+                    <SolidColorBrush x:Key="TertiaryTint">#FFE6F0</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptPaper">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptInk">#1A1C1A</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptMuted">#75777A</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlBackground">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlBorder">#C4C7CA</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlText">#1A1C1A</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlHover">#E8F1FF</SolidColorBrush>
+                </ResourceDictionary>
                 <ResourceDictionary x:Key="{x:Static vm:ThemeVariants.CyberpunkDark}">
                     <SolidColorBrush x:Key="WindowBackground">#0B0916</SolidColorBrush>
                     <SolidColorBrush x:Key="PaneBackground">#0D0A1B</SolidColorBrush>

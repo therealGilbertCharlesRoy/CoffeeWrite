@@ -32,7 +32,7 @@ public partial class MainViewModel : ViewModelBase
         new("A4", "A4"),
         new("USLegal", "US Legal")
     ];
-    public IReadOnlyList<string> ThemeOptions { get; } = ["Light", "Dark", "Cyberpunk Dark"];
+    public IReadOnlyList<string> ThemeOptions { get; } = ["Light", "Dark", "Cyberpunk Light", "Cyberpunk Dark"];
     private readonly LocalProjectStore _projectStore = new();
     private readonly RecoveryStore _recoveryStore = new();
     private readonly LocalPreferenceStore _preferenceStore = new();
@@ -519,6 +519,7 @@ Dust turns in the projector beam. The reels begin to spin.
             Application.Current.RequestedThemeVariant = themeName switch
             {
                 "Cyberpunk Dark" => ThemeVariants.CyberpunkDark,
+                "Cyberpunk Light" => ThemeVariants.CyberpunkLight,
                 "Dark" => ThemeVariant.Dark,
                 _ => ThemeVariant.Light
             };
