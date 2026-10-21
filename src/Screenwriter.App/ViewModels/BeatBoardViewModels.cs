@@ -13,21 +13,27 @@ public partial class BeatGroupViewModel : ObservableObject
 {
     private readonly Action _changed;
     private readonly Action<BeatGroupViewModel, int> _move;
+    private readonly Action<BeatGroupViewModel> _delete;
 
-    public BeatGroupViewModel(BeatGroup data, Action changed, Action<BeatGroupViewModel, int> move)
+    public BeatGroupViewModel(BeatGroup data, bool canDelete, Action changed, Action<BeatGroupViewModel, int> move, Action<BeatGroupViewModel> delete)
     {
         Data = data;
+        CanDelete = canDelete;
         _changed = changed;
         _move = move;
+        _delete = delete;
         Title = data.Title;
         MoveUpCommand = new RelayCommand(() => _move(this, -1));
         MoveDownCommand = new RelayCommand(() => _move(this, 1));
+        DeleteCommand = new RelayCommand(() => _delete(this), () => CanDelete);
     }
 
     public BeatGroup Data { get; }
     public ObservableCollection<BeatCardViewModel> Beats { get; } = [];
     public IRelayCommand MoveUpCommand { get; }
     public IRelayCommand MoveDownCommand { get; }
+    public IRelayCommand DeleteCommand { get; }
+    public bool CanDelete { get; }
 
     [ObservableProperty]
     public partial string Title { get; set; }

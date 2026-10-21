@@ -314,10 +314,11 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:BeatGroupViewModel">
                                         <StackPanel Spacing="8" Margin="0,0,0,8">
-                                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="2">
+                                            <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="2">
                                                 <TextBox Text="{Binding Title, Mode=TwoWay}" FontSize="11" FontWeight="Bold" LetterSpacing="0.7" PlaceholderText="SECTION" />
                                                 <Button Grid.Column="1" Classes="chrome" Content="↑" ToolTip.Tip="Move section up" Command="{Binding MoveUpCommand}" Padding="5,2" />
                                                 <Button Grid.Column="2" Classes="chrome" Content="↓" ToolTip.Tip="Move section down" Command="{Binding MoveDownCommand}" Padding="5,2" />
+                                                <Button Grid.Column="3" Classes="chrome" Content="×" ToolTip.Tip="Delete section" Command="{Binding DeleteCommand}" IsVisible="{Binding CanDelete}" Foreground="{DynamicResource TertiaryAccent}" Padding="5,2" />
                                             </Grid>
                                             <ItemsControl ItemsSource="{Binding Beats}">
                                                 <ItemsControl.ItemTemplate>

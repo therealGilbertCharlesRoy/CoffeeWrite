@@ -1711,11 +1711,13 @@ Dust turns in the projector beam. The reels begin to spin.
         MarkUnsaved("Beat added · unsaved changes");
     }
 
-    private BeatGroupViewModel CreateBeatGroup(BeatGroup data) => new(data, () =>
+    private BeatGroupViewModel CreateBeatGroup(BeatGroup data) => new(data,
+        _project?.Story.BeatGroups.Any(group => group.Id == data.Id) == true,
+        () =>
     {
         RefreshBeatGroupChoices();
         MarkUnsaved("Beat section changed · unsaved changes");
-    }, MoveBeatGroup);
+    }, MoveBeatGroup, DeleteBeatGroup);
 
     private BeatCardViewModel CreateBeatCard(BeatCard data, bool startEditing = false) => new(data, SceneOptions, BeatGroupChoices, () => MarkUnsaved("Beat changed · unsaved changes"), RemoveBeatCard, NavigateToScene, MoveBeat, MoveBeatToGroup, startEditing);
 
@@ -1807,6 +1809,41 @@ Dust turns in the projector beam. The reels begin to spin.
             .Select(item => item.Data).ToList();
         RefreshBeatGroupChoices();
         MarkUnsaved("Beat section order changed · unsaved changes");
+    }
+
+    private void DeleteBeatGroup(BeatGroupViewModel group)
+    {
+        if (_project is null || !group.CanDelete || !_project.Story.BeatGroups.Remove(group.Data))
+            return;
+
+        var unassigned = BeatGroups.FirstOrDefault(item => item != group
+            && !_project.Story.BeatGroups.Any(data => data.Id == item.Data.Id));
+        if (group.Beats.Count > 0 && unassigned is null)
+        {
+            unassigned = CreateBeatGroup(new BeatGroup { Title = "Unassigned", Order = int.MaxValue });
+            BeatGroups.Add(unassigned);
+        }
+
+        foreach (var beat in group.Beats.ToList())
+        {
+            group.Beats.Remove(beat);
+            beat.Data.GroupId = null;
+            beat.Data.Order = unassigned!.Beats.Count;
+            unassigned.Beats.Add(beat);
+            beat.RefreshSelectedGroup();
+        }
+
+        BeatGroups.Remove(group);
+        foreach (var (remainingGroup, order) in BeatGroups
+                     .Where(item => _project.Story.BeatGroups.Any(data => data.Id == item.Data.Id))
+                     .Select((item, order) => (item, order)))
+            remainingGroup.Data.Order = order;
+        _project.Story.BeatGroups = BeatGroups
+            .Where(item => _project.Story.BeatGroups.Any(data => data.Id == item.Data.Id))
+            .Select(item => item.Data)
+            .ToList();
+        RefreshBeatGroupChoices();
+        MarkUnsaved("Beat section deleted · beats kept in Unassigned");
     }
 
     public void NavigateToScene(SceneReference? sceneLink)
