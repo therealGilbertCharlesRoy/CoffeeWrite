@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using AvaloniaEdit;
@@ -13,6 +14,7 @@ using Screenwriter.Core.Documents;
 using Screenwriter.Editor;
 using Screenwriter.App.ViewModels;
 using Screenwriter.Export;
+using Line = Avalonia.Controls.Shapes.Line;
 
 namespace Screenwriter.App.Views;
 
@@ -24,6 +26,8 @@ public partial class MainWindow : Window
     private TextBox? _activeAudioVisualTextBox;
     private bool _activeAudioVisualRightColumn;
     private CharacterCardViewModel? _draggingMapCharacter;
+    private CharacterCardViewModel? _connectingMapCharacter;
+    private Line? _relationshipConnectionPreview;
     private Point _mapDragStart;
     private double _mapCharacterStartX;
     private double _mapCharacterStartY;
@@ -210,6 +214,33 @@ public partial class MainWindow : Window
         args.Handled = true;
     }
 
+    private void MapConnector_PointerPressed(object? sender, PointerPressedEventArgs args)
+    {
+        if (sender is not Control { DataContext: CharacterCardViewModel character } handle
+            || this.FindControl<Canvas>("RelationshipMapCanvas") is not { } canvas
+            || DataContext is not MainViewModel)
+            return;
+
+        _connectingMapCharacter = character;
+        var start = new Point(character.MapX + 86, character.MapY + 46);
+        var accent = ThemeVariants.IsCyberpunkDark(ActualThemeVariant)
+            ? "#00F5D4"
+            : ThemeVariants.IsDark(ActualThemeVariant) ? "#A78BFA" : "#3A86FF";
+        _relationshipConnectionPreview = new Line
+        {
+            StartPoint = start,
+            EndPoint = start,
+            Stroke = new SolidColorBrush(Color.Parse(accent)),
+            StrokeThickness = 2,
+            StrokeDashArray = new Avalonia.Collections.AvaloniaList<double> { 4, 3 },
+            IsHitTestVisible = false
+        };
+        _relationshipConnectionPreview.ZIndex = 1;
+        canvas.Children.Add(_relationshipConnectionPreview);
+        args.Pointer.Capture(canvas);
+        args.Handled = true;
+    }
+
     private void RelationshipMapCanvas_PointerPressed(object? sender, PointerPressedEventArgs args)
     {
         if (sender is not Canvas canvas || !ReferenceEquals(args.Source, canvas)
@@ -226,6 +257,12 @@ public partial class MainWindow : Window
 
     private void RelationshipMapCanvas_PointerMoved(object? sender, PointerEventArgs args)
     {
+        if (_connectingMapCharacter is not null && _relationshipConnectionPreview is { } preview && sender is Canvas connectorCanvas)
+        {
+            preview.EndPoint = args.GetPosition(connectorCanvas);
+            args.Handled = true;
+            return;
+        }
         if (!_isPanningRelationshipMap || sender is not Canvas canvas || DataContext is not MainViewModel viewModel)
             return;
         var current = args.GetPosition(canvas);
@@ -236,12 +273,34 @@ public partial class MainWindow : Window
 
     private void RelationshipMapCanvas_PointerReleased(object? sender, PointerReleasedEventArgs args)
     {
+        if (_connectingMapCharacter is { } source && sender is Canvas connectorCanvas && DataContext is MainViewModel connectorViewModel)
+        {
+            var point = args.GetPosition(connectorCanvas);
+            var target = connectorViewModel.Characters.FirstOrDefault(character =>
+                character.Data.Id != source.Data.Id
+                && point.X >= character.MapX && point.X <= character.MapX + 172
+                && point.Y >= character.MapY && point.Y <= character.MapY + 120);
+            if (target is not null)
+                connectorViewModel.AddRelationshipBetween(source, target);
+            ClearRelationshipConnector(connectorCanvas, args.Pointer);
+            args.Handled = true;
+            return;
+        }
         if (!_isPanningRelationshipMap || DataContext is not MainViewModel viewModel)
             return;
         _isPanningRelationshipMap = false;
         viewModel.SetMapPan(viewModel.RelationshipMapPanX, viewModel.RelationshipMapPanY, commit: true);
         args.Pointer.Capture(null);
         args.Handled = true;
+    }
+
+    private void ClearRelationshipConnector(Canvas canvas, IPointer pointer)
+    {
+        if (_relationshipConnectionPreview is { } preview)
+            canvas.Children.Remove(preview);
+        _relationshipConnectionPreview = null;
+        _connectingMapCharacter = null;
+        pointer.Capture(null);
     }
 
     private void InsertSuggestion_Click(object? sender, RoutedEventArgs args)

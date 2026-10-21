@@ -800,10 +800,14 @@
                                                         <DataTemplate x:DataType="vm:CharacterCardViewModel">
                                                             <Border Width="172" MinHeight="92" Classes="surface" Padding="10" Background="{DynamicResource SurfaceBackground}"
                                                                     PointerPressed="MapCharacter_PointerPressed" PointerMoved="MapCharacter_PointerMoved" PointerReleased="MapCharacter_PointerReleased">
-                                                                <StackPanel Spacing="4">
-                                                                    <TextBlock Text="CHARACTER" FontSize="8" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource MutedText}" />
-                                                                    <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource PrimaryText}" />
-                                                                </StackPanel>
+                                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                                                                    <StackPanel Spacing="4">
+                                                                        <TextBlock Text="CHARACTER" FontSize="8" FontWeight="Bold" LetterSpacing="0.8" Foreground="{DynamicResource MutedText}" />
+                                                                        <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource PrimaryText}" />
+                                                                    </StackPanel>
+                                                                    <Border Grid.Column="1" Width="12" Height="12" CornerRadius="6" Background="{DynamicResource PrimaryAccent}" BorderBrush="{DynamicResource SurfaceBackground}" BorderThickness="2" VerticalAlignment="Center" ToolTip.Tip="Drag to connect to another character"
+                                                                            PointerPressed="MapConnector_PointerPressed" />
+                                                                </Grid>
                                                             </Border>
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
@@ -827,6 +831,7 @@
                                                         <ComboBox ItemsSource="{Binding CharacterChoices}" SelectedItem="{Binding FirstCharacter, Mode=TwoWay}" PlaceholderText="First character">
                                                             <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:CharacterCardViewModel"><TextBlock Text="{Binding Name}" /></DataTemplate></ComboBox.ItemTemplate>
                                                         </ComboBox>
+                                                        <ComboBox ItemsSource="{Binding RelationshipTypeChoices}" SelectedItem="{Binding SelectedRelationshipType, Mode=TwoWay}" PlaceholderText="Relationship type" />
                                                         <TextBox Text="{Binding Label, Mode=TwoWay}" PlaceholderText="Relationship, such as mentor or rival" />
                                                         <ComboBox ItemsSource="{Binding Directions}" SelectedItem="{Binding SelectedDirection, Mode=TwoWay}">
                                                             <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:RelationshipDirectionOption"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>

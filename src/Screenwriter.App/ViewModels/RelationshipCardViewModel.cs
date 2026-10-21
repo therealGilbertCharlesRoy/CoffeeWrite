@@ -12,6 +12,13 @@ public sealed record RelationshipDirectionOption(RelationshipDirection Value, st
 
 public partial class RelationshipCardViewModel : ObservableObject
 {
+    public static IReadOnlyList<string> RelationshipTypes { get; } =
+    [
+        "Father", "Mother", "Parent", "Son", "Daughter", "Child", "Brother", "Sister", "Sibling",
+        "Husband", "Wife", "Spouse", "Friend", "Best friend", "Girlfriend", "Boyfriend", "Partner",
+        "Mentor", "Rival", "Enemy", "Ally", "Colleague", "Guardian", "Custom"
+    ];
+
     public static IReadOnlyList<RelationshipDirectionOption> DirectionOptions { get; } =
     [
         new(RelationshipDirection.Mutual, "Mutual"),
@@ -48,6 +55,7 @@ public partial class RelationshipCardViewModel : ObservableObject
 
     public ObservableCollection<CharacterCardViewModel> CharacterChoices { get; }
     public IReadOnlyList<RelationshipDirectionOption> Directions => DirectionOptions;
+    public IReadOnlyList<string> RelationshipTypeChoices => RelationshipTypes;
     public ICommand RemoveCommand => _removeCommand;
     public CharacterRelationship Data => _data;
     public double LineX1 => (FirstCharacter?.MapX ?? 0) + 86;
@@ -115,10 +123,21 @@ public partial class RelationshipCardViewModel : ObservableObject
         }
     }
 
+    public string SelectedRelationshipType
+    {
+        get => RelationshipTypes.Contains(Label, StringComparer.OrdinalIgnoreCase) ? RelationshipTypes.First(type => type.Equals(Label, StringComparison.OrdinalIgnoreCase)) : "Custom";
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value) && value != "Custom")
+                Label = value;
+        }
+    }
+
     partial void OnLabelChanged(string value)
     {
         _data.Label = value;
         OnPropertyChanged(nameof(RelationshipSummary));
+        OnPropertyChanged(nameof(SelectedRelationshipType));
         OnPropertyChanged(nameof(MapLabel));
         _markChanged();
     }

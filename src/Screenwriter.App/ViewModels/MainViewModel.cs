@@ -2038,6 +2038,34 @@ Dust turns in the projector beam. The reels begin to spin.
         MarkUnsaved("Relationship added · unsaved changes");
     }
 
+    public bool AddRelationshipBetween(CharacterCardViewModel first, CharacterCardViewModel second)
+    {
+        if (_project is null || first.Data.Id == second.Data.Id
+            || !Characters.Contains(first) || !Characters.Contains(second))
+            return false;
+
+        var alreadyConnected = _project.Story.Relationships.Any(relationship =>
+            relationship.FirstCharacterId == first.Data.Id && relationship.SecondCharacterId == second.Data.Id
+            || relationship.FirstCharacterId == second.Data.Id && relationship.SecondCharacterId == first.Data.Id);
+        if (alreadyConnected)
+        {
+            SaveStateText = "These characters already have a connection · edit it in Details";
+            return false;
+        }
+
+        var relationship = new CharacterRelationship
+        {
+            FirstCharacterId = first.Data.Id,
+            SecondCharacterId = second.Data.Id,
+            Label = "knows"
+        };
+        _project.Story.Relationships.Add(relationship);
+        Relationships.Add(CreateRelationshipCard(relationship));
+        OnPropertyChanged(nameof(HasRelationships));
+        MarkUnsaved("Relationship connected · choose a type in Details");
+        return true;
+    }
+
     private RelationshipCardViewModel CreateRelationshipCard(CharacterRelationship data) =>
         new(data, Characters.ToArray(), () => MarkUnsaved("Relationship changed · unsaved changes"), RemoveRelationshipCard);
 
