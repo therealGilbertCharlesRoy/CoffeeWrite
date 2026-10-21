@@ -48,7 +48,6 @@ public partial class BeatCardViewModel : ObservableObject
     private readonly ObservableCollection<BeatGroupChoice> _groupChoices;
     private readonly Action<BeatCardViewModel, Guid?> _moveToGroup;
     private BeatGroupChoice? _selectedGroup;
-    private BeatColorChoice? _selectedColor;
     private string? _selectedColorId;
     private SceneLinkOption? _selectedScene;
     private readonly RelayCommand _navigateCommand;
@@ -126,31 +125,31 @@ public partial class BeatCardViewModel : ObservableObject
         }
     }
     public void RefreshSelectedGroup() => OnPropertyChanged(nameof(SelectedGroup));
-    public BeatColorChoice? SelectedColor
+    public string? SelectedColorId
     {
-        get => _selectedColor;
+        get => _selectedColorId;
         set
         {
-            if (_selectedColorId == value?.Id)
+            if (_selectedColorId == value)
                 return;
-            _selectedColor = value;
-            _selectedColorId = value?.Id;
-            Data.Color = value?.Id;
+            _selectedColorId = value;
+            Data.Color = value;
             OnPropertyChanged();
             OnPropertyChanged(nameof(ColorBrush));
             OnPropertyChanged(nameof(CardTextBrush));
             _changed();
         }
     }
-    public IBrush ColorBrush => _selectedColor is null ? Brushes.Transparent : new SolidColorBrush(Color.Parse(_selectedColor.Hex));
-    public IBrush CardTextBrush => _selectedColor is not null
+    public IBrush ColorBrush => ColorChoices.FirstOrDefault(choice => choice.Id == _selectedColorId) is { } selected
+        ? new SolidColorBrush(Color.Parse(selected.Hex))
+        : Brushes.Transparent;
+    public IBrush CardTextBrush => _selectedColorId is not null
         ? new SolidColorBrush(Color.Parse(ThemeVariants.IsCyberpunkDark(Application.Current?.ActualThemeVariant) ? "#F1F0FB" : "#202522"))
         : new SolidColorBrush(Color.Parse(Application.Current?.ActualThemeVariant == ThemeVariant.Light ? "#191C1F" : "#F1F0FB"));
     public void RefreshCardTextTheme()
     {
         RefreshColorChoices();
         OnPropertyChanged(nameof(ColorChoices));
-        OnPropertyChanged(nameof(SelectedColor));
         OnPropertyChanged(nameof(ColorBrush));
         OnPropertyChanged(nameof(CardTextBrush));
     }
@@ -162,7 +161,6 @@ public partial class BeatCardViewModel : ObservableObject
             ? [new("teal", "Neon Teal", "#0D3B3B"), new("blue", "Electric Blue", "#172D5B"), new("magenta", "Cyber Magenta", "#4A1744"), new("violet", "Neon Violet", "#30205A"), new("amber", "Holo Amber", "#49330F")]
             : [new("teal", "Sage", "#B9CCBA"), new("blue", "Blue", "#B8C8D8"), new("magenta", "Rose", "#E0C1BD"), new("violet", "Lavender", "#CDC4DD"), new("amber", "Amber", "#E4D1A6")];
         _selectedColorId ??= BeatColorChoice.Identify(Data.Color);
-        _selectedColor = ColorChoices.FirstOrDefault(choice => choice.Id == _selectedColorId);
     }
 
     public SceneLinkOption? SelectedScene
