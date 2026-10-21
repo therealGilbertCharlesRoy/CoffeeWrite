@@ -208,6 +208,11 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="6" />
         </Style>
+        <Style Selector="Border.surface.relationship-highlighted">
+            <Setter Property="Background" Value="{DynamicResource PrimaryTint}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
         <Style Selector="TextBox">
             <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
@@ -772,7 +777,7 @@
                                                         </DataTemplate>
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
-                                                <ItemsControl Width="620" Height="500" ItemsSource="{Binding Relationships}" IsHitTestVisible="False" ZIndex="2">
+                                                <ItemsControl Width="620" Height="500" ItemsSource="{Binding Relationships}" ZIndex="2">
                                                     <ItemsControl.ItemsPanel><ItemsPanelTemplate><Canvas /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                                                     <ItemsControl.Styles>
                                                         <Style Selector="ContentPresenter">
@@ -782,7 +787,7 @@
                                                     </ItemsControl.Styles>
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate x:DataType="vm:RelationshipCardViewModel">
-                                                            <Border Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1" CornerRadius="4" Padding="5,2">
+                                                            <Border Background="{DynamicResource SurfaceBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1" CornerRadius="4" Padding="5,2" Cursor="Hand" ToolTip.Tip="Double-click to edit this relationship" DoubleTapped="RelationshipMapLabel_DoubleTapped">
                                                                 <TextBlock Text="{Binding MapLabel}" FontSize="9" Foreground="{DynamicResource PrimaryAccent}" />
                                                             </Border>
                                                         </DataTemplate>
@@ -819,10 +824,10 @@
                                     <TextBlock Text="Create at least two characters to add a relationship." IsVisible="{Binding NeedsMoreCharacters}" FontSize="10" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                                 </StackPanel>
                                 <StackPanel IsVisible="{Binding IsRelationshipDetailsVisible}" Spacing="10">
-                                    <ItemsControl ItemsSource="{Binding Relationships}">
+                                    <ItemsControl x:Name="RelationshipDetailsItems" ItemsSource="{Binding Relationships}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate x:DataType="vm:RelationshipCardViewModel">
-                                                <Border Classes="surface" Padding="10" Margin="0,0,0,8">
+                                                <Border Classes="surface" Classes.relationship-highlighted="{Binding IsHighlighted}" Padding="10" Margin="0,0,0,8">
                                                     <StackPanel Spacing="7">
                                                         <Grid ColumnDefinitions="*,Auto">
                                                             <TextBlock Text="{Binding RelationshipSummary}" FontSize="11" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource PrimaryText}" VerticalAlignment="Center" />

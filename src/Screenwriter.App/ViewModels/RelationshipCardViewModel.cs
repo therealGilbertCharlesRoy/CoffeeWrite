@@ -107,6 +107,9 @@ public partial class RelationshipCardViewModel : ObservableObject
     [ObservableProperty]
     public partial RelationshipDirectionOption SelectedDirection { get; set; }
 
+    [ObservableProperty]
+    public partial bool IsHighlighted { get; set; }
+
     public string RelationshipSummary
     {
         get

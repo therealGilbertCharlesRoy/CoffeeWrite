@@ -36,6 +36,8 @@ public partial class MainWindow : Window
     private double _mapPanStartX;
     private double _mapPanStartY;
     private readonly DispatcherTimer _pageIndicatorTimer = new() { Interval = TimeSpan.FromMilliseconds(300) };
+    private readonly DispatcherTimer _relationshipHighlightTimer = new() { Interval = TimeSpan.FromSeconds(1) };
+    private RelationshipCardViewModel? _highlightedRelationship;
 
     public MainWindow()
     {
@@ -48,6 +50,13 @@ public partial class MainWindow : Window
             if (_attachedEditor is { } activeEditor && _attachedViewModel is { } activeViewModel)
                 activeViewModel.UpdateCurrentPageIndicator(activeEditor.CaretOffset);
         };
+        _relationshipHighlightTimer.Tick += (_, _) =>
+        {
+            _relationshipHighlightTimer.Stop();
+            if (_highlightedRelationship is { } relationship)
+                relationship.IsHighlighted = false;
+            _highlightedRelationship = null;
+        };
         DataContextChanged += (_, _) => AttachEditor();
         Opened += async (_, _) =>
         {
@@ -58,6 +67,29 @@ public partial class MainWindow : Window
                 await viewModel.FlushPendingAnalyticsAsync();
             }
         };
+    }
+
+    private void RelationshipMapLabel_DoubleTapped(object? sender, TappedEventArgs args)
+    {
+        if (sender is not Control { DataContext: RelationshipCardViewModel relationship }
+            || DataContext is not MainViewModel viewModel)
+            return;
+
+        args.Handled = true;
+        viewModel.IsRelationshipMapVisible = false;
+
+        if (_highlightedRelationship is { } previous)
+            previous.IsHighlighted = false;
+        _relationshipHighlightTimer.Stop();
+        _highlightedRelationship = relationship;
+        relationship.IsHighlighted = true;
+        _relationshipHighlightTimer.Start();
+
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (this.FindControl<ItemsControl>("RelationshipDetailsItems") is { } details)
+                details.ScrollIntoView(relationship);
+        }, DispatcherPriority.Loaded);
     }
 
     private void OnNetworkAvailabilityChanged(object? sender, NetworkAvailabilityEventArgs args)
