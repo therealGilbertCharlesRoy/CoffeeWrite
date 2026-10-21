@@ -173,7 +173,7 @@ public partial class BeatCardViewModel : ObservableObject
             ? new[] { ("Neon Teal", "#0D3B3B"), ("Electric Blue", "#172D5B"), ("Cyber Magenta", "#4A1744"), ("Neon Violet", "#30205A"), ("Holo Amber", "#49330F") }
             : ThemeVariants.IsCyberpunkLight(variant)
                 ? new[] { ("Mint", "#E3FBF4"), ("Blue", "#E8F1FF"), ("Coral", "#FFE6F0"), ("Violet", "#F1E8FC"), ("Yellow", "#FFF8DB") }
-                : new[] { ("Sage", "#B9CCBA"), ("Blue", "#B8C8D8"), ("Rose", "#E0C1BD"), ("Lavender", "#CDC4DD"), ("Amber", "#E4D1A6") };
+                : new[] { ("Mint", "#E3FBF4"), ("Blue", "#E8F1FF"), ("Coral", "#FFE6F0"), ("Violet", "#F1E8FC"), ("Yellow", "#FFF8DB") };
         for (var index = 0; index < ColorChoices.Count; index++)
         {
             ColorChoices[index].Title = palette[index].Item1;
