@@ -592,12 +592,6 @@ public partial class MainWindow : Window
         if (DataContext is not MainViewModel viewModel)
             return;
 
-        if (viewModel.HasUnsavedChanges)
-        {
-            viewModel.SaveStateText = "Save current work before opening another project.";
-            return;
-        }
-
         try
         {
             var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
@@ -607,8 +601,11 @@ public partial class MainWindow : Window
                 FileTypeFilter = [new FilePickerFileType("Draftroom project") { Patterns = ["*.draftroom"] }]
             });
 
-            if (files.Count > 0 && StorageProviderExtensions.TryGetLocalPath(files[0]) is { } path)
-                await viewModel.OpenProjectAsync(path);
+            if (files.Count == 0 || StorageProviderExtensions.TryGetLocalPath(files[0]) is not { } path)
+                return;
+            if (!await ConfirmReplaceUnsavedWorkAsync(viewModel))
+                return;
+            await viewModel.OpenProjectAsync(path);
         }
         catch (Exception exception)
         {
@@ -620,12 +617,6 @@ public partial class MainWindow : Window
     {
         if (DataContext is not MainViewModel viewModel)
             return;
-
-        if (viewModel.HasUnsavedChanges)
-        {
-            viewModel.SaveStateText = "Save current work before importing another screenplay.";
-            return;
-        }
 
         try
         {
@@ -651,11 +642,85 @@ public partial class MainWindow : Window
                 return;
             }
 
+            if (!await ConfirmReplaceUnsavedWorkAsync(viewModel))
+                return;
             await viewModel.ImportScreenplayAsync(path);
         }
         catch (Exception exception)
         {
             viewModel.SaveStateText = $"Could not import screenplay: {exception.Message}";
         }
+    }
+
+    private async Task<bool> ConfirmReplaceUnsavedWorkAsync(MainViewModel viewModel)
+    {
+        if (!viewModel.HasUnsavedChanges)
+            return true;
+
+        var dialog = new Window
+        {
+            Title = "Unsaved work",
+            Width = 440,
+            SizeToContent = SizeToContent.Height,
+            CanResize = false,
+            ShowInTaskbar = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Content = new StackPanel
+            {
+                Margin = new Thickness(22),
+                Spacing = 18,
+                Children =
+                {
+                    new TextBlock
+                    {
+                        Text = "Save your current work before continuing?",
+                        FontSize = 16,
+                        FontWeight = Avalonia.Media.FontWeight.SemiBold
+                    },
+                    new TextBlock
+                    {
+                        Text = "Opening or importing another screenplay will replace the work currently in the editor.",
+                        TextWrapping = Avalonia.Media.TextWrapping.Wrap
+                    }
+                }
+            }
+        };
+
+        var actions = new StackPanel
+        {
+            Orientation = Avalonia.Layout.Orientation.Horizontal,
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
+            Spacing = 8
+        };
+        ((StackPanel)dialog.Content).Children.Add(actions);
+
+        var saveButton = new Button { Content = "Save current work", Padding = new Thickness(12, 7) };
+        saveButton.Click += (_, _) => dialog.Close(UnsavedWorkChoice.Save);
+        var discardButton = new Button { Content = "Discard and continue", Padding = new Thickness(12, 7) };
+        discardButton.Click += (_, _) => dialog.Close(UnsavedWorkChoice.Discard);
+        var cancelButton = new Button { Content = "Cancel", Padding = new Thickness(12, 7) };
+        cancelButton.Click += (_, _) => dialog.Close(UnsavedWorkChoice.Cancel);
+        actions.Children.Add(saveButton);
+        actions.Children.Add(discardButton);
+        actions.Children.Add(cancelButton);
+
+        var choice = await dialog.ShowDialog<UnsavedWorkChoice?>(this);
+        if (choice == UnsavedWorkChoice.Discard)
+            return true;
+        if (choice != UnsavedWorkChoice.Save)
+            return false;
+
+        var savePath = viewModel.ProjectPath ?? await ChooseProjectPathAsync(viewModel);
+        if (savePath is null)
+            return false;
+        await viewModel.SaveProjectAsync(savePath);
+        return !viewModel.HasUnsavedChanges;
+    }
+
+    private enum UnsavedWorkChoice
+    {
+        Save,
+        Discard,
+        Cancel
     }
 }
