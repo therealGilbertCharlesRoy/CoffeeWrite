@@ -313,7 +313,7 @@
                                                                             <ComboBox ItemsSource="{Binding GroupChoices}" SelectedItem="{Binding SelectedGroup, Mode=TwoWay}" PlaceholderText="Move to section">
                                                                                 <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:BeatGroupChoice"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
                                                                             </ComboBox>
-                                                                            <ComboBox Grid.Column="1" ItemsSource="{Binding ColorChoices}" SelectedValueBinding="{Binding Id}" SelectedValue="{Binding SelectedColorId, Mode=TwoWay}" PlaceholderText="Card color">
+                                                                            <ComboBox Grid.Column="1" ItemsSource="{Binding ColorChoices}" SelectedItem="{Binding SelectedColor, Mode=TwoWay}" PlaceholderText="Card color">
                                                                                 <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:BeatColorChoice"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
                                                                             </ComboBox>
                                                                         </Grid>
