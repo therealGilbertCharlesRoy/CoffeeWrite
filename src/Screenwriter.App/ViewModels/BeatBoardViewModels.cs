@@ -49,6 +49,7 @@ public partial class BeatCardViewModel : ObservableObject
     private readonly Action<BeatCardViewModel, Guid?> _moveToGroup;
     private BeatGroupChoice? _selectedGroup;
     private BeatColorChoice? _selectedColor;
+    private string? _selectedColorId;
     private SceneLinkOption? _selectedScene;
     private readonly RelayCommand _navigateCommand;
 
@@ -72,6 +73,7 @@ public partial class BeatCardViewModel : ObservableObject
         Title = data.Title;
         Notes = data.Notes;
         Label = data.Label ?? string.Empty;
+        _selectedColorId = BeatColorChoice.Identify(data.Color);
         RefreshColorChoices();
         RefreshSelectedScene();
     }
@@ -129,10 +131,11 @@ public partial class BeatCardViewModel : ObservableObject
         get => _selectedColor;
         set
         {
-            if (_selectedColor == value)
+            if (_selectedColorId == value?.Id)
                 return;
             _selectedColor = value;
-            Data.Color = value?.Hex;
+            _selectedColorId = value?.Id;
+            Data.Color = value?.Id;
             OnPropertyChanged();
             OnPropertyChanged(nameof(ColorBrush));
             OnPropertyChanged(nameof(CardTextBrush));
@@ -154,10 +157,12 @@ public partial class BeatCardViewModel : ObservableObject
 
     private void RefreshColorChoices()
     {
-        ColorChoices = ThemeVariants.IsCyberpunkDark(Application.Current?.ActualThemeVariant)
-            ? [new("Neon Teal", "#0D3B3B"), new("Electric Blue", "#172D5B"), new("Cyber Magenta", "#4A1744"), new("Neon Violet", "#30205A"), new("Holo Amber", "#49330F")]
-            : [new("Sage", "#B9CCBA"), new("Blue", "#B8C8D8"), new("Amber", "#E4D1A6"), new("Rose", "#E0C1BD"), new("Lavender", "#CDC4DD")];
-        _selectedColor = ColorChoices.FirstOrDefault(choice => choice.Hex == Data.Color);
+        var cyberpunk = ThemeVariants.IsCyberpunkDark(Application.Current?.ActualThemeVariant);
+        ColorChoices = cyberpunk
+            ? [new("teal", "Neon Teal", "#0D3B3B"), new("blue", "Electric Blue", "#172D5B"), new("magenta", "Cyber Magenta", "#4A1744"), new("violet", "Neon Violet", "#30205A"), new("amber", "Holo Amber", "#49330F")]
+            : [new("teal", "Sage", "#B9CCBA"), new("blue", "Blue", "#B8C8D8"), new("magenta", "Rose", "#E0C1BD"), new("violet", "Lavender", "#CDC4DD"), new("amber", "Amber", "#E4D1A6")];
+        _selectedColorId ??= BeatColorChoice.Identify(Data.Color);
+        _selectedColor = ColorChoices.FirstOrDefault(choice => choice.Id == _selectedColorId);
     }
 
     public SceneLinkOption? SelectedScene
@@ -220,4 +225,15 @@ public sealed class BeatGroupChoice(Guid id, string title) : ObservableObject
         set => SetProperty(ref _title, value);
     }
 }
-public sealed record BeatColorChoice(string Title, string Hex);
+public sealed record BeatColorChoice(string Id, string Title, string Hex)
+{
+    public static string? Identify(string? savedColor) => savedColor switch
+    {
+        "teal" or "#B9CCBA" or "#0D3B3B" => "teal",
+        "blue" or "#B8C8D8" or "#172D5B" => "blue",
+        "magenta" or "#E0C1BD" or "#4A1744" => "magenta",
+        "violet" or "#CDC4DD" or "#30205A" => "violet",
+        "amber" or "#E4D1A6" or "#49330F" => "amber",
+        _ => null
+    };
+}
