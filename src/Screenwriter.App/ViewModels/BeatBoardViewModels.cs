@@ -156,7 +156,7 @@ public partial class BeatCardViewModel : ObservableObject
         ? new SolidColorBrush(Color.Parse(selected.Hex))
         : Brushes.Transparent;
     public IBrush CardTextBrush => _selectedColorId is not null
-        ? new SolidColorBrush(Color.Parse(ThemeVariants.IsCyberpunkDark(Application.Current?.ActualThemeVariant) ? "#F1F0FB" : "#202522"))
+        ? new SolidColorBrush(Color.Parse(ThemeVariants.IsDark(Application.Current?.ActualThemeVariant) ? "#FAFAFA" : "#202522"))
         : new SolidColorBrush(Color.Parse(Application.Current?.ActualThemeVariant == ThemeVariant.Light || ThemeVariants.IsCyberpunkLight(Application.Current?.ActualThemeVariant) ? "#191C1F" : "#F1F0FB"));
     public void RefreshCardTextTheme()
     {
@@ -173,7 +173,9 @@ public partial class BeatCardViewModel : ObservableObject
             ? new[] { ("Neon Teal", "#0D3B3B"), ("Electric Blue", "#172D5B"), ("Cyber Magenta", "#4A1744"), ("Neon Violet", "#30205A"), ("Holo Amber", "#49330F") }
             : ThemeVariants.IsCyberpunkLight(variant)
                 ? new[] { ("Mint", "#E3FBF4"), ("Blue", "#E8F1FF"), ("Coral", "#FFE6F0"), ("Violet", "#F1E8FC"), ("Yellow", "#FFF8DB") }
-                : new[] { ("Mint", "#E3FBF4"), ("Blue", "#E8F1FF"), ("Coral", "#FFE6F0"), ("Violet", "#F1E8FC"), ("Yellow", "#FFF8DB") };
+                : ThemeVariants.IsDark(variant)
+                    ? new[] { ("Sage", "#17382F"), ("Blue", "#1C2B48"), ("Rose", "#411D2E"), ("Lavender", "#2D2346"), ("Amber", "#423314") }
+                    : new[] { ("Mint", "#E3FBF4"), ("Blue", "#E8F1FF"), ("Coral", "#FFE6F0"), ("Violet", "#F1E8FC"), ("Yellow", "#FFF8DB") };
         for (var index = 0; index < ColorChoices.Count; index++)
         {
             ColorChoices[index].Title = palette[index].Item1;

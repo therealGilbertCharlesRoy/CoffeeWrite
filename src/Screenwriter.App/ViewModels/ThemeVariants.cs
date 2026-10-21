@@ -9,5 +9,6 @@ public static class ThemeVariants
 
     public static bool IsCyberpunkLight(ThemeVariant? variant) => variant == CyberpunkLight;
     public static bool IsCyberpunkDark(ThemeVariant? variant) => variant == CyberpunkDark;
+    public static bool IsDark(ThemeVariant? variant) => variant == ThemeVariant.Dark || IsCyberpunkDark(variant);
     public static bool IsCyberpunk(ThemeVariant? variant) => IsCyberpunkLight(variant) || IsCyberpunkDark(variant);
 }
