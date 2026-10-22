@@ -84,6 +84,7 @@ public partial class MainViewModel : ViewModelBase
     public event Action<int>? NavigateToSceneRequested;
     public ObservableCollection<AudioVisualWritingRowViewModel> AudioVisualWritingRows { get; } = [];
     public ObservableCollection<ProjectLibraryEntryViewModel> ProjectLibraryEntries { get; } = [];
+    public ObservableCollection<ScriptWarningViewModel> ScriptWarnings { get; } = [];
     public bool HasProjectLibraryEntries => ProjectLibraryEntries.Count > 0;
     public bool IsProjectLibraryEmpty => ProjectLibraryEntries.Count == 0;
 
@@ -222,6 +223,7 @@ public partial class MainViewModel : ViewModelBase
         SelectedTheme = ThemeOptions.Contains(savedTheme) ? savedTheme : "Light";
         ApplyThemeVariant(SelectedTheme);
         RefreshScriptPages();
+        RefreshWritingSignals();
     }
 
     [ObservableProperty]
@@ -307,6 +309,18 @@ Dust turns in the projector beam. The reels begin to spin.
 
     [ObservableProperty]
     public partial string CurrentPageIndicator { get; set; } = "Page 1 of 1";
+
+    public int WordCount { get; private set; }
+    public int SceneCount { get; private set; }
+    public string ScriptCountsText => $"{WordCount:N0} words · {SceneCount:N0} scenes · {CurrentPageIndicator}";
+    public string ScriptWarningsText => ScriptWarnings.Count == 0 ? "No writing issues" : $"Review notes · {ScriptWarnings.Count}";
+    public bool IsScriptWarningsEmpty => ScriptWarnings.Count == 0;
+
+    [ObservableProperty]
+    public partial bool IsScriptWarningsVisible { get; set; }
+
+    [RelayCommand]
+    private void ToggleScriptWarnings() => IsScriptWarningsVisible = !IsScriptWarningsVisible;
 
     [ObservableProperty]
     public partial string FindQuery { get; set; } = string.Empty;
@@ -1025,6 +1039,74 @@ Dust turns in the projector beam. The reels begin to spin.
             RefreshAudioVisualWritingRows();
         MarkUnsaved(_projectPath is null ? "New project · unsaved changes" : "Unsaved changes");
         InvalidateScriptPages();
+        RefreshWritingSignals();
+    }
+
+    partial void OnCurrentPageIndicatorChanged(string value) => OnPropertyChanged(nameof(ScriptCountsText));
+
+    private void RefreshWritingSignals()
+    {
+        WordCount = Regex.Matches(ScriptText, @"[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*", RegexOptions.CultureInvariant).Count;
+        var lines = ScriptText.Split('\n');
+        SceneCount = lines.Count(line => IsSceneHeadingLine(line.Trim()));
+        ScriptWarnings.Clear();
+        var offset = 0;
+        var inDialogue = false;
+        for (var index = 0; index < lines.Length; index++)
+        {
+            var line = lines[index].TrimEnd('\r');
+            var trimmed = line.Trim();
+            if (Regex.IsMatch(trimmed, @"^(?:INT(?:\s*/\s*EXT)?\.|EXT\.|I/E\.|EST\.)\s*$|^\.$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+                ScriptWarnings.Add(new ScriptWarningViewModel("Scene heading is missing its location or action.", offset, NavigateToWarning));
+
+            if (IsSceneHeadingLine(trimmed))
+                inDialogue = false;
+            else if (IsLikelyCharacterCue(lines, index))
+                inDialogue = true;
+            else if (!string.IsNullOrWhiteSpace(trimmed) && !trimmed.StartsWith('(') && line.Length - line.TrimStart().Length >= 8)
+            {
+                if (!inDialogue)
+                    ScriptWarnings.Add(new ScriptWarningViewModel("Possible dialogue without a character cue.", offset, NavigateToWarning));
+            }
+            else if (!string.IsNullOrWhiteSpace(trimmed))
+                inDialogue = false;
+
+            offset += line.Length + 1;
+        }
+
+        OnPropertyChanged(nameof(WordCount));
+        OnPropertyChanged(nameof(SceneCount));
+        OnPropertyChanged(nameof(ScriptCountsText));
+        OnPropertyChanged(nameof(ScriptWarningsText));
+        OnPropertyChanged(nameof(IsScriptWarningsEmpty));
+    }
+
+    private void NavigateToWarning(int offset)
+    {
+        IsScriptWarningsVisible = false;
+        NavigateToSceneRequested?.Invoke(offset);
+    }
+
+    private static bool IsSceneHeadingLine(string value) =>
+        value.StartsWith("INT.", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith("EXT.", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith("INT/EXT.", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith("I/E.", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith("EST.", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith(".INT.", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith(".EXT.", StringComparison.OrdinalIgnoreCase)
+        || value.StartsWith(".INT/EXT.", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsLikelyCharacterCue(string[] lines, int index)
+    {
+        var value = lines[index].Trim();
+        if (value.Length is 0 or > 38 || value != value.ToUpperInvariant() || IsSceneHeadingLine(value)
+            || value.StartsWith('(') || value.StartsWith('>') || value.EndsWith(':'))
+            return false;
+        var next = index + 1;
+        while (next < lines.Length && string.IsNullOrWhiteSpace(lines[next]))
+            next++;
+        return next < lines.Length && !string.IsNullOrWhiteSpace(lines[next]);
     }
 
     partial void OnIsPagePreviewVisibleChanged(bool value)

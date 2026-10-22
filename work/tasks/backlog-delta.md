@@ -55,10 +55,10 @@ The AI stories in the source backlog are intentionally kept out of current-relea
 **Backlog coverage:** DR-08, currently missing beyond the page indicator.
 
 **Acceptance criteria:**
-- [ ] Show live word count, scene count, and current/total page count with clear labels.
-- [ ] Flag blank scene headings and dialogue without a character cue.
-- [ ] Keep warnings advisory; do not rewrite or block the script.
-- [ ] Let a writer navigate from a warning to the relevant line when practical.
+- [x] Show live word count, scene count, and current/total page count with clear labels.
+- [x] Flag blank scene headings and dialogue without a character cue.
+- [x] Keep warnings advisory; do not rewrite or block the script.
+- [x] Let a writer navigate from a warning to the relevant line when practical.
 
 **Verification:** Check counts against short and long sample scripts and confirm warnings update after edits, undo, and redo.
 
