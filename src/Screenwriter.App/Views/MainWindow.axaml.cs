@@ -806,6 +806,14 @@ public partial class MainWindow : Window
         }
     }
 
+    private void WelcomeImport_Click(object? sender, RoutedEventArgs args)
+    {
+        if (DataContext is not MainViewModel viewModel)
+            return;
+        viewModel.DismissWelcomeGuide();
+        ImportScreenplay_Click(sender, args);
+    }
+
     private async Task<bool> ConfirmReplaceUnsavedWorkAsync(MainViewModel viewModel)
     {
         if (!viewModel.HasUnsavedChanges)

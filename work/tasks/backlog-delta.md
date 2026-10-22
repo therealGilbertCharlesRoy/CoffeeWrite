@@ -69,10 +69,10 @@ The AI stories in the source backlog are intentionally kept out of current-relea
 **Backlog coverage:** DR-20, partially present through the sample script and AI placeholder copy.
 
 **Acceptance criteria:**
-- [ ] Give new writers a clear first action and a short explanation of how to start or import a screenplay.
-- [ ] Explain local saving and recovery in plain language.
-- [ ] State clearly that AI is a future feature and does not make requests in this release.
-- [ ] Keep guidance dismissible and do not cover the writing area after dismissal.
+- [x] Give new writers a clear first action and a short explanation of how to start or import a screenplay.
+- [x] Explain local saving and recovery in plain language.
+- [x] State clearly that AI is a future feature and does not make requests in this release.
+- [x] Keep guidance dismissible and do not cover the writing area after dismissal.
 
 **Verification:** Ask a first-time user to create or import a project, enter text, and find the save/recovery explanation without help.
 

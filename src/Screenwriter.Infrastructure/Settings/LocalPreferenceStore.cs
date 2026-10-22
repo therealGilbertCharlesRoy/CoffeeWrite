@@ -53,6 +53,10 @@ public sealed class LocalPreferenceStore
         Save(LoadPreferences() with { AnalyticsChoiceMade = choiceMade, AnalyticsEnabled = enabled });
     }
 
+    public bool LoadWelcomeGuideDismissed() => LoadPreferences().WelcomeGuideDismissed;
+
+    public void SaveWelcomeGuideDismissed() => Save(LoadPreferences() with { WelcomeGuideDismissed = true });
+
     private static Preferences LoadPreferences()
     {
         try
@@ -97,7 +101,7 @@ public sealed class LocalPreferenceStore
         }
     }
 
-    private sealed record Preferences(bool DarkTheme, string? DriveFolderId = null, bool AnalyticsChoiceMade = false, bool AnalyticsEnabled = false, string? ThemeName = null);
+    private sealed record Preferences(bool DarkTheme, string? DriveFolderId = null, bool AnalyticsChoiceMade = false, bool AnalyticsEnabled = false, string? ThemeName = null, bool WelcomeGuideDismissed = false);
 }
 
 public sealed record AnalyticsConsent(bool ChoiceMade, bool Enabled);

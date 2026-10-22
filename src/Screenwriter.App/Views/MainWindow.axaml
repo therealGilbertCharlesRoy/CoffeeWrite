@@ -971,5 +971,27 @@
                 </Grid>
             </Border>
         </Border>
+
+        <Border Grid.Row="0" Grid.RowSpan="3" ZIndex="17" IsVisible="{Binding IsWelcomeGuideVisible}" Background="#99000000" Padding="24">
+            <Border Width="560" MaxWidth="560" HorizontalAlignment="Center" VerticalAlignment="Center" Classes="surface" Padding="24">
+                <StackPanel Spacing="14">
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="WELCOME TO DRAFTROOM" FontSize="10" FontWeight="Bold" LetterSpacing="1.5" Foreground="{DynamicResource PrimaryAccent}" />
+                        <TextBlock Text="Start with the story." FontSize="23" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
+                    </StackPanel>
+                    <TextBlock Text="You can begin in the sample screenplay on the page, create a new script, or import a Fountain, Final Draft, or text screenplay." FontSize="12" LineHeight="18" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
+                    <Border Background="{DynamicResource SoftBackground}" CornerRadius="6" Padding="13">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Your work stays on this computer. Until you choose a project file location, Draftroom keeps a local recovery copy. Saved projects stay in the folder you choose; you can also browse them in Projects." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
+                            <TextBlock Text="AI tools are a placeholder in this release. Draftroom does not make AI requests yet." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                        <Button Classes="chrome" Content="Import screenplay" Click="WelcomeImport_Click" />
+                        <Button Classes="action" Content="Continue to writing" Command="{Binding DismissWelcomeGuideCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
     </Grid>
 </Window>

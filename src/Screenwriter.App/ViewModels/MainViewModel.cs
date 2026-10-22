@@ -216,6 +216,7 @@ public partial class MainViewModel : ViewModelBase
         _isAnalyticsEnabled = analyticsConsent.ChoiceMade && analyticsConsent.Enabled;
         _analyticsClient.SetConsent(_isAnalyticsEnabled);
         IsPrivacySettingsVisible = !analyticsConsent.ChoiceMade;
+        IsWelcomeGuideVisible = !_preferenceStore.LoadWelcomeGuideDismissed();
         _analyticsClient.Track(ProductAnalyticsEvent.AppLaunched);
         TrackAnalyticsFeature(AnalyticsFeature.Editor);
         TrackAnalyticsFeature(AnalyticsFeature.AiPlaceholder);
@@ -318,6 +319,27 @@ Dust turns in the projector beam. The reels begin to spin.
 
     [ObservableProperty]
     public partial bool IsScriptWarningsVisible { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsWelcomeGuideVisible { get; set; }
+
+    [RelayCommand]
+    public void DismissWelcomeGuide()
+    {
+        IsWelcomeGuideVisible = false;
+        try
+        {
+            _preferenceStore.SaveWelcomeGuideDismissed();
+        }
+        catch (IOException)
+        {
+            SaveStateText = "Welcome guide closed. Its dismissal could not be saved, so it may appear again next time.";
+        }
+        catch (UnauthorizedAccessException)
+        {
+            SaveStateText = "Welcome guide closed. Its dismissal could not be saved, so it may appear again next time.";
+        }
+    }
 
     [RelayCommand]
     private void ToggleScriptWarnings() => IsScriptWarningsVisible = !IsScriptWarningsVisible;
