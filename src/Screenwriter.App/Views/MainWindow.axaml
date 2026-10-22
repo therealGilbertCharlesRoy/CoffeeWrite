@@ -266,6 +266,7 @@
                     <Button Classes="chrome" Content="New TV series" ToolTip.Tip="Create a series project with seasons, episodes, and shared characters" Click="NewSeries_Click" />
                     <Button Classes="chrome" Content="Import screenplay" ToolTip.Tip="Import a Fountain, Final Draft, or text screenplay" Click="ImportScreenplay_Click" />
                     <Button Classes="chrome" Content="Open" Click="OpenProject_Click" />
+                    <Button Classes="chrome" Content="Projects" ToolTip.Tip="Browse locally saved projects" Command="{Binding OpenProjectLibraryCommand}" />
                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
                         <TextBlock Text="Theme" FontSize="10" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
                         <ComboBox Width="142" ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" ToolTip.Tip="Choose the interface theme" />
@@ -901,6 +902,46 @@
                         <Button Classes="chrome" Content="Done" Command="{Binding ClosePrivacySettingsCommand}" IsVisible="{Binding CanClosePrivacySettings}" />
                     </StackPanel>
                 </StackPanel>
+            </Border>
+        </Border>
+
+        <Border Grid.Row="0" Grid.RowSpan="3" ZIndex="19" IsVisible="{Binding IsProjectLibraryVisible}" Background="#99000000" Padding="24">
+            <Border Width="700" MaxWidth="700" MaxHeight="760" HorizontalAlignment="Center" VerticalAlignment="Center" Classes="surface" Padding="22">
+                <Grid RowDefinitions="Auto,Auto,*" MinHeight="320">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="PROJECT LIBRARY" FontSize="10" FontWeight="Bold" LetterSpacing="1.5" Foreground="{DynamicResource PrimaryAccent}" />
+                            <TextBlock Text="Your local Draftroom projects" FontSize="21" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
+                            <TextBlock Text="Projects stay in the folders you chose. Archiving hides a project from this list; it does not move or delete its file." FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Classes="chrome" Content="Close" Command="{Binding CloseProjectLibraryCommand}" VerticalAlignment="Top" />
+                    </Grid>
+                    <CheckBox Grid.Row="1" Content="Show archived projects" IsChecked="{Binding ShowArchivedProjects, Mode=TwoWay}" Margin="0,16,0,10" Foreground="{DynamicResource PrimaryText}" />
+                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="No projects are listed yet. Save a project to add it here." IsVisible="{Binding IsProjectLibraryEmpty}" FontSize="12" Foreground="{DynamicResource SecondaryText}" />
+                            <ItemsControl ItemsSource="{Binding ProjectLibraryEntries}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ProjectLibraryEntryViewModel">
+                                        <Border Classes="surface" Padding="13" Margin="0,0,0,2">
+                                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                                <TextBox Grid.Column="0" Text="{Binding RenameText, Mode=TwoWay}" PlaceholderText="Project title" FontSize="14" FontWeight="SemiBold" />
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" Margin="12,0,0,0">
+                                                    <Button Classes="chrome" Content="Open" IsEnabled="{Binding Exists}" Click="OpenLibraryProject_Click" />
+                                                    <Button Classes="chrome" Content="Rename" Command="{Binding RenameCommand}" />
+                                                    <Button Classes="chrome" Content="{Binding ArchiveActionText}" Command="{Binding ToggleArchiveCommand}" />
+                                                    <Button Classes="chrome" Content="Delete local copy" Click="DeleteLibraryProject_Click" />
+                                                </StackPanel>
+                                                <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Location}" FontSize="10" TextTrimming="CharacterEllipsis" Margin="1,6,0,0" Foreground="{DynamicResource MutedText}" />
+                                                <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding AvailabilityText}" FontSize="10" Margin="1,3,0,0" Foreground="{DynamicResource SecondaryText}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
             </Border>
         </Border>
     </Grid>

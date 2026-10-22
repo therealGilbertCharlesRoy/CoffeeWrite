@@ -13,10 +13,10 @@ The AI stories in the source backlog are intentionally kept out of current-relea
 **Backlog coverage:** DR-02, partially present today through manual Save and a recovery copy.
 
 **Acceptance criteria:**
-- [ ] After a project has a save location, edits are saved to that project automatically after a short idle period (target: within three seconds).
-- [ ] The UI clearly shows Saving, Saved, and Error states.
-- [ ] If a save fails, the editor keeps the user's text and explains how to retry.
-- [ ] A new project without a chosen path continues using recovery snapshots until the user saves it.
+- [x] After a project has a save location, edits are saved to that project automatically after a short idle period (target: within three seconds).
+- [x] The UI clearly shows Saving, Saved, and Error states.
+- [x] If a save fails, the editor keeps the user's text and explains how to retry.
+- [x] A new project without a chosen path continues using recovery snapshots until the user saves it.
 
 **Verification:** Edit, wait, close and reopen standalone and series projects; repeat with the destination temporarily unavailable and confirm the visible draft remains intact.
 
@@ -27,10 +27,10 @@ The AI stories in the source backlog are intentionally kept out of current-relea
 **Backlog coverage:** DR-04, currently missing.
 
 **Acceptance criteria:**
-- [ ] Show locally saved projects with their title, location, and last-modified time.
-- [ ] Let the writer rename a project without changing its screenplay content.
-- [ ] Let the writer archive a project and restore it later.
-- [ ] Keep archive and restore operations local and available offline.
+- [x] Show locally saved projects with their title, location, and last-modified time.
+- [x] Let the writer rename a project without changing its screenplay content.
+- [x] Let the writer archive a project and restore it later.
+- [x] Keep archive and restore operations local and available offline.
 
 **Verification:** Create, rename, archive, restore, close, and reopen multiple standalone and series projects.
 
@@ -41,10 +41,10 @@ The AI stories in the source backlog are intentionally kept out of current-relea
 **Backlog coverage:** DR-23, currently not available as an in-app action.
 
 **Acceptance criteria:**
-- [ ] Provide a delete action with a clear confirmation naming the project.
-- [ ] Explain whether deletion affects only the local copy or also a Google Drive copy.
-- [ ] Never delete a Drive copy without a separate, explicit confirmation.
-- [ ] Cancel leaves both copies untouched.
+- [x] Provide a delete action with a clear confirmation naming the project.
+- [x] Explain whether deletion affects only the local copy or also a Google Drive copy.
+- [x] Never delete a Drive copy without a separate, explicit confirmation.
+- [x] Cancel leaves both copies untouched.
 
 **Verification:** Exercise cancel, local-only deletion, and any separately confirmed Drive deletion; verify the remaining copy can still be opened.
 

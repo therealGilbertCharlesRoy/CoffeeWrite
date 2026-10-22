@@ -34,6 +34,7 @@ public partial class MainViewModel : ViewModelBase
     ];
     public IReadOnlyList<string> ThemeOptions { get; } = ["Light", "Dark", "Cyberpunk Light", "Cyberpunk Dark"];
     private readonly LocalProjectStore _projectStore = new();
+    private readonly LocalProjectCatalog _projectCatalog = new();
     private readonly RecoveryStore _recoveryStore = new();
     private readonly LocalPreferenceStore _preferenceStore = new();
     private readonly GoogleDriveOAuthConfiguration _driveOAuthConfiguration = GoogleDriveOAuthConfiguration.Load();
@@ -82,6 +83,9 @@ public partial class MainViewModel : ViewModelBase
     public ObservableCollection<BeatGroupChoice> BeatGroupChoices { get; } = [];
     public event Action<int>? NavigateToSceneRequested;
     public ObservableCollection<AudioVisualWritingRowViewModel> AudioVisualWritingRows { get; } = [];
+    public ObservableCollection<ProjectLibraryEntryViewModel> ProjectLibraryEntries { get; } = [];
+    public bool HasProjectLibraryEntries => ProjectLibraryEntries.Count > 0;
+    public bool IsProjectLibraryEmpty => ProjectLibraryEntries.Count == 0;
 
     private ScriptFormatProfile _selectedFormatProfile = ScriptFormatProfiles.Get("movie");
     public ScriptFormatProfile SelectedFormatProfile
@@ -228,6 +232,12 @@ public partial class MainViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial bool HasUnsavedChanges { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsProjectLibraryVisible { get; set; }
+
+    [ObservableProperty]
+    public partial bool ShowArchivedProjects { get; set; }
 
     public string? ProjectPath => _projectPath;
 
@@ -1384,6 +1394,7 @@ Dust turns in the projector beam. The reels begin to spin.
 
         await _projectStore.SaveAsync(path, _project);
         _projectPath = Path.GetFullPath(path);
+        _projectCatalog.Register(_projectPath, ProjectTitle);
         OnPropertyChanged(nameof(ProjectPath));
         if (revisionBeingSaved == _editRevision)
         {
@@ -1438,6 +1449,7 @@ Dust turns in the projector beam. The reels begin to spin.
         ScriptText = script?.Text ?? string.Empty;
         if (script is not null)
             SetFormatProfile(script.FormatProfile, markUnsaved: false);
+        _projectCatalog.Register(_projectPath, ProjectTitle);
         LeftPanelMode = "Beats";
         OnPropertyChanged(nameof(ProjectPath));
         OnPropertyChanged(nameof(CanSyncDrive));
@@ -1677,7 +1689,6 @@ Dust turns in the projector beam. The reels begin to spin.
         HasUnsavedChanges = true;
         SaveStateText = message;
         ScheduleRecovery();
-        ScheduleAutoSave();
     }
 
     private void ScheduleAutoSave()
@@ -1711,6 +1722,94 @@ Dust turns in the projector beam. The reels begin to spin.
             SaveStateText = $"Could not save automatically: {exception.Message}. Your text is still here; use Save to retry.";
             _analyticsClient.Track(ProductAnalyticsEvent.ProjectSaveFailed);
         }
+    }
+
+    [RelayCommand]
+    private void OpenProjectLibrary()
+    {
+        RefreshProjectLibrary();
+        IsProjectLibraryVisible = true;
+    }
+
+    [RelayCommand]
+    private void CloseProjectLibrary() => IsProjectLibraryVisible = false;
+
+    partial void OnShowArchivedProjectsChanged(bool value) => RefreshProjectLibrary();
+
+    public void RefreshProjectLibrary()
+    {
+        ProjectLibraryEntries.Clear();
+        foreach (var entry in _projectCatalog.List().Where(entry => entry.IsArchived == ShowArchivedProjects)
+                     .OrderByDescending(entry => entry.LastModifiedUtc))
+            ProjectLibraryEntries.Add(new ProjectLibraryEntryViewModel(entry, RenameLibraryProject, ToggleProjectArchive));
+        OnPropertyChanged(nameof(HasProjectLibraryEntries));
+        OnPropertyChanged(nameof(IsProjectLibraryEmpty));
+    }
+
+    private async void RenameLibraryProject(ProjectLibraryEntryViewModel entry)
+    {
+        var title = entry.RenameText.Trim();
+        if (title.Length == 0)
+        {
+            SaveStateText = "A project title cannot be empty.";
+            entry.RenameText = entry.Title;
+            return;
+        }
+
+        try
+        {
+            if (string.Equals(_projectPath, entry.Path, OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal))
+            {
+                ProjectTitle = title;
+                await SaveProjectAsync(entry.Path);
+            }
+            else
+            {
+                var project = await _projectStore.OpenAsync(entry.Path);
+                project.Title = title;
+                if (project.Kind == ProjectKind.TelevisionSeries && project.Series is not null)
+                    project.Series.Title = title;
+                if (project.Kind == ProjectKind.StandaloneScript && project.StandaloneScript is not null)
+                    project.StandaloneScript.Title = title;
+                await _projectStore.SaveAsync(entry.Path, project);
+                _projectCatalog.Register(entry.Path, title);
+            }
+            RefreshProjectLibrary();
+        }
+        catch (Exception exception)
+        {
+            SaveStateText = $"Could not rename project: {exception.Message}";
+            entry.RenameText = entry.Title;
+        }
+    }
+
+    private void ToggleProjectArchive(ProjectLibraryEntryViewModel entry)
+    {
+        try
+        {
+            _projectCatalog.SetArchived(entry.Path, !entry.IsArchived);
+            RefreshProjectLibrary();
+        }
+        catch (Exception exception)
+        {
+            SaveStateText = $"Could not update project library: {exception.Message}";
+        }
+    }
+
+    public async Task DeleteLibraryProjectAsync(ProjectLibraryEntryViewModel entry)
+    {
+        var isCurrentProject = string.Equals(_projectPath, entry.Path,
+            OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
+        if (isCurrentProject && HasUnsavedChanges)
+            await SaveProjectAsync(entry.Path);
+
+        if (File.Exists(entry.Path))
+            File.Delete(entry.Path);
+        _projectCatalog.Remove(entry.Path);
+        if (isCurrentProject)
+            StartNewProject();
+        RefreshProjectLibrary();
+        SaveStateText = "Local project copy deleted. Any Google Drive copy remains unchanged.";
     }
 
     [RelayCommand]
@@ -2285,6 +2384,8 @@ Dust turns in the projector beam. The reels begin to spin.
     {
         if (_project is null)
             return;
+
+        ScheduleAutoSave();
 
         _recoveryDebounce?.Cancel();
         _recoveryDebounce?.Dispose();

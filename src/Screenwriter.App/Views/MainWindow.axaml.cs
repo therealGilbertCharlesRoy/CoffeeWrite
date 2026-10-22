@@ -704,6 +704,69 @@ public partial class MainWindow : Window
         }
     }
 
+    private async void OpenLibraryProject_Click(object? sender, RoutedEventArgs args)
+    {
+        if (sender is not Control { DataContext: ProjectLibraryEntryViewModel entry }
+            || DataContext is not MainViewModel viewModel || !entry.Exists)
+            return;
+
+        try
+        {
+            if (!await ConfirmReplaceUnsavedWorkAsync(viewModel))
+                return;
+            await viewModel.OpenProjectAsync(entry.Path);
+            viewModel.IsProjectLibraryVisible = false;
+        }
+        catch (Exception exception)
+        {
+            viewModel.SaveStateText = $"Could not open project: {exception.Message}";
+        }
+    }
+
+    private async void DeleteLibraryProject_Click(object? sender, RoutedEventArgs args)
+    {
+        if (sender is not Control { DataContext: ProjectLibraryEntryViewModel entry }
+            || DataContext is not MainViewModel viewModel)
+            return;
+
+        if (!await ConfirmDeleteLibraryProjectAsync(entry.Title))
+            return;
+        try
+        {
+            await viewModel.DeleteLibraryProjectAsync(entry);
+        }
+        catch (Exception exception)
+        {
+            viewModel.SaveStateText = $"Could not delete the local project: {exception.Message}";
+        }
+    }
+
+    private async Task<bool> ConfirmDeleteLibraryProjectAsync(string title)
+    {
+        var dialog = new Window
+        {
+            Title = "Delete local project?",
+            Width = 460,
+            SizeToContent = SizeToContent.Height,
+            CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Background = Background
+        };
+        var content = new StackPanel { Spacing = 14, Margin = new Thickness(20) };
+        content.Children.Add(new TextBlock { Text = $"Delete ‘{title}’ from this computer?", FontSize = 17, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
+        content.Children.Add(new TextBlock { Text = "This permanently removes the local Draftroom file. Any Google Drive copy remains unchanged.", TextWrapping = TextWrapping.Wrap });
+        var actions = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right, Spacing = 8 };
+        var cancel = new Button { Content = "Cancel", Padding = new Thickness(12, 7) };
+        var confirm = new Button { Content = "Delete local copy", Padding = new Thickness(12, 7) };
+        cancel.Click += (_, _) => dialog.Close(false);
+        confirm.Click += (_, _) => dialog.Close(true);
+        actions.Children.Add(cancel);
+        actions.Children.Add(confirm);
+        content.Children.Add(actions);
+        dialog.Content = content;
+        return await dialog.ShowDialog<bool>(this);
+    }
+
     private async void ImportScreenplay_Click(object? sender, RoutedEventArgs args)
     {
         if (DataContext is not MainViewModel viewModel)
