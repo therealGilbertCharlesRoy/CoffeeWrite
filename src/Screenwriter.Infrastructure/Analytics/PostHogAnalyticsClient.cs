@@ -17,7 +17,12 @@ public enum ProductAnalyticsEvent
     DriveSyncCompleted,
     DriveSyncConflict,
     DriveSyncFailed,
-    ProjectSaveFailed
+    ProjectSaveFailed,
+    ProjectCreated,
+    FirstTextEntered,
+    ProjectOpened,
+    PdfExported,
+    ProjectOpenFailed
 }
 
 public enum AnalyticsFeature
@@ -41,6 +46,7 @@ public sealed class PostHogAnalyticsClient
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Draftroom", "Analytics");
     private static readonly string QueuePath = Path.Combine(DataDirectory, "events.json");
     private static readonly string InstallationIdPath = Path.Combine(DataDirectory, "installation-id");
+    private static readonly string FirstTextEventMarkerPath = Path.Combine(DataDirectory, "first-text-tracked");
     private readonly object _stateLock = new();
     private readonly SemaphoreSlim _flushGate = new(1, 1);
     private readonly HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(8) };
@@ -75,13 +81,13 @@ public sealed class PostHogAnalyticsClient
         }
     }
 
-    public void Track(ProductAnalyticsEvent eventName, AnalyticsFeature? feature = null)
+    public bool Track(ProductAnalyticsEvent eventName, AnalyticsFeature? feature = null)
     {
         CancellationToken cancellationToken;
         lock (_stateLock)
         {
             if (!_consentEnabled || !_configuration.IsConfigured)
-                return;
+                return false;
 
             try
             {
@@ -100,15 +106,34 @@ public sealed class PostHogAnalyticsClient
             }
             catch (IOException)
             {
-                return;
+                return false;
             }
             catch (UnauthorizedAccessException)
             {
-                return;
+                return false;
             }
         }
 
         _ = FlushPendingAsync(cancellationToken);
+        return true;
+    }
+
+    public void TrackFirstTextEnteredOnce()
+    {
+        lock (_stateLock)
+        {
+            try
+            {
+                if (!_consentEnabled || !_configuration.IsConfigured || File.Exists(FirstTextEventMarkerPath))
+                    return;
+                if (!Track(ProductAnalyticsEvent.FirstTextEntered))
+                    return;
+                Directory.CreateDirectory(DataDirectory);
+                File.WriteAllText(FirstTextEventMarkerPath, "tracked");
+            }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
     }
 
     public Task FlushPendingAsync()
@@ -203,6 +228,8 @@ public sealed class PostHogAnalyticsClient
                 File.Delete(QueuePath);
             if (File.Exists(InstallationIdPath))
                 File.Delete(InstallationIdPath);
+            if (File.Exists(FirstTextEventMarkerPath))
+                File.Delete(FirstTextEventMarkerPath);
             _dataClearPending = false;
         }
         catch (IOException)
@@ -291,6 +318,11 @@ public sealed class PostHogAnalyticsClient
         ProductAnalyticsEvent.DriveSyncConflict => "drive_sync_conflict",
         ProductAnalyticsEvent.DriveSyncFailed => "drive_sync_failed",
         ProductAnalyticsEvent.ProjectSaveFailed => "project_save_failed",
+        ProductAnalyticsEvent.ProjectCreated => "project_created",
+        ProductAnalyticsEvent.FirstTextEntered => "first_text_entered",
+        ProductAnalyticsEvent.ProjectOpened => "project_opened",
+        ProductAnalyticsEvent.PdfExported => "pdf_exported",
+        ProductAnalyticsEvent.ProjectOpenFailed => "project_open_failed",
         _ => throw new ArgumentOutOfRangeException(nameof(eventName))
     };
 

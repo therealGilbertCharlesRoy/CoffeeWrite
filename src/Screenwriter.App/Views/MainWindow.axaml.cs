@@ -120,7 +120,13 @@ public partial class MainWindow : Window
                 _activeAudioVisualTextBox = null;
             };
             editor.Text = viewModel.ScriptText;
-            editor.TextChanged += (_, _) => viewModel.ScriptText = editor.Text;
+            editor.TextChanged += (_, _) =>
+            {
+                var changedFromViewModel = !string.Equals(viewModel.ScriptText, editor.Text, StringComparison.Ordinal);
+                viewModel.ScriptText = editor.Text;
+                if (changedFromViewModel && !string.IsNullOrWhiteSpace(editor.Text))
+                    viewModel.TrackFirstTextEnteredOnce();
+            };
             editor.AddHandler(InputElement.KeyDownEvent, Editor_KeyDown, RoutingStrategies.Tunnel);
             editor.TextArea.Caret.PositionChanged += (_, _) =>
             {
@@ -520,6 +526,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
+            viewModel.TrackAnalyticsEvent(Screenwriter.Infrastructure.Analytics.ProductAnalyticsEvent.ProjectSaveFailed);
             viewModel.SaveStateText = $"Could not save project: {exception.Message}";
         }
     }
@@ -537,6 +544,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
+            viewModel.TrackAnalyticsEvent(Screenwriter.Infrastructure.Analytics.ProductAnalyticsEvent.ProjectSaveFailed);
             viewModel.SaveStateText = $"Could not save project: {exception.Message}";
         }
     }
@@ -589,6 +597,7 @@ public partial class MainWindow : Window
 
             await PdfScriptExporter.ExportAsync(viewModel.GetDocumentForExport(), viewModel.SelectedFormatProfile, path);
             viewModel.TrackAnalyticsFeature(Screenwriter.Infrastructure.Analytics.AnalyticsFeature.PdfExport);
+            viewModel.TrackAnalyticsEvent(Screenwriter.Infrastructure.Analytics.ProductAnalyticsEvent.PdfExported);
             viewModel.SaveStateText = $"PDF exported · {Path.GetFileName(path)}";
         }
         catch (Exception exception)
@@ -609,6 +618,7 @@ public partial class MainWindow : Window
         }
 
         viewModel.StartNewProject();
+        viewModel.TrackAnalyticsEvent(Screenwriter.Infrastructure.Analytics.ProductAnalyticsEvent.ProjectCreated);
     }
 
     private async void RecoverSession_Click(object? sender, RoutedEventArgs args)
@@ -638,6 +648,7 @@ public partial class MainWindow : Window
         }
 
         viewModel.StartNewSeries();
+        viewModel.TrackAnalyticsEvent(Screenwriter.Infrastructure.Analytics.ProductAnalyticsEvent.ProjectCreated);
     }
 
     private void AddSeason_Click(object? sender, RoutedEventArgs args)
@@ -701,6 +712,7 @@ public partial class MainWindow : Window
         catch (Exception exception)
         {
             viewModel.SaveStateText = $"Could not open project: {exception.Message}";
+            viewModel.TrackAnalyticsEvent(Screenwriter.Infrastructure.Analytics.ProductAnalyticsEvent.ProjectOpenFailed);
         }
     }
 
@@ -720,6 +732,7 @@ public partial class MainWindow : Window
         catch (Exception exception)
         {
             viewModel.SaveStateText = $"Could not open project: {exception.Message}";
+            viewModel.TrackAnalyticsEvent(Screenwriter.Infrastructure.Analytics.ProductAnalyticsEvent.ProjectOpenFailed);
         }
     }
 
@@ -799,10 +812,12 @@ public partial class MainWindow : Window
             if (!await ConfirmReplaceUnsavedWorkAsync(viewModel))
                 return;
             await viewModel.ImportScreenplayAsync(path);
+            viewModel.TrackAnalyticsEvent(Screenwriter.Infrastructure.Analytics.ProductAnalyticsEvent.ProjectCreated);
         }
         catch (Exception exception)
         {
             viewModel.SaveStateText = $"Could not import screenplay: {exception.Message}";
+            viewModel.TrackAnalyticsEvent(Screenwriter.Infrastructure.Analytics.ProductAnalyticsEvent.ProjectOpenFailed);
         }
     }
 

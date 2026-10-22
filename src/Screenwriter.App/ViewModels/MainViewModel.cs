@@ -993,6 +993,10 @@ Dust turns in the projector beam. The reels begin to spin.
     public void TrackAnalyticsFeature(AnalyticsFeature feature) =>
         _analyticsClient.Track(ProductAnalyticsEvent.FeatureUsed, feature);
 
+    public void TrackAnalyticsEvent(ProductAnalyticsEvent eventName) => _analyticsClient.Track(eventName);
+
+    public void TrackFirstTextEnteredOnce() => _analyticsClient.TrackFirstTextEnteredOnce();
+
     public Task FlushPendingAnalyticsAsync() => _analyticsClient.FlushPendingAsync();
 
     [RelayCommand]
@@ -1565,6 +1569,7 @@ Dust turns in the projector beam. The reels begin to spin.
         _recoveryStore.Clear();
         CanRecoverSession = false;
         OnPropertyChanged(nameof(CanRecoverSession));
+        _analyticsClient.Track(ProductAnalyticsEvent.ProjectOpened);
         if (IsDriveConnected)
             await TrySyncPendingDriveAsync();
     }

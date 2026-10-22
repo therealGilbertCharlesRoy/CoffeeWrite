@@ -83,10 +83,10 @@ The AI stories in the source backlog are intentionally kept out of current-relea
 **Backlog coverage:** DR-22, partially present through optional analytics and broad feature-use events.
 
 **Acceptance criteria:**
-- [ ] With analytics consent enabled and release configuration present, track project creation, first text entry, project reopen, PDF export, and save/open errors.
-- [ ] Do not send screenplay text, titles, filenames, paths, character or beat details, or prompts.
-- [ ] Keep analytics off until the user opts in; withdrawing consent stops future events and clears local queued events and the installation identifier.
-- [ ] Do not add AI events before AI exists.
+- [x] With analytics consent enabled and release configuration present, track project creation, first text entry, project reopen, PDF export, and save/open errors.
+- [x] Do not send screenplay text, titles, filenames, paths, character or beat details, or prompts.
+- [x] Keep analytics off until the user opts in; withdrawing consent stops future events and clears local queued events and the installation identifier.
+- [x] Do not add AI events before AI exists.
 
 **Verification:** Inspect allowlisted event payloads with consent on and off, and verify opt-out behavior.
 
