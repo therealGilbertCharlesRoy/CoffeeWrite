@@ -16,7 +16,8 @@ public enum ProductAnalyticsEvent
     DriveProjectUploaded,
     DriveSyncCompleted,
     DriveSyncConflict,
-    DriveSyncFailed
+    DriveSyncFailed,
+    ProjectSaveFailed
 }
 
 public enum AnalyticsFeature
@@ -289,6 +290,7 @@ public sealed class PostHogAnalyticsClient
         ProductAnalyticsEvent.DriveSyncCompleted => "drive_sync_completed",
         ProductAnalyticsEvent.DriveSyncConflict => "drive_sync_conflict",
         ProductAnalyticsEvent.DriveSyncFailed => "drive_sync_failed",
+        ProductAnalyticsEvent.ProjectSaveFailed => "project_save_failed",
         _ => throw new ArgumentOutOfRangeException(nameof(eventName))
     };
 

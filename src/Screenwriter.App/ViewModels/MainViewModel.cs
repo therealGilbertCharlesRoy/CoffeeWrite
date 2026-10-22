@@ -45,6 +45,8 @@ public partial class MainViewModel : ViewModelBase
     private string? _projectPath;
     private Guid? _activeEpisodeId;
     private CancellationTokenSource? _recoveryDebounce;
+    private CancellationTokenSource? _autoSaveDebounce;
+    private long _editRevision;
     private WordList? _spellDictionary;
     private readonly HashSet<string> _ignoredSpellingWords = new(StringComparer.OrdinalIgnoreCase);
     private bool _scriptPagesDirty = true;
@@ -1011,9 +1013,7 @@ Dust turns in the projector beam. The reels begin to spin.
         }
         if (IsYouTubeFormat && !_isUpdatingAudioVisualText)
             RefreshAudioVisualWritingRows();
-        HasUnsavedChanges = true;
-        SaveStateText = _projectPath is null ? "New project · unsaved changes" : "Unsaved changes";
-        ScheduleRecovery();
+        MarkUnsaved(_projectPath is null ? "New project · unsaved changes" : "Unsaved changes");
         InvalidateScriptPages();
     }
 
@@ -1362,14 +1362,13 @@ Dust turns in the projector beam. The reels begin to spin.
 
     partial void OnProjectTitleChanged(string value)
     {
-        HasUnsavedChanges = true;
-        SaveStateText = _projectPath is null ? "New project · unsaved changes" : "Unsaved changes";
-        ScheduleRecovery();
+        MarkUnsaved(_projectPath is null ? "New project · unsaved changes" : "Unsaved changes");
         InvalidateScriptPages();
     }
 
     public async Task SaveProjectAsync(string path)
     {
+        var revisionBeingSaved = _editRevision;
         _project ??= new ScreenplayProject();
         _project.DriveSync.PendingSync = _project.DriveSync.SelectedForSync && _project.DriveSync.AutoSyncEnabled;
         _project.Title = ProjectTitle;
@@ -1386,12 +1385,15 @@ Dust turns in the projector beam. The reels begin to spin.
         await _projectStore.SaveAsync(path, _project);
         _projectPath = Path.GetFullPath(path);
         OnPropertyChanged(nameof(ProjectPath));
-        HasUnsavedChanges = false;
-        _recoveryDebounce?.Cancel();
-        SaveStateText = "All changes saved locally";
-        _recoveryStore.Clear();
-        CanRecoverSession = false;
-        OnPropertyChanged(nameof(CanRecoverSession));
+        if (revisionBeingSaved == _editRevision)
+        {
+            HasUnsavedChanges = false;
+            _recoveryDebounce?.Cancel();
+            SaveStateText = "Saved locally";
+            _recoveryStore.Clear();
+            CanRecoverSession = false;
+            OnPropertyChanged(nameof(CanRecoverSession));
+        }
         OnPropertyChanged(nameof(CanSyncDrive));
         OnPropertyChanged(nameof(DriveSyncStatusText));
         if (_project.DriveSync.SelectedForSync && _project.DriveSync.AutoSyncEnabled && IsDriveConnected && !IsDriveSyncing)
@@ -1671,9 +1673,44 @@ Dust turns in the projector beam. The reels begin to spin.
 
     public void MarkUnsaved(string message = "Unsaved changes")
     {
+        _editRevision++;
         HasUnsavedChanges = true;
         SaveStateText = message;
         ScheduleRecovery();
+        ScheduleAutoSave();
+    }
+
+    private void ScheduleAutoSave()
+    {
+        if (string.IsNullOrWhiteSpace(_projectPath))
+            return;
+
+        _autoSaveDebounce?.Cancel();
+        _autoSaveDebounce?.Dispose();
+        var cancellation = new CancellationTokenSource();
+        _autoSaveDebounce = cancellation;
+        _ = AutoSaveAfterDelayAsync(cancellation.Token);
+    }
+
+    private async Task AutoSaveAfterDelayAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(2), cancellationToken);
+            if (!HasUnsavedChanges || string.IsNullOrWhiteSpace(_projectPath))
+                return;
+
+            SaveStateText = "Saving…";
+            await SaveProjectAsync(_projectPath);
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception exception)
+        {
+            SaveStateText = $"Could not save automatically: {exception.Message}. Your text is still here; use Save to retry.";
+            _analyticsClient.Track(ProductAnalyticsEvent.ProjectSaveFailed);
+        }
     }
 
     [RelayCommand]
