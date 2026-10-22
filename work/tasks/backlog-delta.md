@@ -98,8 +98,10 @@ The AI stories in the source backlog are intentionally kept out of current-relea
 
 **Acceptance criteria:**
 - [ ] Complete legal and technical review before advertising `.fdx` support.
-- [ ] If it is not cleared for release, remove or disable the `.fdx` import choice until it is cleared.
+- [x] If it is not cleared for release, remove or disable the `.fdx` import choice until it is cleared.
 - [ ] If it is cleared, verify representative imports and report unsupported constructs rather than silently dropping them.
+
+**Release status:** `.fdx` is no longer offered in the import picker or described in the UI. Legal/technical clearance and representative-file verification remain release prerequisites before restoring the choice.
 
 **Verification:** Review import behavior against representative files and record the release decision.
 

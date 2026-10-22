@@ -264,7 +264,7 @@
                     <Button Classes="chrome" Content="Restore unsaved work" IsVisible="{Binding CanRecoverSession}" Click="RecoverSession_Click" />
                     <Button Classes="chrome" Content="New script" ToolTip.Tip="Create a standalone screenplay project" Click="NewProject_Click" />
                     <Button Classes="chrome" Content="New TV series" ToolTip.Tip="Create a series project with seasons, episodes, and shared characters" Click="NewSeries_Click" />
-                    <Button Classes="chrome" Content="Import screenplay" ToolTip.Tip="Import a Fountain, Final Draft, or text screenplay" Click="ImportScreenplay_Click" />
+                    <Button Classes="chrome" Content="Import screenplay" ToolTip.Tip="Import a Fountain or text screenplay" Click="ImportScreenplay_Click" />
                     <Button Classes="chrome" Content="Open" Click="OpenProject_Click" />
                     <Button Classes="chrome" Content="Projects" ToolTip.Tip="Browse locally saved projects" Command="{Binding OpenProjectLibraryCommand}" />
                     <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
@@ -979,7 +979,7 @@
                         <TextBlock Text="WELCOME TO DRAFTROOM" FontSize="10" FontWeight="Bold" LetterSpacing="1.5" Foreground="{DynamicResource PrimaryAccent}" />
                         <TextBlock Text="Start with the story." FontSize="23" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                     </StackPanel>
-                    <TextBlock Text="You can begin in the sample screenplay on the page, create a new script, or import a Fountain, Final Draft, or text screenplay." FontSize="12" LineHeight="18" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
+                    <TextBlock Text="You can begin in the sample screenplay on the page, create a new script, or import a Fountain or text screenplay." FontSize="12" LineHeight="18" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                     <Border Background="{DynamicResource SoftBackground}" CornerRadius="6" Padding="13">
                         <StackPanel Spacing="6">
                             <TextBlock Text="Your work stays on this computer. Until you choose a project file location, Draftroom keeps a local recovery copy. Saved projects stay in the folder you choose; you can also browse them in Projects." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />

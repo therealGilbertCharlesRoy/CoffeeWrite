@@ -793,9 +793,8 @@ public partial class MainWindow : Window
                 AllowMultiple = false,
                 FileTypeFilter =
                 [
-                    new FilePickerFileType("Screenplay files") { Patterns = ["*.fountain", "*.fdx", "*.txt"] },
+                    new FilePickerFileType("Screenplay files") { Patterns = ["*.fountain", "*.txt"] },
                     new FilePickerFileType("Fountain") { Patterns = ["*.fountain"] },
-                    new FilePickerFileType("Final Draft") { Patterns = ["*.fdx"] },
                     new FilePickerFileType("Text") { Patterns = ["*.txt"] }
                 ]
             });
