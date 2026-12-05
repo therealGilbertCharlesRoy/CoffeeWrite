@@ -24,7 +24,8 @@ Let any user optionally sync selected native projects to their own Google Drive.
 9. Provide a way to reconnect after access is revoked or expires and explain any required action.
 10. Publish a privacy policy and complete applicable Google OAuth app verification before public release. Disclose what Drive files are accessed, where project content is stored, and how users disconnect or delete synced copies.
 11. Drive API failures, quota limits, or service interruptions must not block local save, open, or editing.
-12. Drive sync remains available on the Windows-first release and later cross-platform releases; it must not depend on AI being enabled.
+12. Drive sync is an optional feature at the first public launch on Windows, macOS, and Linux; it must not depend on AI being enabled.
+13. Store refresh credentials with each platform's protected credential service: Windows Credential Manager, macOS Keychain, or Linux Secret Service. If the secure service is unavailable, explain that Drive cannot be connected in that environment rather than storing credentials in plaintext. Local writing and saving must continue normally.
 
 ## Security and data boundaries
 
@@ -60,7 +61,7 @@ Before release, verify explicit connect/disconnect; minimum-scope consent; selec
 
 ## Success criteria
 
-- A user can connect Google Drive, select a project, and choose whether auto-sync is enabled without enabling AI or analytics.
+- A user on each supported launch platform can connect Google Drive, select a project, and choose whether auto-sync is enabled without enabling AI or analytics; refresh credentials remain in the platform's protected credential service.
 - With auto-sync enabled, local edits remain available offline and sync after connectivity returns. With auto-sync disabled, the writer can sync manually.
 - A cloud conflict preserves both versions for the writer to resolve.
 - Disconnecting Drive revokes access while preserving local projects.

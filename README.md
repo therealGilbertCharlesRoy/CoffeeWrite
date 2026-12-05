@@ -1,6 +1,6 @@
 # Draftroom
 
-Draftroom is a local-first screenwriting desktop app. The Windows release is the first target; the codebase is structured for macOS and Linux packages later.
+Draftroom is a local-first screenwriting desktop app. The planned free public launch includes Windows, macOS, and Linux (`.deb`). Optional Google Drive sync is intended to be available on all three platforms at launch; `.rpm` is deferred.
 
 ## Build and run
 
@@ -38,4 +38,4 @@ PostHog remains inactive until a release configures `ProjectToken` and `Region` 
 
 ## Google Drive release configuration
 
-Google Drive desktop authorization uses the system browser, PKCE, and the narrow `drive.file` scope. To enable it for release, set the Google Cloud OAuth client ID for a Desktop app in `src/Screenwriter.App/google-drive-oauth.json` (`ClientId`) or provide `DRAFTROOM_GOOGLE_DRIVE_CLIENT_ID` to the app build environment. The client ID is public application configuration; never place a client secret or user refresh token in this file. Development builds without a configured ID remain local-only. The current Drive implementation supports Windows Credential Manager, per-project opt-in, manual sync, optional auto-sync, an offline retry flag, and conflict-copy preservation. Linux and macOS credential storage and transfer support are not implemented yet. Live OAuth and transfer verification requires the release client ID.
+Google Drive desktop authorization uses the system browser, PKCE, and the narrow `drive.file` scope. To enable it for release, set the Google Cloud OAuth client ID for a Desktop app in `src/Screenwriter.App/google-drive-oauth.json` (`ClientId`) or provide `DRAFTROOM_GOOGLE_DRIVE_CLIENT_ID` to the app build environment. The client ID is public application configuration; never place a client secret or user refresh token in this file. Development builds without a configured ID remain local-only. Drive is intended to be optional on Windows, macOS, and Linux at launch, with refresh tokens stored in Windows Credential Manager, macOS Keychain, or Linux Secret Service. The current implementation supports Windows Credential Manager, per-project opt-in, manual sync, optional auto-sync, offline retry, and conflict-copy preservation; macOS/Linux credential storage and Drive transfers still need implementation and verification. Live OAuth and transfer verification requires the release client ID.

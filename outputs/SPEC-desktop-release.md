@@ -2,7 +2,7 @@
 
 ## Objective
 
-Deliver a professional, locally installed desktop application. The first public release supports Windows 10 version 22H2 and Windows 11. Later releases use the shared codebase to add signed/notarized macOS builds and a Linux `.deb` package for declared Debian/Ubuntu targets. `.rpm` packaging is deferred.
+Deliver a professional, locally installed desktop application. The first public release targets Windows 10 version 22H2 and Windows 11, macOS, and declared Debian/Ubuntu x64 targets through `.deb`. Windows, macOS, and Linux releases should include optional Google Drive sync from launch. `.rpm` packaging is deferred.
 
 ## Windows release requirements
 
@@ -16,19 +16,25 @@ Deliver a professional, locally installed desktop application. The first public 
 8. The installer and the installed app must work without AI, sign-in, Drive connection, or analytics consent. Network access is only needed to download an installer or use an explicitly enabled online feature.
 9. Produce Windows x64 builds first. Windows ARM64 is a later packaging target, subject to demand and testing.
 
-## Later platform requirements
+## macOS and Linux release requirements
 
 ### macOS
 
 1. Distribute a signed macOS package for both Apple Silicon and Intel Macs where practical.
 2. Notarize public macOS releases and give users normal drag/install, launch, update, and uninstall guidance.
 3. Declare minimum macOS versions after verifying the chosen Avalonia version and test matrix.
+4. Include optional Google Drive sync at launch, with refresh tokens stored in macOS Keychain.
 
 ### Linux
 
 1. Distribute a `.deb` package for documented Debian/Ubuntu x64 targets first, with desktop-menu integration, icon, file association, install, and uninstall behavior.
 2. State required system libraries and supported distribution versions in the release notes.
-3. Add `.rpm` only after the `.deb` package has a stable release process and user demand supports it.
+3. Include optional Google Drive sync at launch, using the Linux desktop's protected Secret Service credential store. Do not store refresh tokens in plaintext if a secure store is unavailable.
+4. Add `.rpm` only after the `.deb` package has a stable release process and user demand supports it.
+
+### Cross-platform Google Drive
+
+Google Drive is optional and must be available on all supported launch platforms: Windows, macOS, and Linux. Use each platform's protected credential store (Windows Credential Manager, macOS Keychain, and Linux Secret Service). Drive connection and project selection must remain independent from AI, analytics, and any product account. If a secure credential store is unavailable, explain that Drive cannot be connected in that environment; local writing and saving must continue normally.
 
 ## Packaging rationale
 
@@ -44,7 +50,7 @@ The Windows release should begin with a signed standalone installer, suited to d
 
 ## Technology and commands
 
-The initial installer definition uses Inno Setup as a per-user installer, so setup does not require administrator privileges. It creates a Start Menu entry, offers an optional desktop shortcut, and installs only under the user's local application directory. A GitHub Actions Windows workflow builds the self-contained x64 application, compiles the installer, and uploads an unsigned artifact plus SHA-256 checksum for 30 days. It can be triggered manually or by a `v*` tag. It does not publish to the website or sign the installer. Update behavior, code signing, and clean Windows install/update/uninstall verification remain release gates.
+The initial installer definition uses Inno Setup as a per-user installer, so setup does not require administrator privileges. It creates a Start Menu entry, offers an optional desktop shortcut, and installs only under the user's local application directory. A GitHub Actions Windows workflow builds the self-contained x64 application, compiles the installer, and uploads an unsigned artifact plus SHA-256 checksum for 30 days. It can be triggered manually or by a `v*` tag. It does not publish a permanent GitHub Release or sign the installer. macOS and Linux release workflows, platform-specific Drive credential storage, code signing/notarization, and clean-device verification remain release gates.
 
 ## Project structure
 
@@ -56,11 +62,11 @@ To be finalized in the implementation plan. Installer logic must use versioned, 
 
 ## Verification strategy
 
-Before release, test installation, launch, update, uninstall, and recovery on clean supported Windows systems. Confirm that a project in a user-chosen folder is unaffected by updates and uninstall. Verify code signatures, update rollback protection, shortcut creation, settings cleanup choice, offline launch, and error messaging. Later macOS and Linux releases need parallel clean-device tests for each supported platform/distribution. No implementation or tests have been run yet.
+Before release, test installation, launch, update, uninstall, recovery, Drive connect/sync/disconnect, and protected token persistence on clean supported Windows, macOS, and Linux systems. Confirm that a project in a user-chosen folder is unaffected by updates and uninstall. Verify code signatures/notarization, update rollback protection, shortcut creation, settings cleanup choice, offline launch, and error messaging. No implementation or tests have been run yet.
 
 ## Boundaries
 
-- Always: ship a signed Windows installer; preserve user projects; include uninstall support; test on clean supported devices; publish clear support and privacy information.
+- Always: ship a signed Windows installer and signed/notarized macOS package; preserve user projects; include uninstall support; test on clean supported devices; publish clear support and privacy information. Keep optional Drive sync available on all launch platforms through protected OS credential storage.
 - Ask first: enabling forced automatic updates, changing install scope, adding Microsoft Store distribution, or deleting user settings/recovery files without a user-facing choice.
 - Never: bundle an AI provider key or user content in an installer; delete user-chosen project locations during uninstall; commit code-signing credentials.
 
@@ -70,7 +76,7 @@ Before release, test installation, launch, update, uninstall, and recovery on cl
 - The installer is signed and its publisher identity is verifiable.
 - Local projects survive app update and uninstall.
 - The product website provides a clear, versioned installer download and support information.
-- A later `.deb` release installs and removes cleanly on the declared Debian/Ubuntu target.
+- Windows, macOS, and `.deb` releases install and remove cleanly on the declared supported targets, and optional Drive sync works on each platform without storing credentials in plaintext.
 
 ## Open decisions
 

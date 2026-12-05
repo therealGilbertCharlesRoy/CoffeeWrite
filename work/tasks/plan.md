@@ -2,26 +2,27 @@
 
 ## Overview
 
-Build a local-first, cross-platform screenwriting app and ship Windows first. The first release includes a native project format, five writing presets, Fountain import, PDF export, revision tools, a beat board, character/relationship tracking, optional Google Drive sync, optional analytics, and a signed Windows installer. macOS and Linux follow; Linux starts with `.deb`. The AI pane is a nonfunctional placeholder until subscription tiers and multi-user AI usage are designed.
+Build a local-first, cross-platform screenwriting app for a free public launch on Windows, macOS, and Linux (`.deb`). The release includes a native project format, five writing presets, Fountain import, PDF export, revision tools, a beat board, character/relationship tracking, optional Google Drive sync on all three platforms, optional analytics, a signed Windows installer, and a signed/notarized macOS package. `.rpm` is deferred. The AI pane is a nonfunctional placeholder until subscription tiers and multi-user AI usage are designed.
 
 Approved requirements live in `outputs/capability-map.md` and the module specs under `outputs/SPEC-*.md`.
 
 ## Architecture decisions
 
-- Use C#/.NET with Avalonia as the proposed shared desktop UI foundation; release Windows first.
+- Use C#/.NET with Avalonia as the shared desktop UI foundation; package Windows, macOS, and declared Linux `.deb` targets for the initial public release.
 - Keep writing, project storage, beats, characters, relationships, and PDF export local and usable offline.
 - Use a versioned app-specific, unencrypted native project format. Save locally first; cloud is optional.
 - Treat the writing document model and format profiles as separate from screen layout and file persistence.
 - Use Google Drive per-file access for projects selected by the user. Auto-sync is per project, off by default; manual sync remains available.
 - Keep analytics off by default, typed and allowlisted, with no script or project content.
 - The first release has no live AI calls, AI login, or subscription checkout. Keep only the clearly labeled placeholder.
-- Distribute a self-contained, signed Windows x64 installer first. Defer macOS and Linux packaging until the Windows release is stable; start Linux with documented `.deb` targets and defer `.rpm`.
+- Distribute a self-contained, signed Windows x64 installer, signed/notarized macOS package, and Linux `.deb` for declared targets in the initial public release; defer `.rpm`.
+- Complete optional Google Drive support on all launch platforms using protected OS credential stores before release; local projects must remain fully usable without Drive.
 - Keep document/PDF/import library choices open until an early technical spike checks format fidelity, performance, cross-platform support, and licenses.
 
 ## Provisional v1 scope assumptions
 
 - Native projects can represent either a standalone script or a TV series with seasons and episodes. Each episode has its own script document and can share series-level characters and reference details.
-- The first implementation targets Windows 10 22H2 and supported Windows 11 releases. Later platform minimums are decided before those releases.
+- The launch targets Windows 10 22H2 and supported Windows 11 releases, a declared macOS version range, and declared Debian/Ubuntu x64 `.deb` targets.
 - The first cross-platform UI uses resizable pane dividers in addition to the required expand/collapse controls.
 - AI is represented by a placeholder tab, initially visible in the right pane; it makes no network requests.
 - The app opens in a useful writing/story-development view without sign-in. Analytics consent is a separate first-run choice.

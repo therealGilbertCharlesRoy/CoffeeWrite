@@ -393,9 +393,11 @@ Tasks are ordered by dependency. Verification uses builds and manual acceptance 
 **Acceptance criteria:**
 - [ ] Drive connection is separate from AI and available to every user.
 - [ ] Consent requests per-file access only for selected project files.
-- [ ] Credentials are stored using protected OS storage and can be revoked.
+- [ ] Credentials are stored using each platform's protected OS storage (Windows Credential Manager, macOS Keychain, Linux Secret Service) and can be revoked.
+- [ ] Optional Drive connect, sync, and disconnect work on every supported launch platform: Windows, macOS, and the declared Debian/Ubuntu `.deb` targets.
+- [ ] If the OS credential service is unavailable, Drive connection is unavailable with a clear explanation; local writing and saving remain usable.
 
-**Verification:** Manually connect, revoke, reconnect, and inspect consent scope on each supported Windows target.
+**Verification:** Manually connect, revoke, reconnect, and inspect consent scope on each supported Windows, macOS, and Linux target; verify credentials are protected and local writing remains available when the secure store is unavailable.
 
 **Dependencies:** Tasks 2, 6-8.
 
