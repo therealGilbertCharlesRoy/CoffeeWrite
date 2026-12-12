@@ -8,7 +8,7 @@
         mc:Ignorable="d" d:DesignWidth="1500" d:DesignHeight="950"
         x:Class="Screenwriter.App.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="Draftroom — Untitled screenplay"
+        Title="MochaWrite — Untitled screenplay"
         Width="1440" Height="920" MinWidth="900" MinHeight="600"
         Background="{DynamicResource WindowBackground}">
 
@@ -382,10 +382,10 @@
             <Grid ColumnDefinitions="Auto,*,Auto" Margin="20,0">
                 <StackPanel Orientation="Horizontal" Spacing="11" VerticalAlignment="Center">
                     <Border Width="30" Height="30" Background="{DynamicResource PrimaryAccent}" CornerRadius="4">
-                        <TextBlock Text="D" Foreground="{DynamicResource OnPrimaryAccent}" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <TextBlock Text="M" Foreground="{DynamicResource OnPrimaryAccent}" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel Spacing="1" VerticalAlignment="Center">
-                        <TextBlock Text="DRAFTROOM" FontSize="11" FontWeight="Bold" LetterSpacing="1.7" Foreground="{DynamicResource PrimaryAccent}" />
+                        <TextBlock Text="MOCHAWRITE" FontSize="11" FontWeight="Bold" LetterSpacing="1.7" Foreground="{DynamicResource PrimaryAccent}" />
                         <TextBlock Text="THE WRITER'S DESK" FontSize="9" LetterSpacing="1.2" Foreground="{DynamicResource MutedText}" />
                     </StackPanel>
                     <Border Width="1" Height="28" Background="{DynamicResource SurfaceBorder}" Margin="9,0" />
@@ -703,7 +703,7 @@
                                     <Button Grid.Column="3" Classes="chrome" Content="Replace" Click="ReplaceSpelling_Click" />
                                     <Button Grid.Column="4" Classes="chrome" Content="Ignore" Click="IgnoreSpelling_Click" />
                                 </Grid>
-                                <TextBlock Text="Dictionary credits: SCOWL © Kevin Atkinson · UKACD © J. Ross Beresford 1993–1999 · Full notices ship with Draftroom." FontSize="9" Foreground="{DynamicResource MutedText}" />
+                                <TextBlock Text="Dictionary credits: SCOWL © Kevin Atkinson · UKACD © J. Ross Beresford 1993–1999 · Full notices ship with MochaWrite." FontSize="9" Foreground="{DynamicResource MutedText}" />
                             </StackPanel>
                         </Border>
                         <Border IsVisible="{Binding IsPageSetupVisible}" Background="{DynamicResource ToolbarBackground}" Padding="12,8" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="0,1">
@@ -1108,7 +1108,7 @@
                 <StackPanel Spacing="15">
                     <StackPanel Spacing="5">
                         <TextBlock Text="Your privacy" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
-                        <TextBlock Text="Choose whether to allow optional Draftroom analytics. You can change this choice later from Privacy." FontSize="12" LineHeight="18" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
+                        <TextBlock Text="Choose whether to allow optional MochaWrite analytics. You can change this choice later from Privacy." FontSize="12" LineHeight="18" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                     </StackPanel>
                     <Border Background="{DynamicResource SoftBackground}" CornerRadius="7" Padding="13">
                         <TextBlock Text="Optional analytics can count app opens, project creation, first text entry, project reopen, PDF export, save/open errors, and broad feature use, along with app version and platform. It never includes screenplay text, project titles, filenames, paths, character or beat details, or prompts. A random installation ID is created only after you opt in. Turning it off stops new events and clears the local queue and ID; data already received may remain under the provider's retention policy." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
@@ -1131,7 +1131,7 @@
                     <Grid ColumnDefinitions="*,Auto">
                         <StackPanel Spacing="4">
                             <TextBlock Text="PROJECT LIBRARY" FontSize="10" FontWeight="Bold" LetterSpacing="1.5" Foreground="{DynamicResource PrimaryAccent}" />
-                            <TextBlock Text="Your local Draftroom projects" FontSize="21" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
+                            <TextBlock Text="Your local MochaWrite projects" FontSize="21" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                             <TextBlock Text="Projects stay in the folders you chose. Archiving hides a project from this list; it does not move or delete its file." FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                         </StackPanel>
                         <Button Grid.Column="1" Classes="chrome" Content="Close" Command="{Binding CloseProjectLibraryCommand}" VerticalAlignment="Top" />
@@ -1195,14 +1195,14 @@
             <Border Width="560" MaxWidth="560" HorizontalAlignment="Center" VerticalAlignment="Center" Classes="surface" Padding="24">
                 <StackPanel Spacing="14">
                     <StackPanel Spacing="5">
-                        <TextBlock Text="WELCOME TO DRAFTROOM" FontSize="10" FontWeight="Bold" LetterSpacing="1.5" Foreground="{DynamicResource PrimaryAccent}" />
+                        <TextBlock Text="WELCOME TO MOCHAWRITE" FontSize="10" FontWeight="Bold" LetterSpacing="1.5" Foreground="{DynamicResource PrimaryAccent}" />
                         <TextBlock Text="Start with the story." FontSize="23" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                     </StackPanel>
                     <TextBlock Text="You can begin in the sample screenplay on the page, create a new script, or import a Fountain or text screenplay." FontSize="12" LineHeight="18" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                     <Border Background="{DynamicResource SoftBackground}" CornerRadius="6" Padding="13">
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Your work stays on this computer. Until you choose a project file location, Draftroom keeps a local recovery copy. Saved projects stay in the folder you choose; you can also browse them in Projects." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
-                            <TextBlock Text="AI tools are a placeholder in this release. Draftroom does not make AI requests yet." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
+                            <TextBlock Text="Your work stays on this computer. Until you choose a project file location, MochaWrite keeps a local recovery copy. Saved projects stay in the folder you choose; you can also browse them in Projects." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
+                            <TextBlock Text="AI tools are a placeholder in this release. MochaWrite does not make AI requests yet." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                         </StackPanel>
                     </Border>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">

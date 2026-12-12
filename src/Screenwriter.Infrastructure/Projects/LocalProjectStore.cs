@@ -51,11 +51,11 @@ public sealed class LocalProjectStore
         await file.ReadExactlyAsync(header, cancellationToken);
 
         if (!header.AsSpan(0, Magic.Length).SequenceEqual(Magic))
-            throw new InvalidDataException("This file is not a Draftroom project.");
+            throw new InvalidDataException("This file is not a MochaWrite project.");
 
         var containerVersion = BitConverter.ToInt32(header, Magic.Length);
         if (containerVersion != 1)
-            throw new NotSupportedException($"Project format version {containerVersion} is not supported by this version of Draftroom.");
+            throw new NotSupportedException($"Project format version {containerVersion} is not supported by this version of MochaWrite.");
 
         await using var compressed = new GZipStream(file, CompressionMode.Decompress, leaveOpen: true);
         var project = await JsonSerializer.DeserializeAsync<ScreenplayProject>(compressed, JsonOptions, cancellationToken)

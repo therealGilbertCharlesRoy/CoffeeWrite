@@ -1707,7 +1707,7 @@ Dust turns in the projector beam. The reels begin to spin.
         OnPropertyChanged(nameof(IsSeriesProject));
         OnPropertyChanged(nameof(ShowEpisodeContent));
         HasUnsavedChanges = true;
-        SaveStateText = $"Imported {Path.GetFileName(path)} · save as a Draftroom project";
+        SaveStateText = $"Imported {Path.GetFileName(path)} · save as a MochaWrite project";
         ScheduleRecovery();
     }
 

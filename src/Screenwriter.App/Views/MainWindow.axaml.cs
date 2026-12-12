@@ -704,10 +704,10 @@ public partial class MainWindow : Window
     {
         var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = "Save Draftroom project",
+            Title = "Save MochaWrite project",
             SuggestedFileName = $"{viewModel.ProjectTitle}.draftroom",
             DefaultExtension = "draftroom",
-            FileTypeChoices = [new FilePickerFileType("Draftroom project") { Patterns = ["*.draftroom"] }]
+            FileTypeChoices = [new FilePickerFileType("MochaWrite project") { Patterns = ["*.draftroom"] }]
         });
 
         if (file is null)
@@ -849,9 +849,9 @@ public partial class MainWindow : Window
         {
             var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
             {
-                Title = "Open Draftroom project",
+                Title = "Open MochaWrite project",
                 AllowMultiple = false,
-                FileTypeFilter = [new FilePickerFileType("Draftroom project") { Patterns = ["*.draftroom"] }]
+                FileTypeFilter = [new FilePickerFileType("MochaWrite project") { Patterns = ["*.draftroom"] }]
             });
 
             if (files.Count == 0 || StorageProviderExtensions.TryGetLocalPath(files[0]) is not { } path)
@@ -918,7 +918,7 @@ public partial class MainWindow : Window
         };
         var content = new StackPanel { Spacing = 14, Margin = new Thickness(20) };
         content.Children.Add(new TextBlock { Text = $"Delete ‘{title}’ from this computer?", FontSize = 17, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap });
-        content.Children.Add(new TextBlock { Text = "This permanently removes the local Draftroom file. Any Google Drive copy remains unchanged.", TextWrapping = TextWrapping.Wrap });
+        content.Children.Add(new TextBlock { Text = "This permanently removes the local MochaWrite file. Any Google Drive copy remains unchanged.", TextWrapping = TextWrapping.Wrap });
         var actions = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right, Spacing = 8 };
         var cancel = new Button { Content = "Cancel", Padding = new Thickness(12, 7) };
         var confirm = new Button { Content = "Delete local copy", Padding = new Thickness(12, 7) };

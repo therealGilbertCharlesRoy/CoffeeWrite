@@ -108,7 +108,7 @@ public sealed class GoogleDriveOAuthClient(HttpClient? httpClient = null)
         while (!string.IsNullOrEmpty(line = await reader.ReadLineAsync(cancellationToken))) { }
         var callbackUri = new Uri(new Uri("http://127.0.0.1/"), path ?? "/");
         var values = ParseQuery(callbackUri.Query);
-        var html = "<html><body><p>Draftroom Drive authorization is complete. You can return to Draftroom.</p></body></html>";
+        var html = "<html><body><p>MochaWrite Drive authorization is complete. You can return to MochaWrite.</p></body></html>";
         var bytes = Encoding.UTF8.GetBytes(html);
         var header = Encoding.ASCII.GetBytes($"HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {bytes.Length}\r\nConnection: close\r\n\r\n");
         await stream.WriteAsync(header, cancellationToken);
