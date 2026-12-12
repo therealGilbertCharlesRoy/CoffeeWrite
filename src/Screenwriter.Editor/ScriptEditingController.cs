@@ -81,12 +81,24 @@ public static class ScriptEditingController
     private static ScriptElementType InferType(string text)
     {
         var trimmed = text.Trim();
+        var leadingWhitespace = text.Length - text.TrimStart().Length;
         if (trimmed.StartsWith("INT.", StringComparison.OrdinalIgnoreCase)
             || trimmed.StartsWith("EXT.", StringComparison.OrdinalIgnoreCase)
-            || trimmed.StartsWith("INT/EXT.", StringComparison.OrdinalIgnoreCase))
+            || trimmed.StartsWith("INT/EXT.", StringComparison.OrdinalIgnoreCase)
+            || trimmed.StartsWith("SCENE ", StringComparison.OrdinalIgnoreCase))
             return ScriptElementType.SceneHeading;
+        if (trimmed.StartsWith("ACT ", StringComparison.OrdinalIgnoreCase))
+            return ScriptElementType.ActHeading;
         if (trimmed.EndsWith(" TO:", StringComparison.OrdinalIgnoreCase))
             return ScriptElementType.Transition;
+        if (trimmed.StartsWith('(') && trimmed.EndsWith(')'))
+            return ScriptElementType.Parenthetical;
+        if (leadingWhitespace >= 18)
+            return ScriptElementType.Character;
+        if (leadingWhitespace >= 13)
+            return ScriptElementType.Parenthetical;
+        if (leadingWhitespace >= 7)
+            return ScriptElementType.Dialogue;
         if (trimmed.Length is > 0 and < 38 && trimmed == trimmed.ToUpperInvariant()
             && trimmed.All(character => char.IsLetterOrDigit(character) || char.IsWhiteSpace(character) || character is '(' or ')' or '\''))
             return ScriptElementType.Character;

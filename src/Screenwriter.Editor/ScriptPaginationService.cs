@@ -23,6 +23,7 @@ public static class ScriptPaginationService
         ScriptLayoutKind layout,
         bool columnWidth = false)
     {
+        text = text.TrimStart();
         var (width, _) = GetPaperDimensions(settings.PaperSize);
         var availableWidth = Math.Max(18, width - (settings.LeftMarginInches + settings.RightMarginInches) * 72);
         if (columnWidth)

@@ -172,8 +172,34 @@ public partial class MainWindow : Window
         if (_attachedEditor is not { } editor)
             return;
         var line = editor.Document.GetLineByOffset(editor.CaretOffset);
+        FormatEditorLine(editor, viewModel, line.Offset, line.Length, option.Type);
         viewModel.ApplyElementTypeToLine(line.LineNumber - 1, option.Type);
         editor.Focus();
+    }
+
+    private static void FormatEditorLine(TextEditor editor, MainViewModel viewModel, int lineOffset, int lineLength, ScriptElementType type)
+    {
+        var original = editor.Document.GetText(lineOffset, lineLength);
+        var leadingWhitespace = 0;
+        while (leadingWhitespace < original.Length && char.IsWhiteSpace(original[leadingWhitespace]))
+            leadingWhitespace++;
+
+        var content = original[leadingWhitespace..];
+        var rule = viewModel.SelectedFormatProfile.FindRule(type);
+        if (rule?.Uppercase == true)
+            content = content.ToUpperInvariant();
+
+        // The editing surface is plain text, so use leading spaces to show the
+        // selected screenplay element's left indent. Page preview and export
+        // apply the actual format rule and discard this visual whitespace.
+        var indent = Math.Max(0, (int)Math.Round((rule?.LeftIndentInches ?? 0) * 10));
+        var formatted = new string(' ', indent) + content;
+        if (!string.Equals(original, formatted, StringComparison.Ordinal))
+        {
+            var caretInContent = Math.Clamp(editor.CaretOffset - lineOffset - leadingWhitespace, 0, content.Length);
+            editor.Document.Replace(lineOffset, lineLength, formatted);
+            editor.CaretOffset = lineOffset + indent + caretInContent;
+        }
     }
 
     private void ElementFormat_Click(object? sender, RoutedEventArgs args)
