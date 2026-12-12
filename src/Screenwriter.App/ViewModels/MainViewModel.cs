@@ -199,7 +199,11 @@ public partial class MainViewModel : ViewModelBase
         set
         {
             if (SetProperty(ref _selectedElementOption, value))
+            {
+                foreach (var option in ElementOptions)
+                    option.IsSelected = ReferenceEquals(option, value);
                 RefreshSuggestions();
+            }
         }
     }
 
@@ -276,6 +280,14 @@ Dust turns in the projector beam. The reels begin to spin.
 
     [ObservableProperty]
     public partial string ActiveTool { get; set; } = "Research";
+
+    [ObservableProperty]
+    public partial string ActiveWorkspace { get; set; } = "Write";
+
+    public bool IsWriteWorkspace => ActiveWorkspace == "Write";
+    public bool IsPlanWorkspace => ActiveWorkspace == "Plan";
+    public bool IsNotesWorkspace => ActiveWorkspace == "Notes";
+    public bool IsExportWorkspace => ActiveWorkspace == "Export";
 
     [ObservableProperty]
     public partial string SelectedTheme { get; set; } = "Archive";
@@ -538,6 +550,14 @@ Dust turns in the projector beam. The reels begin to spin.
         OnPropertyChanged(nameof(ShowCharacters));
         OnPropertyChanged(nameof(ShowRelationships));
         OnPropertyChanged(nameof(ShowDrive));
+    }
+
+    partial void OnActiveWorkspaceChanged(string value)
+    {
+        OnPropertyChanged(nameof(IsWriteWorkspace));
+        OnPropertyChanged(nameof(IsPlanWorkspace));
+        OnPropertyChanged(nameof(IsNotesWorkspace));
+        OnPropertyChanged(nameof(IsExportWorkspace));
     }
 
     partial void OnLeftPanelModeChanged(string value)

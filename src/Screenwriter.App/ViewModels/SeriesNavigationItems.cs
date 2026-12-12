@@ -7,7 +7,39 @@ using Screenwriter.Core.Projects;
 
 namespace Screenwriter.App.ViewModels;
 
-public sealed record ElementTypeOption(ScriptElementType Type, string Label);
+public partial class ElementTypeOption : ObservableObject
+{
+    public ElementTypeOption(ScriptElementType type, string label)
+    {
+        Type = type;
+        Label = label;
+        IconGlyph = type switch
+        {
+            ScriptElementType.SceneHeading => "▣",
+            ScriptElementType.Action => "≡",
+            ScriptElementType.Character => "♟",
+            ScriptElementType.Dialogue => "❞",
+            ScriptElementType.Parenthetical => "()",
+            ScriptElementType.Transition => "→",
+            ScriptElementType.Shot => "◉",
+            ScriptElementType.ActHeading => "▤",
+            ScriptElementType.DualDialogue => "Ⅱ",
+            ScriptElementType.StageDirection => "↳",
+            ScriptElementType.Lyrics => "♫",
+            ScriptElementType.Audio => "◖",
+            ScriptElementType.Visual => "▧",
+            ScriptElementType.SectionHeading => "§",
+            _ => "•"
+        };
+    }
+
+    public Screenwriter.Core.Documents.ScriptElementType Type { get; }
+    public string Label { get; }
+    public string IconGlyph { get; }
+
+    [ObservableProperty]
+    public partial bool IsSelected { get; set; }
+}
 public sealed record ScriptSuggestion(string Text);
 
 public partial class SeasonNavigationItem : ObservableObject

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Net.NetworkInformation;
 using System.Threading.Tasks;
 using Avalonia;
@@ -173,6 +174,69 @@ public partial class MainWindow : Window
         var line = editor.Document.GetLineByOffset(editor.CaretOffset);
         viewModel.ApplyElementTypeToLine(line.LineNumber - 1, option.Type);
         editor.Focus();
+    }
+
+    private void ElementFormat_Click(object? sender, RoutedEventArgs args)
+    {
+        if (DataContext is not MainViewModel viewModel || sender is not Control { Tag: Screenwriter.Core.Documents.ScriptElementType type })
+            return;
+
+        viewModel.SelectedElementOption = viewModel.ElementOptions.FirstOrDefault(option => option.Type == type);
+        ApplyElementType_Click(sender, args);
+    }
+
+    private void WorkspaceTab_Click(object? sender, RoutedEventArgs args)
+    {
+        if (DataContext is not MainViewModel viewModel || sender is not Control { Tag: string workspace })
+            return;
+
+        viewModel.ActiveWorkspace = workspace;
+        switch (workspace)
+        {
+            case "Write":
+                viewModel.IsPagePreviewVisible = false;
+                break;
+            case "Plan":
+                viewModel.LeftPanelMode = "Beats";
+                viewModel.IsBeatBoardVisible = true;
+                break;
+            case "Notes":
+                viewModel.ActiveTool = "Characters";
+                viewModel.IsStoryToolsVisible = true;
+                break;
+            case "Export":
+                ExportPdf_Click(sender, args);
+                break;
+        }
+    }
+
+    private void MoreMenu_Click(object? sender, RoutedEventArgs args)
+    {
+        if (sender is not Button { ContextMenu: { } menu } button)
+            return;
+
+        if (menu.Items.OfType<MenuItem>().FirstOrDefault(item => Equals(item.Header, "Restore unsaved work")) is { } restoreItem)
+            restoreItem.IsVisible = DataContext is MainViewModel { CanRecoverSession: true };
+
+        menu.Open(button);
+    }
+
+    private void OpenProjects_Click(object? sender, RoutedEventArgs args)
+    {
+        if (DataContext is MainViewModel viewModel)
+            viewModel.OpenProjectLibraryCommand.Execute(null);
+    }
+
+    private void PrivacySettingsMenuItem_Click(object? sender, RoutedEventArgs args)
+    {
+        if (DataContext is MainViewModel viewModel)
+            viewModel.OpenPrivacySettingsCommand.Execute(null);
+    }
+
+    private void ThemeMenuItem_Click(object? sender, RoutedEventArgs args)
+    {
+        if (DataContext is MainViewModel viewModel && sender is MenuItem { Tag: string theme })
+            viewModel.SelectedTheme = theme;
     }
 
     private void InsertActBreak_Click(object? sender, RoutedEventArgs args)

@@ -212,6 +212,77 @@
         <Style Selector="Button.action:pointerover">
             <Setter Property="Background" Value="{DynamicResource PrimaryAccentHover}" />
         </Style>
+        <Style Selector="Border.workspaceNavigation">
+            <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="9" />
+        </Style>
+        <Style Selector="Button.workspaceTab">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.workspaceTab:pointerover">
+            <Setter Property="Background" Value="{DynamicResource PrimaryTint}" />
+        </Style>
+        <Style Selector="Button.workspaceTab.selected">
+            <Setter Property="Background" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryAccent}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.toolbarIcon">
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.toolbarIcon:pointerover">
+            <Setter Property="Background" Value="{DynamicResource PrimaryTint}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}" />
+        </Style>
+        <Style Selector="Button.elementChoice">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="9,5" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.elementChoice:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
+        </Style>
+        <Style Selector="Button.elementChoice.selected">
+            <Setter Property="Background" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryAccent}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.headerMore">
+            <Setter Property="Width" Value="92" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="8,5" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.headerSave">
+            <Setter Property="Width" Value="104" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
         <Style Selector="Button.tab">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0,0,0,2" />
@@ -314,21 +385,73 @@
                     </StackPanel>
                 </StackPanel>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="8" Margin="12,0,0,0">
-                    <Button Classes="chrome" Content="Restore unsaved work" IsVisible="{Binding CanRecoverSession}" Click="RecoverSession_Click" />
-                    <Button Classes="chrome" Content="New script" ToolTip.Tip="Create a standalone screenplay project" Click="NewProject_Click" />
-                    <Button Classes="chrome" Content="New TV series" ToolTip.Tip="Create a series project with seasons, episodes, and shared characters" Click="NewSeries_Click" />
-                    <Button Classes="chrome" Content="Import screenplay" ToolTip.Tip="Import a Fountain or text screenplay" Click="ImportScreenplay_Click" />
-                    <Button Classes="chrome" Content="Open" Click="OpenProject_Click" />
-                    <Button Classes="chrome" Content="Projects" ToolTip.Tip="Browse locally saved projects" Command="{Binding OpenProjectLibraryCommand}" />
-                    <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
-                        <TextBlock Text="Theme" FontSize="10" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
-                        <ComboBox Width="142" ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme, Mode=TwoWay}" ToolTip.Tip="Choose the interface theme" />
+                <Border Grid.Column="1" Classes="workspaceNavigation" Padding="4" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="3">
+                        <Button Classes="workspaceTab" Classes.selected="{Binding IsWriteWorkspace}" Width="100" Height="32" Tag="Write" Click="WorkspaceTab_Click" ToolTip.Tip="Return to the writing surface">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="✎" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Text="Write" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="workspaceTab" Classes.selected="{Binding IsPlanWorkspace}" Width="100" Height="32" Tag="Plan" Click="WorkspaceTab_Click" ToolTip.Tip="Show the beat board">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="▦" FontSize="14" VerticalAlignment="Center" />
+                                <TextBlock Text="Plan" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="workspaceTab" Classes.selected="{Binding IsNotesWorkspace}" Width="100" Height="32" Tag="Notes" Click="WorkspaceTab_Click" ToolTip.Tip="Open character and story tools">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="☷" FontSize="14" VerticalAlignment="Center" />
+                                <TextBlock Text="Notes" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="workspaceTab" Classes.selected="{Binding IsExportWorkspace}" Width="100" Height="32" Tag="Export" Click="WorkspaceTab_Click" ToolTip.Tip="Export the screenplay as a PDF">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="⇧" FontSize="15" VerticalAlignment="Center" />
+                                <TextBlock Text="Export" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
-                    <Button Classes="chrome" Content="Privacy" Command="{Binding OpenPrivacySettingsCommand}" />
-                    <Button Classes="chrome" Content="Save as" Click="SaveAsProject_Click" />
-                    <Button Classes="chrome" Content="Export PDF" Click="ExportPdf_Click" />
-                    <Button Classes="action" Content="Save" Click="SaveProject_Click" />
+                </Border>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Spacing="12" Margin="16,0,0,0">
+                    <Button x:Name="MoreMenuButton" Classes="chrome headerMore" Click="MoreMenu_Click" ToolTip.Tip="New, open, import, theme, privacy, and export options">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock Text="⋯" FontSize="19" VerticalAlignment="Center" />
+                                <TextBlock Text="More" FontSize="11" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button.Content>
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem x:Name="RestoreMenuItem" Header="Restore unsaved work" Click="RecoverSession_Click" />
+                                <Separator />
+                                <MenuItem Header="New script" Click="NewProject_Click" />
+                                <MenuItem Header="New TV series" Click="NewSeries_Click" />
+                                <MenuItem Header="Import screenplay" Click="ImportScreenplay_Click" />
+                                <MenuItem Header="Open project" Click="OpenProject_Click" />
+                                <MenuItem Header="Projects" Click="OpenProjects_Click" />
+                                <Separator />
+                                <MenuItem Header="Save as…" Click="SaveAsProject_Click" />
+                                <MenuItem Header="Export PDF" Click="ExportPdf_Click" />
+                                <Separator />
+                                <MenuItem Header="Theme">
+                                    <MenuItem Header="Archive" Tag="Archive" Click="ThemeMenuItem_Click" />
+                                    <MenuItem Header="Light" Tag="Light" Click="ThemeMenuItem_Click" />
+                                    <MenuItem Header="Dark" Tag="Dark" Click="ThemeMenuItem_Click" />
+                                    <MenuItem Header="Cyberpunk Light" Tag="Cyberpunk Light" Click="ThemeMenuItem_Click" />
+                                    <MenuItem Header="Cyberpunk Dark" Tag="Cyberpunk Dark" Click="ThemeMenuItem_Click" />
+                                </MenuItem>
+                                <MenuItem Header="Privacy settings" Click="PrivacySettingsMenuItem_Click" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                    <Button Classes="action headerSave" Click="SaveProject_Click" ToolTip.Tip="Save this project (Ctrl+S)">
+                        <StackPanel Orientation="Horizontal" Spacing="7" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="▣" FontSize="14" VerticalAlignment="Center" />
+                            <TextBlock Text="Save" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Grid>
         </Border>
@@ -510,14 +633,23 @@
                             </ComboBox.ItemTemplate>
                         </ComboBox>
                         <Button Classes="chrome" Content="Page setup" Command="{Binding TogglePageSetupCommand}" />
-                        <ComboBox x:Name="ElementTypePicker" Width="134" ItemsSource="{Binding ElementOptions}" SelectedItem="{Binding SelectedElementOption, Mode=TwoWay}" FontSize="11">
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding Label}" />
+                        <ItemsControl x:Name="ElementFormatButtons" ItemsSource="{Binding ElementOptions}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="2" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ElementTypeOption">
+                                    <Button Classes="elementChoice" Classes.selected="{Binding IsSelected}" Tag="{Binding Type}" Click="ElementFormat_Click" ToolTip.Tip="{Binding Label}">
+                                        <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding IconGlyph}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
                                 </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-                        <Button Classes="chrome" Content="Apply" ToolTip.Tip="Apply this element type to the current line" Click="ApplyElementType_Click" />
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                         <Button Classes="chrome" Content="＋ Act break" IsVisible="{Binding IsTelevisionFormat}" ToolTip.Tip="Insert the next act heading; each act starts on a new page" Click="InsertActBreak_Click" />
                     </StackPanel>
                 </ScrollViewer>
@@ -526,10 +658,10 @@
                         <Button Classes="chrome" Content="‹" ToolTip.Tip="Go to previous page" Click="PreviousPage_Click" />
                         <TextBlock Text="{Binding CurrentPageIndicator}" FontSize="10" Foreground="{DynamicResource SecondaryText}" VerticalAlignment="Center" />
                         <Button Classes="chrome" Content="›" ToolTip.Tip="Go to next page" Click="NextPage_Click" />
-                        <Button Classes="chrome" Content="Undo" ToolTip.Tip="Undo (Ctrl+Z)" Click="Undo_Click" />
-                        <Button Classes="chrome" Content="Redo" ToolTip.Tip="Redo (Ctrl+Y)" Click="Redo_Click" />
-                        <Button Classes="chrome" Content="Find" ToolTip.Tip="Find and replace" Click="ToggleFindReplace_Click" />
-                        <Button Classes="chrome" Content="Spellcheck" ToolTip.Tip="Check spelling on this device" Command="{Binding CheckSpellingCommand}" />
+                        <Button Classes="chrome toolbarIcon" Content="↶" ToolTip.Tip="Undo (Ctrl+Z)" Click="Undo_Click" />
+                        <Button Classes="chrome toolbarIcon" Content="↷" ToolTip.Tip="Redo (Ctrl+Y)" Click="Redo_Click" />
+                        <Button Classes="chrome toolbarIcon" Content="⌕" ToolTip.Tip="Find and replace" Click="ToggleFindReplace_Click" />
+                        <Button Classes="chrome" Content="ABC✓" FontSize="10" FontWeight="SemiBold" ToolTip.Tip="Check spelling on this device" Command="{Binding CheckSpellingCommand}" />
                         <Button Classes="chrome" Content="{Binding WritingSurfaceModeText}" ToolTip.Tip="Switch between writing and page preview" Command="{Binding TogglePagePreviewCommand}" />
                         <Button Classes="chrome" Content="−" ToolTip.Tip="Zoom out" />
                         <TextBlock Text="100%" FontSize="11" Foreground="{DynamicResource SecondaryText}" VerticalAlignment="Center" />
