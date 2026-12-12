@@ -252,6 +252,33 @@ public partial class MainWindow : Window
         args.Handled = true;
     }
 
+    private void MapCharacter_PointerCaptureLost(object? sender, PointerCaptureLostEventArgs args)
+    {
+        if (_draggingMapCharacter is not { } character)
+            return;
+        character.CommitMapPosition();
+        _draggingMapCharacter = null;
+    }
+
+    private void MapCharacter_KeyDown(object? sender, KeyEventArgs args)
+    {
+        if (sender is not Border { DataContext: CharacterCardViewModel character })
+            return;
+        var step = args.KeyModifiers.HasFlag(KeyModifiers.Shift) ? 25 : 10;
+        var (x, y) = args.Key switch
+        {
+            Key.Left => (character.MapX - step, character.MapY),
+            Key.Right => (character.MapX + step, character.MapY),
+            Key.Up => (character.MapX, character.MapY - step),
+            Key.Down => (character.MapX, character.MapY + step),
+            _ => (double.NaN, double.NaN)
+        };
+        if (double.IsNaN(x))
+            return;
+        character.SetMapPosition(x, y, commit: true);
+        args.Handled = true;
+    }
+
     private void MapConnector_PointerPressed(object? sender, PointerPressedEventArgs args)
     {
         if (sender is not Control { DataContext: CharacterCardViewModel character } handle
@@ -263,7 +290,7 @@ public partial class MainWindow : Window
         var start = new Point(character.MapX + 86, character.MapY + 46);
         var accent = ThemeVariants.IsCyberpunkDark(ActualThemeVariant)
             ? "#00F5D4"
-            : ThemeVariants.IsDark(ActualThemeVariant) ? "#A78BFA" : "#3A86FF";
+            : ThemeVariants.IsDark(ActualThemeVariant) ? "#A78BFA" : "#1557A0";
         _relationshipConnectionPreview = new Line
         {
             StartPoint = start,
@@ -330,6 +357,25 @@ public partial class MainWindow : Window
         viewModel.SetMapPan(viewModel.RelationshipMapPanX, viewModel.RelationshipMapPanY, commit: true);
         args.Pointer.Capture(null);
         args.Handled = true;
+    }
+
+    private void RelationshipMapCanvas_PointerCaptureLost(object? sender, PointerCaptureLostEventArgs args)
+    {
+        if (sender is not Canvas canvas)
+            return;
+        if (_connectingMapCharacter is not null)
+        {
+            if (_relationshipConnectionPreview is { } preview)
+                canvas.Children.Remove(preview);
+            _relationshipConnectionPreview = null;
+            _connectingMapCharacter = null;
+        }
+        if (_isPanningRelationshipMap)
+        {
+            _isPanningRelationshipMap = false;
+            if (DataContext is MainViewModel viewModel)
+                viewModel.SetMapPan(viewModel.RelationshipMapPanX, viewModel.RelationshipMapPanY, commit: true);
+        }
     }
 
     private void ClearRelationshipConnector(Canvas canvas, IPointer pointer)

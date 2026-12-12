@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Styling;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Screenwriter.Core.Projects;
@@ -51,6 +52,7 @@ public partial class MainViewModel : ViewModelBase
     private WordList? _spellDictionary;
     private readonly HashSet<string> _ignoredSpellingWords = new(StringComparer.OrdinalIgnoreCase);
     private bool _scriptPagesDirty = true;
+    private readonly DispatcherTimer _scriptRefreshTimer = new() { Interval = TimeSpan.FromMilliseconds(180) };
     private bool _isUpdatingAudioVisualText;
     private DriveFileMetadata? _driveConflictMetadata;
     private bool _analyticsChoiceMade;
@@ -210,6 +212,7 @@ public partial class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
+        _scriptRefreshTimer.Tick += (_, _) => RefreshDebouncedScriptState();
         RefreshElementOptions();
         var analyticsConsent = _preferenceStore.LoadAnalyticsConsent();
         _analyticsChoiceMade = analyticsConsent.ChoiceMade;
@@ -1054,18 +1057,27 @@ Dust turns in the projector beam. The reels begin to spin.
 
     partial void OnScriptTextChanged(string value)
     {
+        MarkUnsaved(_projectPath is null ? "New project · unsaved changes" : "Unsaved changes");
+        _scriptPagesDirty = true;
+        _scriptRefreshTimer.Stop();
+        _scriptRefreshTimer.Start();
+    }
+
+    private void RefreshDebouncedScriptState()
+    {
+        _scriptRefreshTimer.Stop();
         if (_project is not null)
         {
             var script = GetOrCreateActiveScript(_project, _activeEpisodeId);
-            ScriptEditingController.SyncElements(script, value);
+            ScriptEditingController.SyncElements(script, ScriptText);
             RefreshSceneOptions(script);
             RefreshSuggestions();
         }
         if (IsYouTubeFormat && !_isUpdatingAudioVisualText)
             RefreshAudioVisualWritingRows();
-        MarkUnsaved(_projectPath is null ? "New project · unsaved changes" : "Unsaved changes");
-        InvalidateScriptPages();
         RefreshWritingSignals();
+        if (IsPagePreviewVisible)
+            RefreshScriptPages();
     }
 
     partial void OnCurrentPageIndicatorChanged(string value) => OnPropertyChanged(nameof(ScriptCountsText));
@@ -2420,7 +2432,6 @@ Dust turns in the projector beam. The reels begin to spin.
             return;
 
         var script = GetOrCreateActiveScript(_project, _activeEpisodeId);
-        ScriptEditingController.SyncElements(script, ScriptText);
         IEnumerable<string> candidates = SelectedElementOption.Type switch
         {
             ScriptElementType.Character => _project.Story.Characters.Select(character => character.Name)
