@@ -475,7 +475,7 @@
                 <Grid RowDefinitions="Auto,Auto,*" Margin="20,18,16,14" IsVisible="{Binding IsBeatBoardVisible}">
                     <Grid ColumnDefinitions="*,Auto">
                         <StackPanel Spacing="3">
-                            <TextBlock Text="STORY MAP" FontSize="10" FontWeight="Bold" LetterSpacing="1.6" Foreground="{DynamicResource MutedText}" />
+                            <TextBlock Text="STORY PLANNING" FontSize="10" FontWeight="Bold" LetterSpacing="1.6" Foreground="{DynamicResource MutedText}" />
                             <TextBlock Text="{Binding StoryPanelTitle}" FontFamily="Georgia" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
                         </StackPanel>
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
