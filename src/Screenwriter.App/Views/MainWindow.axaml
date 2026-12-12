@@ -252,10 +252,11 @@
         <Style Selector="Button.elementChoice">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="9,5" />
-            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Padding" Value="6,3" />
+            <Setter Property="CornerRadius" Value="5" />
             <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
-            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Height" Value="30" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
@@ -266,6 +267,11 @@
             <Setter Property="Background" Value="{DynamicResource PrimaryAccent}" />
             <Setter Property="Foreground" Value="{DynamicResource OnPrimaryAccent}" />
             <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.chrome.compactToolbar">
+            <Setter Property="Padding" Value="7,3" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Height" Value="28" />
         </Style>
         <Style Selector="Button.headerMore">
             <Setter Property="Width" Value="92" />
@@ -618,25 +624,25 @@
                     Command="{Binding ToggleBeatBoardCommand}" />
 
             <!-- Writing surface -->
-            <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="44,40,Auto,42,*">
+            <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="36,36,Auto,36,*">
                 <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                        <TextBlock Text="SCREENPLAY" FontSize="10" FontWeight="Bold" LetterSpacing="1.4" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
-                        <ComboBox Width="136" ItemsSource="{Binding FormatProfiles}" SelectedItem="{Binding SelectedFormatProfile, Mode=TwoWay}" FontSize="11">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock Text="SCREENPLAY" FontSize="9" FontWeight="Bold" LetterSpacing="1.2" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
+                        <ComboBox Width="122" Height="28" ItemsSource="{Binding FormatProfiles}" SelectedItem="{Binding SelectedFormatProfile, Mode=TwoWay}" FontSize="10">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding DisplayName}" />
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
-                        <ComboBox Width="92" ItemsSource="{Binding PageSizes}" SelectedItem="{Binding SelectedPageSize, Mode=TwoWay}" FontSize="11">
+                        <ComboBox Width="84" Height="28" ItemsSource="{Binding PageSizes}" SelectedItem="{Binding SelectedPageSize, Mode=TwoWay}" FontSize="10">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate x:DataType="vm:PageSizeOption">
                                     <TextBlock Text="{Binding DisplayName}" />
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
-                        <Button Classes="chrome" Content="Page setup" Command="{Binding TogglePageSetupCommand}" />
+                        <Button Classes="chrome compactToolbar" Content="Page setup" Command="{Binding TogglePageSetupCommand}" />
                         <ItemsControl x:Name="ElementFormatButtons" ItemsSource="{Binding ElementOptions}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
@@ -647,7 +653,7 @@
                                 <DataTemplate x:DataType="vm:ElementTypeOption">
                                     <Button Classes="elementChoice" Classes.selected="{Binding IsSelected}" Tag="{Binding Type}" Click="ElementFormat_Click" ToolTip.Tip="{Binding Label}">
                                         <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding IconGlyph}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding IconGlyph}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
                                             <TextBlock Text="{Binding Label}" VerticalAlignment="Center" />
                                         </StackPanel>
                                     </Button>
@@ -658,7 +664,7 @@
                     </StackPanel>
                 </ScrollViewer>
                 <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="16,0">
+                    <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center" Margin="12,0">
                         <Button Classes="chrome" Content="‹" ToolTip.Tip="Go to previous page" Click="PreviousPage_Click" />
                         <TextBlock Text="{Binding CurrentPageIndicator}" FontSize="10" Foreground="{DynamicResource SecondaryText}" VerticalAlignment="Center" />
                         <Button Classes="chrome" Content="›" ToolTip.Tip="Go to next page" Click="NextPage_Click" />
