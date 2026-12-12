@@ -272,11 +272,21 @@ Dust turns in the projector beam. The reels begin to spin.
     [ObservableProperty]
     public partial bool IsBeatBoardVisible { get; set; } = true;
 
+    private GridLength _restoredBeatBoardWidth = new(2, GridUnitType.Star);
+
     [ObservableProperty]
     public partial bool IsBeatBoardExpanded { get; set; }
 
     [ObservableProperty]
     public partial bool IsStoryToolsVisible { get; set; } = true;
+
+    private GridLength _restoredToolsWidth = new(3, GridUnitType.Star);
+
+    [ObservableProperty]
+    public partial GridLength BeatBoardWidth { get; set; } = new(2, GridUnitType.Star);
+
+    [ObservableProperty]
+    public partial GridLength ToolsWidth { get; set; } = new(3, GridUnitType.Star);
 
     [ObservableProperty]
     public partial string ActiveTool { get; set; } = "Research";
@@ -365,19 +375,12 @@ Dust turns in the projector beam. The reels begin to spin.
     [ObservableProperty]
     public partial string ReplaceText { get; set; } = string.Empty;
 
-    public GridLength BeatBoardWidth => IsBeatBoardVisible
-        ? new GridLength(IsBeatBoardExpanded ? 5 : 2, GridUnitType.Star)
-        : new GridLength(36);
-
     public GridLength BeatBoardSplitterWidth => IsBeatBoardVisible ? new GridLength(8) : new GridLength(0);
     public string BeatBoardToggleGlyph => IsBeatBoardVisible ? "‹" : "›";
     public string BeatBoardToggleToolTip => IsBeatBoardVisible ? "Collapse beat board" : "Expand beat board";
 
     public GridLength EditorWidth => new(6, GridUnitType.Star);
 
-    public GridLength ToolsWidth => IsStoryToolsVisible
-        ? new GridLength(3, GridUnitType.Star)
-        : new GridLength(0);
     public GridLength ToolsSplitterWidth => IsStoryToolsVisible ? new GridLength(8) : new GridLength(0);
     public string StoryToolsToggleGlyph => IsStoryToolsVisible ? "›" : "‹";
     public string StoryToolsToggleToolTip => IsStoryToolsVisible ? "Collapse story tools" : "Expand story tools";
@@ -523,25 +526,48 @@ Dust turns in the projector beam. The reels begin to spin.
 
     partial void OnIsBeatBoardVisibleChanged(bool value)
     {
-        OnPropertyChanged(nameof(BeatBoardWidth));
+        if (value && BeatBoardWidth.GridUnitType == GridUnitType.Pixel && BeatBoardWidth.Value <= 36)
+            BeatBoardWidth = _restoredBeatBoardWidth;
+        else if (!value && (BeatBoardWidth.GridUnitType != GridUnitType.Pixel || BeatBoardWidth.Value > 36))
+        {
+            _restoredBeatBoardWidth = BeatBoardWidth;
+            BeatBoardWidth = new GridLength(36);
+        }
         OnPropertyChanged(nameof(BeatBoardSplitterWidth));
         OnPropertyChanged(nameof(BeatBoardToggleGlyph));
         OnPropertyChanged(nameof(BeatBoardToggleToolTip));
-        OnPropertyChanged(nameof(EditorWidth));
     }
 
     partial void OnIsBeatBoardExpandedChanged(bool value)
     {
-        OnPropertyChanged(nameof(BeatBoardWidth));
-        OnPropertyChanged(nameof(EditorWidth));
+        if (IsBeatBoardVisible)
+            BeatBoardWidth = new GridLength(value ? 5 : 2, GridUnitType.Star);
     }
 
     partial void OnIsStoryToolsVisibleChanged(bool value)
     {
-        OnPropertyChanged(nameof(ToolsWidth));
+        if (value && ToolsWidth.Value == 0)
+            ToolsWidth = _restoredToolsWidth;
+        else if (!value && ToolsWidth.Value > 0)
+        {
+            _restoredToolsWidth = ToolsWidth;
+            ToolsWidth = new GridLength(0);
+        }
         OnPropertyChanged(nameof(ToolsSplitterWidth));
         OnPropertyChanged(nameof(StoryToolsToggleGlyph));
         OnPropertyChanged(nameof(StoryToolsToggleToolTip));
+    }
+
+    partial void OnBeatBoardWidthChanged(GridLength value)
+    {
+        if (IsBeatBoardVisible && (value.GridUnitType != GridUnitType.Pixel || value.Value > 36))
+            _restoredBeatBoardWidth = value;
+    }
+
+    partial void OnToolsWidthChanged(GridLength value)
+    {
+        if (IsStoryToolsVisible && value.Value > 0)
+            _restoredToolsWidth = value;
     }
 
     partial void OnActiveToolChanged(string value)

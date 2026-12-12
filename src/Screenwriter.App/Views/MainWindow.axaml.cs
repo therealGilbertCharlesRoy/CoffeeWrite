@@ -186,6 +186,20 @@ public partial class MainWindow : Window
 
         var content = original[leadingWhitespace..];
         var rule = viewModel.SelectedFormatProfile.FindRule(type);
+        var caretWithinContent = Math.Clamp(editor.CaretOffset - lineOffset - leadingWhitespace, 0, content.Length);
+        var starterCaretOffset = -1;
+        if (content.Length == 0)
+        {
+            content = type switch
+            {
+                ScriptElementType.Parenthetical => "()",
+                ScriptElementType.Transition => "CUT TO:",
+                ScriptElementType.Shot => "CLOSE ON:",
+                _ => content
+            };
+            if (type == ScriptElementType.Parenthetical)
+                starterCaretOffset = 1;
+        }
         if (rule?.Uppercase == true)
             content = content.ToUpperInvariant();
 
@@ -193,12 +207,13 @@ public partial class MainWindow : Window
         // selected screenplay element's left indent. Page preview and export
         // apply the actual format rule and discard this visual whitespace.
         var indent = Math.Max(0, (int)Math.Round((rule?.LeftIndentInches ?? 0) * 10));
+        if (type == ScriptElementType.Transition)
+            indent = Math.Max(indent, 60 - content.Length);
         var formatted = new string(' ', indent) + content;
         if (!string.Equals(original, formatted, StringComparison.Ordinal))
         {
-            var caretInContent = Math.Clamp(editor.CaretOffset - lineOffset - leadingWhitespace, 0, content.Length);
             editor.Document.Replace(lineOffset, lineLength, formatted);
-            editor.CaretOffset = lineOffset + indent + caretInContent;
+            editor.CaretOffset = lineOffset + indent + (starterCaretOffset >= 0 ? starterCaretOffset : caretWithinContent);
         }
     }
 

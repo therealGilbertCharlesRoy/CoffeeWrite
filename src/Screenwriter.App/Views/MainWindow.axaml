@@ -469,12 +469,12 @@
         <!-- Main writing workspace -->
         <Grid Grid.Row="1" Margin="0">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="{Binding BeatBoardWidth}" />
+                <ColumnDefinition Width="{Binding BeatBoardWidth, Mode=TwoWay}" />
                 <ColumnDefinition Width="{Binding BeatBoardSplitterWidth}" />
                 <ColumnDefinition Width="{Binding EditorWidth}" />
                 <ColumnDefinition Width="{Binding ToolsSplitterWidth}" />
                 <ColumnDefinition Width="36" />
-                <ColumnDefinition Width="{Binding ToolsWidth}" />
+                <ColumnDefinition Width="{Binding ToolsWidth, Mode=TwoWay}" />
             </Grid.ColumnDefinitions>
             <!-- Beat board -->
             <Border Grid.Column="0" Background="{DynamicResource PaneBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="0,0,1,0">

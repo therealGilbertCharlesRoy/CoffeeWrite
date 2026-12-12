@@ -91,6 +91,13 @@ public static class ScriptEditingController
             return ScriptElementType.ActHeading;
         if (trimmed.EndsWith(" TO:", StringComparison.OrdinalIgnoreCase))
             return ScriptElementType.Transition;
+        if (trimmed.StartsWith("CLOSE ON:", StringComparison.OrdinalIgnoreCase)
+            || trimmed.StartsWith("INSERT:", StringComparison.OrdinalIgnoreCase)
+            || trimmed.StartsWith("ANGLE ON:", StringComparison.OrdinalIgnoreCase)
+            || trimmed.StartsWith("WIDE ON:", StringComparison.OrdinalIgnoreCase)
+            || trimmed.StartsWith("POV:", StringComparison.OrdinalIgnoreCase)
+            || trimmed.StartsWith("SHOT ", StringComparison.OrdinalIgnoreCase))
+            return ScriptElementType.Shot;
         if (trimmed.StartsWith('(') && trimmed.EndsWith(')'))
             return ScriptElementType.Parenthetical;
         if (leadingWhitespace >= 18)
