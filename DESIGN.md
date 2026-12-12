@@ -17,6 +17,10 @@ colors:
   cyberpunk-dark-primary: "#00F5D4"
   cyberpunk-dark-secondary: "#F72585"
   cyberpunk-dark-tertiary: "#FF9E00"
+  archive-background: "#E4DED0"
+  archive-paper: "#F0EBE1"
+  archive-primary: "#23457E"
+  archive-ink: "#18233A"
 typography:
   interface:
     fontFamily: "Avalonia Fluent platform sans-serif"
@@ -55,7 +59,7 @@ Draftroom keeps the manuscript readable while giving writers a choice of visual 
 
 ## Colors
 
-`MainWindow.axaml` is the source of truth for four runtime palettes: Light, Dark, Cyberpunk Light, and Cyberpunk Dark. Light uses a cool blue-gray workspace with blue, violet, and magenta accents. Dark uses charcoal surfaces with lavender and green accents. Cyberpunk Light uses warm paper surfaces with high-contrast blue, violet, and magenta accents. Cyberpunk Dark uses deep violet-black surfaces with teal, pink, and amber accents. Muted foregrounds in both light themes meet readable contrast on their paper surfaces. Beat-card colors keep five semantic identities and remap their names and shades when the theme changes.
+`MainWindow.axaml` is the source of truth for five runtime palettes: Archive, Light, Dark, Cyberpunk Light, and Cyberpunk Dark. Archive uses warm cream work surfaces, a slightly lighter screenplay sheet, navy ink, and restrained blue rules. Light uses a cool blue-gray workspace with blue, violet, and magenta accents. Dark uses charcoal surfaces with lavender and green accents. Cyberpunk Light uses warm paper surfaces with high-contrast blue, violet, and magenta accents. Cyberpunk Dark uses deep violet-black surfaces with teal, pink, and amber accents. Muted foregrounds in both light themes meet readable contrast on their paper surfaces. Beat-card colors keep five semantic identities and remap their names and shades when the theme changes.
 
 ## Typography
 

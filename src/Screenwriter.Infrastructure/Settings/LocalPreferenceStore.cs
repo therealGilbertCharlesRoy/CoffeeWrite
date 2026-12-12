@@ -21,15 +21,16 @@ public sealed class LocalPreferenceStore
         Save(LoadPreferences() with { DarkTheme = darkTheme, ThemeName = darkTheme ? "Dark" : "Light" });
     }
 
-    public string LoadThemeName()
+    public string LoadThemeName(string defaultTheme = "Archive")
     {
         var preferences = LoadPreferences();
-        return preferences.ThemeName ?? (preferences.DarkTheme ? "Dark" : "Light");
+        return preferences.ThemeName ?? (preferences.DarkTheme ? "Dark" : defaultTheme);
     }
 
     public void SaveThemeName(string themeName)
     {
-        Save(LoadPreferences() with { DarkTheme = themeName != "Light", ThemeName = themeName });
+        var isDark = themeName is "Dark" or "Cyberpunk Dark";
+        Save(LoadPreferences() with { DarkTheme = isDark, ThemeName = themeName });
     }
 
     public string? LoadDriveFolderId()

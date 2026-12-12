@@ -33,7 +33,7 @@ public partial class MainViewModel : ViewModelBase
         new("A4", "A4"),
         new("USLegal", "US Legal")
     ];
-    public IReadOnlyList<string> ThemeOptions { get; } = ["Light", "Dark", "Cyberpunk Light", "Cyberpunk Dark"];
+    public IReadOnlyList<string> ThemeOptions { get; } = ["Archive", "Light", "Dark", "Cyberpunk Light", "Cyberpunk Dark"];
     private readonly LocalProjectStore _projectStore = new();
     private readonly LocalProjectCatalog _projectCatalog = new();
     private readonly RecoveryStore _recoveryStore = new();
@@ -223,8 +223,8 @@ public partial class MainViewModel : ViewModelBase
         _analyticsClient.Track(ProductAnalyticsEvent.AppLaunched);
         TrackAnalyticsFeature(AnalyticsFeature.Editor);
         TrackAnalyticsFeature(AnalyticsFeature.AiPlaceholder);
-        var savedTheme = _preferenceStore.LoadThemeName();
-        SelectedTheme = ThemeOptions.Contains(savedTheme) ? savedTheme : "Light";
+        var savedTheme = _preferenceStore.LoadThemeName("Archive");
+        SelectedTheme = ThemeOptions.Contains(savedTheme) ? savedTheme : "Archive";
         ApplyThemeVariant(SelectedTheme);
         RefreshScriptPages();
         RefreshWritingSignals();
@@ -278,7 +278,7 @@ Dust turns in the projector beam. The reels begin to spin.
     public partial string ActiveTool { get; set; } = "Research";
 
     [ObservableProperty]
-    public partial string SelectedTheme { get; set; } = "Light";
+    public partial string SelectedTheme { get; set; } = "Archive";
 
     [ObservableProperty]
     public partial bool IsPrivacySettingsVisible { get; set; }
@@ -569,6 +569,7 @@ Dust turns in the projector beam. The reels begin to spin.
         if (Application.Current is not null)
             Application.Current.RequestedThemeVariant = themeName switch
             {
+                "Archive" => ThemeVariants.Archive,
                 "Cyberpunk Dark" => ThemeVariants.CyberpunkDark,
                 "Cyberpunk Light" => ThemeVariants.CyberpunkLight,
                 "Dark" => ThemeVariant.Dark,
