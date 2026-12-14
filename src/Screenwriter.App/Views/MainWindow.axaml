@@ -165,6 +165,14 @@
     </Window.Resources>
 
     <Window.Styles>
+        <Style Selector="ScrollBar[Orientation=Vertical]">
+            <Setter Property="Width" Value="6" />
+            <Setter Property="MinWidth" Value="6" />
+        </Style>
+        <Style Selector="ScrollBar[Orientation=Horizontal]">
+            <Setter Property="Height" Value="6" />
+            <Setter Property="MinHeight" Value="6" />
+        </Style>
         <Style Selector="Button.chrome">
             <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
@@ -635,30 +643,13 @@
                     Command="{Binding ToggleBeatBoardCommand}" />
 
             <!-- Writing surface -->
-            <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="40,36,Auto,36,*">
-                <Border Grid.Row="0" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1" CornerRadius="8" Padding="6,2" Margin="8,3">
-                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                        <TextBlock Text="SCREENPLAY" FontSize="9" FontWeight="Bold" LetterSpacing="1.2" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
-                        <ComboBox Width="122" Height="28" ItemsSource="{Binding FormatProfiles}" SelectedItem="{Binding SelectedFormatProfile, Mode=TwoWay}" FontSize="10">
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding DisplayName}" />
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-                        <ComboBox Width="84" Height="28" ItemsSource="{Binding PageSizes}" SelectedItem="{Binding SelectedPageSize, Mode=TwoWay}" FontSize="10">
-                            <ComboBox.ItemTemplate>
-                                <DataTemplate x:DataType="vm:PageSizeOption">
-                                    <TextBlock Text="{Binding DisplayName}" />
-                                </DataTemplate>
-                            </ComboBox.ItemTemplate>
-                        </ComboBox>
-                        <Button Classes="chrome compactToolbar" Content="Page setup" Command="{Binding TogglePageSetupCommand}" />
-                        <ItemsControl x:Name="ElementFormatButtons" ItemsSource="{Binding ElementOptions}">
+            <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="48,42,Auto,36,*">
+                <Border Grid.Row="0" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1" CornerRadius="12" Padding="8,4" Margin="12,5" HorizontalAlignment="Center">
+                    <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="ElementFormatButtons" ItemsSource="{Binding ElementOptions}" VerticalAlignment="Center">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <StackPanel Orientation="Horizontal" Spacing="2" />
+                                    <StackPanel Orientation="Horizontal" Spacing="5" />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
@@ -672,12 +663,25 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <Button Classes="chrome" Content="＋ Act break" IsVisible="{Binding IsTelevisionFormat}" ToolTip.Tip="Insert the next act heading; each act starts on a new page" Click="InsertActBreak_Click" />
-                    </StackPanel>
-                </ScrollViewer>
+                    </ScrollViewer>
                 </Border>
-                <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-                    <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center" Margin="12,0">
+                <Border Grid.Row="1" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="0,0,0,1">
+                    <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                    <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center" Margin="14,0">
+                        <TextBlock Text="FORMAT" FontSize="9" FontWeight="Bold" LetterSpacing="1" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" Margin="0,0,2,0" />
+                        <ComboBox Width="112" Height="27" ItemsSource="{Binding FormatProfiles}" SelectedItem="{Binding SelectedFormatProfile, Mode=TwoWay}" FontSize="10">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{Binding DisplayName}" /></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <ComboBox Width="78" Height="27" ItemsSource="{Binding PageSizes}" SelectedItem="{Binding SelectedPageSize, Mode=TwoWay}" FontSize="10">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PageSizeOption"><TextBlock Text="{Binding DisplayName}" /></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Classes="chrome compactToolbar" Content="Page setup" Command="{Binding TogglePageSetupCommand}" />
+                        <Button Classes="chrome compactToolbar" Content="＋ Act break" IsVisible="{Binding IsTelevisionFormat}" ToolTip.Tip="Insert the next act heading; each act starts on a new page" Click="InsertActBreak_Click" />
+                        <Border Width="1" Height="22" Background="{DynamicResource SurfaceBorder}" Margin="3,0" />
                         <Button Classes="chrome" Content="‹" ToolTip.Tip="Go to previous page" Click="PreviousPage_Click" />
                         <TextBlock Text="{Binding CurrentPageIndicator}" FontSize="10" Foreground="{DynamicResource SecondaryText}" VerticalAlignment="Center" />
                         <Button Classes="chrome" Content="›" ToolTip.Tip="Go to next page" Click="NextPage_Click" />
@@ -690,7 +694,8 @@
                         <TextBlock Text="100%" FontSize="11" Foreground="{DynamicResource SecondaryText}" VerticalAlignment="Center" />
                         <Button Classes="chrome" Content="＋" ToolTip.Tip="Zoom in" />
                     </StackPanel>
-                </ScrollViewer>
+                    </ScrollViewer>
+                </Border>
                 <Grid Grid.Row="2">
                     <Grid>
                         <Border IsVisible="{Binding IsFindReplaceVisible}" Background="{DynamicResource ToolbarBackground}" Padding="14,8" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="0,1">
