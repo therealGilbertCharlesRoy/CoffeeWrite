@@ -1635,6 +1635,10 @@ Dust turns in the projector beam. The reels begin to spin.
 
     public async Task ImportScreenplayAsync(string path)
     {
+        var importFile = new FileInfo(path);
+        if (importFile.Length > ScreenplayImportParser.MaximumImportFileBytes)
+            throw new InvalidDataException("Screenplay files cannot be larger than 25 MB.");
+
         var importedScript = ScreenplayImportParser.Parse(path, await File.ReadAllTextAsync(path));
         _project = null;
         ScriptText = importedScript.Text;

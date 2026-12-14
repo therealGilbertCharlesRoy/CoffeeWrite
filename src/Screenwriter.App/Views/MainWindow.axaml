@@ -1113,6 +1113,12 @@
                     <Border Background="{DynamicResource SoftBackground}" CornerRadius="7" Padding="13">
                         <TextBlock Text="Optional analytics can count app opens, project creation, first text entry, project reopen, PDF export, save/open errors, and broad feature use, along with app version and platform. It never includes screenplay text, project titles, filenames, paths, character or beat details, or prompts. A random installation ID is created only after you opt in. Turning it off stops new events and clears the local queue and ID; data already received may remain under the provider's retention policy." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                     </Border>
+                    <Border Background="{DynamicResource SoftBackground}" CornerRadius="7" Padding="13">
+                        <StackPanel Spacing="5">
+                            <TextBlock Text="LOCAL PROJECT FILES" FontSize="9" FontWeight="Bold" LetterSpacing="1.1" Foreground="{DynamicResource MutedText}" />
+                            <TextBlock Text="MochaWrite project files are compressed, but not encrypted. Anyone with access to a project file can extract and read its contents. Store files somewhere protected by your device account." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
+                        </StackPanel>
+                    </Border>
                     <TextBlock Text="{Binding AnalyticsConsentStatus}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource MutedText}" />
                     <TextBlock Text="{Binding AnalyticsInformationText}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                     <TextBlock Text="{Binding PrivacySettingsMessage}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
@@ -1201,7 +1207,7 @@
                     <TextBlock Text="You can begin in the sample screenplay on the page, create a new script, or import a Fountain or text screenplay." FontSize="12" LineHeight="18" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                     <Border Background="{DynamicResource SoftBackground}" CornerRadius="6" Padding="13">
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Your work stays on this computer. Until you choose a project file location, MochaWrite keeps a local recovery copy. Saved projects stay in the folder you choose; you can also browse them in Projects." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
+                            <TextBlock Text="Your work stays on this computer. Until you choose a project file location, MochaWrite keeps a local recovery copy. Saved projects stay in the folder you choose; you can also browse them in Projects. Project files are compressed, but not encrypted." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                             <TextBlock Text="AI tools are a placeholder in this release. MochaWrite does not make AI requests yet." FontSize="11" LineHeight="17" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryText}" />
                         </StackPanel>
                     </Border>

@@ -1,12 +1,19 @@
 using System.Xml.Linq;
+using System.Xml;
+using System.Text;
 using Screenwriter.Core.Documents;
 
 namespace Screenwriter.Editor;
 
 public static class ScreenplayImportParser
 {
+    public const long MaximumImportFileBytes = 25L * 1024 * 1024;
+
     public static ScriptDocument Parse(string path, string content)
     {
+        if (Encoding.UTF8.GetByteCount(content) > MaximumImportFileBytes)
+            throw new InvalidDataException("Screenplay files cannot be larger than 25 MB.");
+
         var document = Path.GetExtension(path).Equals(".fdx", StringComparison.OrdinalIgnoreCase)
             ? ParseFinalDraft(content)
             : ParseText(content);
@@ -16,7 +23,15 @@ public static class ScreenplayImportParser
 
     private static ScriptDocument ParseFinalDraft(string content)
     {
-        var xml = XDocument.Parse(content);
+        using var textReader = new StringReader(content);
+        using var xmlReader = XmlReader.Create(textReader, new XmlReaderSettings
+        {
+            DtdProcessing = DtdProcessing.Prohibit,
+            XmlResolver = null,
+            MaxCharactersInDocument = MaximumImportFileBytes,
+            MaxCharactersFromEntities = MaximumImportFileBytes
+        });
+        var xml = XDocument.Load(xmlReader, LoadOptions.None);
         var paragraphs = xml.Descendants().Where(element => element.Name.LocalName == "Paragraph");
         var elements = new List<ScriptElement>();
         foreach (var paragraph in paragraphs)
