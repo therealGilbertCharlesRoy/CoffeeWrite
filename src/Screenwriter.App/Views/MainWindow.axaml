@@ -267,11 +267,11 @@
             <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="8,3" />
-            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="11,4" />
+            <Setter Property="CornerRadius" Value="9" />
             <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
             <Setter Property="FontSize" Value="10" />
-            <Setter Property="Height" Value="30" />
+            <Setter Property="Height" Value="32" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
@@ -308,38 +308,22 @@
         </Style>
         <Style Selector="Button.tab">
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0,0,0,2" />
+            <Setter Property="BorderThickness" Value="1" />
             <Setter Property="BorderBrush" Value="Transparent" />
-            <Setter Property="Padding" Value="0,10" />
-            <Setter Property="CornerRadius" Value="0" />
-            <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
-            <Setter Property="FontSize" Value="11" />
-        </Style>
-        <Style Selector="Button.tab:pointerover">
-            <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
-        </Style>
-        <Style Selector="Button.tab.selected">
-            <Setter Property="Background" Value="{DynamicResource PrimaryTint}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
-            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-        </Style>
-        <Style Selector="Button.tab">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0,0,0,2" />
-            <Setter Property="BorderBrush" Value="Transparent" />
-            <Setter Property="Padding" Value="3,7" />
-            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="7,5" />
+            <Setter Property="CornerRadius" Value="7" />
             <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
             <Setter Property="FontSize" Value="10" />
+            <Setter Property="Height" Value="34" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
         <Style Selector="Button.tab:pointerover">
-            <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
         </Style>
         <Style Selector="Button.tab.selected">
-            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
             <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}" />
             <Setter Property="FontWeight" Value="SemiBold" />
@@ -644,12 +628,12 @@
 
             <!-- Writing surface -->
             <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="48,42,Auto,36,*">
-                <Border Grid.Row="0" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1" CornerRadius="12" Padding="8,4" Margin="12,5" HorizontalAlignment="Center">
+                <Border Grid.Row="0" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1" CornerRadius="14" Padding="14,6" Margin="14,6" HorizontalAlignment="Center">
                     <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
                         <ItemsControl x:Name="ElementFormatButtons" ItemsSource="{Binding ElementOptions}" VerticalAlignment="Center">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <StackPanel Orientation="Horizontal" Spacing="5" />
+                                    <StackPanel Orientation="Horizontal" Spacing="7" />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
@@ -855,7 +839,8 @@
                             <TextBlock Text="AI PREVIEW" FontSize="8" FontWeight="Bold" LetterSpacing="0.7" Foreground="{DynamicResource SecondaryAccent}" />
                         </Border>
                     </StackPanel>
-                    <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" Margin="0,15,0,0">
+                    <Border Grid.Row="1" Background="{DynamicResource SoftBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1" CornerRadius="11" Padding="4" Margin="0,12,0,0">
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="3">
                         <Button Classes="tab" Classes.selected="{Binding ShowResearch}" Command="{Binding ShowToolCommand}" CommandParameter="Research" ToolTip.Tip="Research assistant">
                             <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <Path Width="14" Height="14" Data="M 12.5,12.5 L 16.5,16.5 M 8,13.5 A 5.5,5.5 0 1 1 8,2.5 A 5.5,5.5 0 0 1 8,13.5" Stroke="{DynamicResource SecondaryText}" StrokeThickness="1.5" Fill="Transparent" />
@@ -881,6 +866,7 @@
                             </StackPanel>
                         </Button>
                     </Grid>
+                    </Border>
                     <Grid Grid.Row="2" Margin="0,17,0,0">
                         <StackPanel IsVisible="{Binding ShowDrive}" Spacing="14">
                             <Border Background="{DynamicResource SoftBackground}" CornerRadius="8" Padding="15">
