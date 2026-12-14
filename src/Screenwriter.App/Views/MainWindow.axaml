@@ -28,6 +28,7 @@
                     <SolidColorBrush x:Key="SoftBackground">#F4F6FA</SolidColorBrush>
                     <SolidColorBrush x:Key="PaperBorder">#DCE4EF</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryAccent">#1557A0</SolidColorBrush>
+                    <SolidColorBrush x:Key="BrandAccent">#1557A0</SolidColorBrush>
                     <SolidColorBrush x:Key="OnPrimaryAccent">#FFFFFF</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryAccentHover">#144282</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryTint">#E8F1FF</SolidColorBrush>
@@ -44,32 +45,33 @@
                     <SolidColorBrush x:Key="BeatCardControlHover">#E8F1FF</SolidColorBrush>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
-                    <SolidColorBrush x:Key="WindowBackground">#09090B</SolidColorBrush>
-                    <SolidColorBrush x:Key="PaneBackground">#0C0C0F</SolidColorBrush>
-                    <SolidColorBrush x:Key="ToolbarBackground">#09090B</SolidColorBrush>
-                    <SolidColorBrush x:Key="SurfaceBackground">#141417</SolidColorBrush>
-                    <SolidColorBrush x:Key="SurfaceBorder">#27272A</SolidColorBrush>
-                    <SolidColorBrush x:Key="PrimaryText">#FAFAFA</SolidColorBrush>
-                    <SolidColorBrush x:Key="SecondaryText">#D4D4D8</SolidColorBrush>
-                    <SolidColorBrush x:Key="MutedText">#A1A1AA</SolidColorBrush>
-                    <SolidColorBrush x:Key="CanvasBackground">#09090B</SolidColorBrush>
-                    <SolidColorBrush x:Key="SoftBackground">#18181B</SolidColorBrush>
-                    <SolidColorBrush x:Key="PaperBorder">#27272A</SolidColorBrush>
-                    <SolidColorBrush x:Key="PrimaryAccent">#A78BFA</SolidColorBrush>
-                    <SolidColorBrush x:Key="OnPrimaryAccent">#181024</SolidColorBrush>
-                    <SolidColorBrush x:Key="PrimaryAccentHover">#C4B5FD</SolidColorBrush>
-                    <SolidColorBrush x:Key="PrimaryTint">#211B2E</SolidColorBrush>
-                    <SolidColorBrush x:Key="SecondaryAccent">#34D399</SolidColorBrush>
-                    <SolidColorBrush x:Key="SecondaryTint">#10291F</SolidColorBrush>
-                    <SolidColorBrush x:Key="TertiaryAccent">#A1A1AA</SolidColorBrush>
-                    <SolidColorBrush x:Key="TertiaryTint">#27272A</SolidColorBrush>
-                    <SolidColorBrush x:Key="ScriptPaper">#141417</SolidColorBrush>
-                    <SolidColorBrush x:Key="ScriptInk">#E4E4E7</SolidColorBrush>
-                    <SolidColorBrush x:Key="ScriptMuted">#A1A1AA</SolidColorBrush>
-                    <SolidColorBrush x:Key="BeatCardControlBackground">#18181B</SolidColorBrush>
-                    <SolidColorBrush x:Key="BeatCardControlBorder">#3F3F46</SolidColorBrush>
-                    <SolidColorBrush x:Key="BeatCardControlText">#FAFAFA</SolidColorBrush>
-                    <SolidColorBrush x:Key="BeatCardControlHover">#27272A</SolidColorBrush>
+                    <SolidColorBrush x:Key="WindowBackground">#0B0C0E</SolidColorBrush>
+                    <SolidColorBrush x:Key="PaneBackground">#111214</SolidColorBrush>
+                    <SolidColorBrush x:Key="ToolbarBackground">#101113</SolidColorBrush>
+                    <SolidColorBrush x:Key="SurfaceBackground">#181A1D</SolidColorBrush>
+                    <SolidColorBrush x:Key="SurfaceBorder">#2B2E32</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryText">#F2F3F4</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryText">#B8BBC0</SolidColorBrush>
+                    <SolidColorBrush x:Key="MutedText">#898D94</SolidColorBrush>
+                    <SolidColorBrush x:Key="CanvasBackground">#0A0B0D</SolidColorBrush>
+                    <SolidColorBrush x:Key="SoftBackground">#1C1E21</SolidColorBrush>
+                    <SolidColorBrush x:Key="PaperBorder">#303338</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryAccent">#3F82F8</SolidColorBrush>
+                    <SolidColorBrush x:Key="BrandAccent">#F45A3C</SolidColorBrush>
+                    <SolidColorBrush x:Key="OnPrimaryAccent">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryAccentHover">#5C94FB</SolidColorBrush>
+                    <SolidColorBrush x:Key="PrimaryTint">#1B2B46</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryAccent">#F45A3C</SolidColorBrush>
+                    <SolidColorBrush x:Key="SecondaryTint">#351F1A</SolidColorBrush>
+                    <SolidColorBrush x:Key="TertiaryAccent">#AEB2B8</SolidColorBrush>
+                    <SolidColorBrush x:Key="TertiaryTint">#282B2F</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptPaper">#151719</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptInk">#E8E9EA</SolidColorBrush>
+                    <SolidColorBrush x:Key="ScriptMuted">#A0A4AA</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlBackground">#202226</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlBorder">#3B3F45</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlText">#F2F3F4</SolidColorBrush>
+                    <SolidColorBrush x:Key="BeatCardControlHover">#2A2D32</SolidColorBrush>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="{x:Static vm:ThemeVariants.Archive}">
                     <SolidColorBrush x:Key="WindowBackground">#E4DED0</SolidColorBrush>
@@ -84,6 +86,7 @@
                     <SolidColorBrush x:Key="SoftBackground">#EAE4D8</SolidColorBrush>
                     <SolidColorBrush x:Key="PaperBorder">#CFC8BA</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryAccent">#23457E</SolidColorBrush>
+                    <SolidColorBrush x:Key="BrandAccent">#23457E</SolidColorBrush>
                     <SolidColorBrush x:Key="OnPrimaryAccent">#FFFFFF</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryAccentHover">#19345F</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryTint">#E2E6EF</SolidColorBrush>
@@ -112,6 +115,7 @@
                     <SolidColorBrush x:Key="SoftBackground">#F4F3F0</SolidColorBrush>
                     <SolidColorBrush x:Key="PaperBorder">#DEDCD5</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryAccent">#1557A0</SolidColorBrush>
+                    <SolidColorBrush x:Key="BrandAccent">#1557A0</SolidColorBrush>
                     <SolidColorBrush x:Key="OnPrimaryAccent">#FFFFFF</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryAccentHover">#144282</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryTint">#E8F1FF</SolidColorBrush>
@@ -140,6 +144,7 @@
                     <SolidColorBrush x:Key="SoftBackground">#231F3D</SolidColorBrush>
                     <SolidColorBrush x:Key="PaperBorder">#3F37C9</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryAccent">#00F5D4</SolidColorBrush>
+                    <SolidColorBrush x:Key="BrandAccent">#F72585</SolidColorBrush>
                     <SolidColorBrush x:Key="OnPrimaryAccent">#080612</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryAccentHover">#54FFE7</SolidColorBrush>
                     <SolidColorBrush x:Key="PrimaryTint">#143A3B</SolidColorBrush>
@@ -161,17 +166,18 @@
 
     <Window.Styles>
         <Style Selector="Button.chrome">
-            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="9,5" />
-            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="CornerRadius" Value="6" />
             <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
             <Setter Property="FontSize" Value="12" />
         </Style>
         <Style Selector="Button.chrome:pointerover">
             <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
         </Style>
         <Style Selector="Button.chrome:focus">
             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
@@ -206,17 +212,17 @@
             <Setter Property="Foreground" Value="{DynamicResource OnPrimaryAccent}" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Padding" Value="12,7" />
-            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="CornerRadius" Value="6" />
             <Setter Property="FontSize" Value="12" />
         </Style>
         <Style Selector="Button.action:pointerover">
             <Setter Property="Background" Value="{DynamicResource PrimaryAccentHover}" />
         </Style>
         <Style Selector="Border.workspaceNavigation">
-            <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="9" />
+            <Setter Property="CornerRadius" Value="8" />
         </Style>
         <Style Selector="Button.workspaceTab">
             <Setter Property="Background" Value="Transparent" />
@@ -250,10 +256,11 @@
             <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}" />
         </Style>
         <Style Selector="Button.elementChoice">
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="Padding" Value="6,3" />
-            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="8,3" />
+            <Setter Property="CornerRadius" Value="6" />
             <Setter Property="Foreground" Value="{DynamicResource SecondaryText}" />
             <Setter Property="FontSize" Value="10" />
             <Setter Property="Height" Value="30" />
@@ -262,9 +269,11 @@
         </Style>
         <Style Selector="Button.elementChoice:pointerover">
             <Setter Property="Background" Value="{DynamicResource SoftBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
         </Style>
         <Style Selector="Button.elementChoice.selected">
             <Setter Property="Background" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
             <Setter Property="Foreground" Value="{DynamicResource OnPrimaryAccent}" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
@@ -337,7 +346,7 @@
             <Setter Property="Background" Value="{DynamicResource SurfaceBackground}" />
             <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBorder}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="CornerRadius" Value="8" />
         </Style>
         <Style Selector="Border.surface.relationship-highlighted">
             <Setter Property="Background" Value="{DynamicResource PrimaryTint}" />
@@ -376,22 +385,24 @@
         </Style>
     </Window.Styles>
 
-    <Grid RowDefinitions="56,*,30">
+    <Grid RowDefinitions="58,*,30">
         <!-- Application header -->
         <Border Grid.Row="0" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="0,0,0,1">
             <Grid ColumnDefinitions="Auto,*,Auto" Margin="20,0">
                 <StackPanel Orientation="Horizontal" Spacing="11" VerticalAlignment="Center">
-                    <Border Width="30" Height="30" Background="{DynamicResource PrimaryAccent}" CornerRadius="4">
+                    <Border Width="30" Height="30" Background="{DynamicResource BrandAccent}" CornerRadius="6">
                         <TextBlock Text="M" Foreground="{DynamicResource OnPrimaryAccent}" FontSize="17" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel Spacing="1" VerticalAlignment="Center">
-                        <TextBlock Text="MOCHAWRITE" FontSize="11" FontWeight="Bold" LetterSpacing="1.7" Foreground="{DynamicResource PrimaryAccent}" />
+                        <TextBlock Text="MOCHAWRITE" FontSize="11" FontWeight="Bold" LetterSpacing="1.7" Foreground="{DynamicResource BrandAccent}" />
                         <TextBlock Text="THE WRITER'S DESK" FontSize="9" LetterSpacing="1.2" Foreground="{DynamicResource MutedText}" />
                     </StackPanel>
                     <Border Width="1" Height="28" Background="{DynamicResource SurfaceBorder}" Margin="9,0" />
                     <StackPanel Spacing="1" VerticalAlignment="Center">
                         <TextBlock Text="{Binding ProjectTitle}" FontFamily="Georgia" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" />
-                        <TextBlock Text="{Binding SaveStateText}" FontSize="11" Foreground="{DynamicResource SecondaryText}" MaxWidth="200" TextTrimming="CharacterEllipsis" />
+                        <Border Background="{DynamicResource SoftBackground}" CornerRadius="10" Padding="8,2" MaxWidth="220" HorizontalAlignment="Left">
+                            <TextBlock Text="{Binding SaveStateText}" FontSize="10" Foreground="{DynamicResource SecondaryText}" TextTrimming="CharacterEllipsis" />
+                        </Border>
                     </StackPanel>
                 </StackPanel>
 
@@ -624,8 +635,9 @@
                     Command="{Binding ToggleBeatBoardCommand}" />
 
             <!-- Writing surface -->
-            <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="36,36,Auto,36,*">
-                <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <Grid Grid.Column="2" Background="{DynamicResource CanvasBackground}" RowDefinitions="40,36,Auto,36,*">
+                <Border Grid.Row="0" Background="{DynamicResource ToolbarBackground}" BorderBrush="{DynamicResource SurfaceBorder}" BorderThickness="1" CornerRadius="8" Padding="6,2" Margin="8,3">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                     <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                         <TextBlock Text="SCREENPLAY" FontSize="9" FontWeight="Bold" LetterSpacing="1.2" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" />
                         <ComboBox Width="122" Height="28" ItemsSource="{Binding FormatProfiles}" SelectedItem="{Binding SelectedFormatProfile, Mode=TwoWay}" FontSize="10">
@@ -663,6 +675,7 @@
                         <Button Classes="chrome" Content="＋ Act break" IsVisible="{Binding IsTelevisionFormat}" ToolTip.Tip="Insert the next act heading; each act starts on a new page" Click="InsertActBreak_Click" />
                     </StackPanel>
                 </ScrollViewer>
+                </Border>
                 <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                     <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center" Margin="12,0">
                         <Button Classes="chrome" Content="‹" ToolTip.Tip="Go to previous page" Click="PreviousPage_Click" />
