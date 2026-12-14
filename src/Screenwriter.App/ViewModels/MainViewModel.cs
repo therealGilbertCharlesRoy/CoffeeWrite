@@ -296,7 +296,7 @@ Dust turns in the projector beam. The reels begin to spin.
 
     public bool IsWriteWorkspace => ActiveWorkspace == "Write";
     public bool IsPlanWorkspace => ActiveWorkspace == "Plan";
-    public bool IsNotesWorkspace => ActiveWorkspace == "Notes";
+    public bool IsCharactersWorkspace => ActiveWorkspace == "Characters";
     public bool IsExportWorkspace => ActiveWorkspace == "Export";
 
     [ObservableProperty]
@@ -582,7 +582,7 @@ Dust turns in the projector beam. The reels begin to spin.
     {
         OnPropertyChanged(nameof(IsWriteWorkspace));
         OnPropertyChanged(nameof(IsPlanWorkspace));
-        OnPropertyChanged(nameof(IsNotesWorkspace));
+        OnPropertyChanged(nameof(IsCharactersWorkspace));
         OnPropertyChanged(nameof(IsExportWorkspace));
     }
 

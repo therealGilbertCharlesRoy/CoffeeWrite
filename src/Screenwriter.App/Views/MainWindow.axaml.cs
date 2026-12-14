@@ -236,12 +236,21 @@ public partial class MainWindow : Window
         {
             case "Write":
                 viewModel.IsPagePreviewVisible = false;
+                viewModel.IsBeatBoardVisible = true;
+                viewModel.IsBeatBoardExpanded = false;
+                viewModel.IsStoryToolsVisible = true;
                 break;
             case "Plan":
+                viewModel.IsPagePreviewVisible = false;
                 viewModel.LeftPanelMode = "Beats";
                 viewModel.IsBeatBoardVisible = true;
+                viewModel.IsBeatBoardExpanded = true;
+                viewModel.IsStoryToolsVisible = false;
                 break;
-            case "Notes":
+            case "Characters":
+                viewModel.IsPagePreviewVisible = false;
+                viewModel.IsBeatBoardVisible = true;
+                viewModel.IsBeatBoardExpanded = false;
                 viewModel.ActiveTool = "Characters";
                 viewModel.IsStoryToolsVisible = true;
                 break;

@@ -403,16 +403,16 @@
                                 <TextBlock Text="Write" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                        <Button Classes="workspaceTab" Classes.selected="{Binding IsPlanWorkspace}" Width="100" Height="32" Tag="Plan" Click="WorkspaceTab_Click" ToolTip.Tip="Show the beat board">
+                        <Button Classes="workspaceTab" Classes.selected="{Binding IsPlanWorkspace}" Width="100" Height="32" Tag="Plan" Click="WorkspaceTab_Click" ToolTip.Tip="Focus the beat board and hide story tools">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <TextBlock Text="▦" FontSize="14" VerticalAlignment="Center" />
                                 <TextBlock Text="Plan" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                        <Button Classes="workspaceTab" Classes.selected="{Binding IsNotesWorkspace}" Width="100" Height="32" Tag="Notes" Click="WorkspaceTab_Click" ToolTip.Tip="Open character and story tools">
+                        <Button Classes="workspaceTab" Classes.selected="{Binding IsCharactersWorkspace}" Width="112" Height="32" Tag="Characters" Click="WorkspaceTab_Click" ToolTip.Tip="Open the character tracker">
                             <StackPanel Orientation="Horizontal" Spacing="6">
-                                <TextBlock Text="☷" FontSize="14" VerticalAlignment="Center" />
-                                <TextBlock Text="Notes" VerticalAlignment="Center" />
+                                <TextBlock Text="♙" FontSize="14" VerticalAlignment="Center" />
+                                <TextBlock Text="Characters" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button Classes="workspaceTab" Classes.selected="{Binding IsExportWorkspace}" Width="100" Height="32" Tag="Export" Click="WorkspaceTab_Click" ToolTip.Tip="Export the screenplay as a PDF">
