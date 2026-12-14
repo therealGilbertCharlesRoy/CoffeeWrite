@@ -387,7 +387,7 @@
             <Grid ColumnDefinitions="Auto,*,Auto" Margin="20,0">
                 <StackPanel Orientation="Horizontal" Spacing="18" VerticalAlignment="Center">
                     <StackPanel Spacing="-2" VerticalAlignment="Center">
-                        <TextBlock Text="MochaWrite" FontFamily="Georgia" FontSize="23" FontWeight="Bold" LetterSpacing="-0.6" Foreground="{DynamicResource PrimaryText}" />
+                        <TextBlock Text="MochaWrite." FontFamily="Georgia" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" />
                         <TextBlock Text="THE WRITER'S DESK" FontSize="8" FontWeight="SemiBold" LetterSpacing="1.5" Foreground="{DynamicResource MutedText}" />
                     </StackPanel>
                     <Border Width="1" Height="34" Background="{DynamicResource SurfaceBorder}" />
